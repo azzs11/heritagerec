@@ -1,67 +1,67 @@
 """
-Run Complete Evaluation
-Execute all metrics and generate report
+Unified Evaluation Pipeline
+Evaluates recommendation system using improved ground truth
 """
 
 import json
 import os
-import sys
 import numpy as np
-import pickle
 import faiss
 from datetime import datetime
+from collections import defaultdict
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
-from utils.config_loader import get_config
-from utils.logger import get_logger
-
-# Import metrics from same directory
-import importlib.util
-spec = importlib.util.spec_from_file_location("metrics", os.path.join(os.path.dirname(__file__), "metrics.py"))
-metrics_module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(metrics_module)
-
-compute_all_metrics = metrics_module.compute_all_metrics
-PerformanceTimer = metrics_module.PerformanceTimer
-
-config = get_config()
-logger = get_logger(__name__)
+# Import metrics
+import sys
+sys.path.append('src/7_evaluation')
+from metrics import (
+    precision_at_k, recall_at_k, f1_at_k, ndcg_at_k,
+    mean_average_precision, intra_list_diversity,
+    catalog_coverage, temporal_accuracy, spatial_relevance,
+    cultural_domain_alignment, PerformanceTimer
+)
 
 def load_all_data():
-    """Load everything needed for evaluation"""
-    logger.info("Loading all data...")
+    """Load everything needed for evaluation."""
+    print("📂 Loading system components...")
     
     # Documents
-    classified_file = config.get_path('data', 'classified') + '/classified_documents.json'
-    with open(classified_file, 'r', encoding='utf-8') as f:
+    with open('data/classified/classified_documents.json', 'r', encoding='utf-8') as f:
         documents = json.load(f)
     
     # Embeddings
-    embeddings_file = config.get_path('data', 'embeddings') + '/document_embeddings.npy'
-    embeddings = np.load(embeddings_file)
+    embeddings = np.load('data/embeddings/document_embeddings.npy')
     
     # FAISS index
-    faiss_file = config.get_path('models', 'ranker') + '/faiss/flat_index.faiss'
-    faiss_index = faiss.read_index(faiss_file)
+    faiss_index = faiss.read_index('models/ranker/faiss/flat_index.faiss')
     
     # SimRank
-    simrank_file = 'knowledge_graph/simrank/simrank_matrix.npy'
-    simrank_matrix = np.load(simrank_file)
+    simrank_matrix = np.load('knowledge_graph/simrank/simrank_matrix.npy')
     
-    # Ground truth
-    gt_file = config.get_path('data', 'evaluation') + '/ground_truth.json'
-    with open(gt_file, 'r', encoding='utf-8') as f:
-        ground_truth_queries = json.load(f)
+    # Ground truth (try improved first, fallback to old)
+    gt_improved = 'data/evaluation/ground_truth_improved.json'
+    gt_old = 'data/evaluation/ground_truth.json'
     
-    logger.info(f"✓ Loaded {len(documents)} documents")
-    logger.info(f"✓ Loaded FAISS index with {faiss_index.ntotal} vectors")
-    logger.info(f"✓ Loaded {len(ground_truth_queries)} test queries")
+    if os.path.exists(gt_improved):
+        print("   Using improved ground truth ✨")
+        with open(gt_improved, 'r', encoding='utf-8') as f:
+            ground_truth_queries = json.load(f)
+    elif os.path.exists(gt_old):
+        print("   ⚠️ Using old ground truth (consider regenerating)")
+        with open(gt_old, 'r', encoding='utf-8') as f:
+            ground_truth_queries = json.load(f)
+    else:
+        print("   ❌ No ground truth found! Run: python src/7_evaluation/create_ground_truth.py")
+        return None
+    
+    print(f"✅ Loaded: {len(documents)} docs, {len(ground_truth_queries)} test queries")
     
     return documents, embeddings, faiss_index, simrank_matrix, ground_truth_queries
 
-def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, k=20, hybrid_weight=0.5):
+
+def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, 
+                       k=20, hybrid_weight=0.5):
     """
-    Generate recommendations using hybrid approach
+    Generate recommendations using hybrid approach.
     
     Args:
         query_idx: Query document index
@@ -69,7 +69,10 @@ def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, k=20
         faiss_index: FAISS index
         simrank_matrix: SimRank similarity matrix
         k: Number of recommendations
-        hybrid_weight: Weight for embedding vs SimRank (0.5 = equal weight)
+        hybrid_weight: Weight for embedding vs SimRank
+            0.0 = SimRank only
+            1.0 = Embedding only
+            0.5 = Balanced hybrid
     
     Returns:
         List of recommended document indices
@@ -80,7 +83,8 @@ def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, k=20
     # FAISS search (embedding-based)
     distances_emb, indices_emb = faiss_index.search(query_emb, k*2)
     
-    # Convert FAISS distances to similarities (L2 distance to similarity)
+    # Convert distances to similarities
+    # For L2 distance: similarity = 1 / (1 + distance)
     similarities_emb = 1 / (1 + distances_emb[0])
     
     # SimRank scores
@@ -95,8 +99,11 @@ def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, k=20
         
         sim_sr = simrank_scores[idx]
         
-        # Normalize and combine
-        hybrid_score = hybrid_weight * sim_emb + (1 - hybrid_weight) * (sim_sr * 10)  # Scale SimRank
+        # Normalize SimRank (typically 0-0.2 range) to 0-1
+        sim_sr_norm = min(1.0, sim_sr * 5.0)
+        
+        # Weighted combination
+        hybrid_score = hybrid_weight * sim_emb + (1 - hybrid_weight) * sim_sr_norm
         hybrid_scores[idx] = hybrid_score
     
     # Sort by hybrid score
@@ -104,98 +111,202 @@ def run_recommendations(query_idx, embeddings, faiss_index, simrank_matrix, k=20
     
     return [idx for idx, score in ranked[:k]]
 
-def evaluate_all_methods(documents, embeddings, faiss_index, simrank_matrix, ground_truth_queries):
-    """
-    Evaluate different recommendation methods
-    """
-    logger.info("\n" + "="*70)
-    logger.info("EVALUATING RECOMMENDATION METHODS")
-    logger.info("="*70)
+
+def evaluate_method(method_name, hybrid_weight, documents, embeddings, 
+                   faiss_index, simrank_matrix, ground_truth_queries):
+    """Evaluate a recommendation method."""
+    print(f"\n🔬 Evaluating: {method_name}")
+    print(f"   Hybrid weight: {hybrid_weight:.2f} (0=SimRank, 1=Embedding)")
     
-    methods = {
-        'embedding_only': {'weight': 1.0, 'name': 'Embedding-Only (FAISS)'},
-        'simrank_only': {'weight': 0.0, 'name': 'SimRank-Only'},
-        'hybrid_balanced': {'weight': 0.5, 'name': 'Hybrid (50-50)'},
-        'hybrid_emb_heavy': {'weight': 0.7, 'name': 'Hybrid (70% Embedding)'},
-        'hybrid_sr_heavy': {'weight': 0.3, 'name': 'Hybrid (70% SimRank)'}
+    query_results = []
+    
+    with PerformanceTimer() as timer:
+        for query in ground_truth_queries[:50]:  # Use first 50 for speed
+            query_idx = query['query_idx']
+            
+            # Generate recommendations
+            recommended = run_recommendations(
+                query_idx, embeddings, faiss_index, simrank_matrix,
+                k=20, hybrid_weight=hybrid_weight
+            )
+            
+            query_results.append({
+                'query_id': query['query_id'],
+                'query_item': query_idx,
+                'recommended': recommended
+            })
+    
+    # Compute metrics
+    print("   Computing metrics...")
+    
+    # Prepare ground truth dict
+    ground_truth_dict = {q['query_id']: set(q['relevant_docs']) for q in ground_truth_queries[:50]}
+    
+    # Accuracy metrics
+    accuracy = {}
+    
+    for k in [5, 10, 20]:
+        precision_scores = []
+        recall_scores = []
+        f1_scores = []
+        ndcg_scores = []
+        
+        for result in query_results:
+            relevant = ground_truth_dict[result['query_id']]
+            recommended = result['recommended']
+            
+            precision_scores.append(precision_at_k(relevant, recommended, k))
+            recall_scores.append(recall_at_k(relevant, recommended, k))
+            f1_scores.append(f1_at_k(relevant, recommended, k))
+            ndcg_scores.append(ndcg_at_k(relevant, recommended, k))
+        
+        accuracy[f'precision@{k}'] = np.mean(precision_scores)
+        accuracy[f'recall@{k}'] = np.mean(recall_scores)
+        accuracy[f'f1@{k}'] = np.mean(f1_scores)
+        accuracy[f'ndcg@{k}'] = np.mean(ndcg_scores)
+    
+    # MAP
+    relevant_per_query = [ground_truth_dict[r['query_id']] for r in query_results]
+    recommended_per_query = [r['recommended'] for r in query_results]
+    accuracy['MAP'] = mean_average_precision(relevant_per_query, recommended_per_query)
+    
+    # Diversity
+    item_embeddings = {i: emb for i, emb in enumerate(embeddings)}
+    
+    diversity = {
+        'intra_list_diversity': np.mean([
+            intra_list_diversity(r['recommended'][:20], item_embeddings)
+            for r in query_results
+        ]),
+        'coverage': catalog_coverage([r['recommended'] for r in query_results], len(documents))
     }
     
+    # Heritage-specific metrics
+    item_metadata = {i: doc for i, doc in enumerate(documents)}
+    
+    heritage_specific = {}
+    
+    temporal_scores = []
+    spatial_scores = []
+    cultural_scores = []
+    
+    for result in query_results:
+        query_idx = result['query_item']
+        recommended = result['recommended'][:10]
+        
+        query_doc = documents[query_idx]
+        query_classes = query_doc['classifications']
+        
+        # Temporal
+        if query_classes.get('time_period'):
+            temp_acc = temporal_accuracy(recommended, query_classes['time_period'], item_metadata)
+            temporal_scores.append(temp_acc)
+        
+        # Spatial
+        if query_classes.get('region'):
+            spat_rel = spatial_relevance(recommended, query_classes['region'], item_metadata)
+            spatial_scores.append(spat_rel)
+        
+        # Cultural domain
+        query_domains = set(query_classes.get('domains', []))
+        if query_domains:
+            cult_align = cultural_domain_alignment(recommended, query_domains, item_metadata)
+            cultural_scores.append(cult_align)
+    
+    if temporal_scores:
+        heritage_specific['temporal_accuracy'] = np.mean(temporal_scores)
+    if spatial_scores:
+        heritage_specific['spatial_relevance'] = np.mean(spatial_scores)
+    if cultural_scores:
+        heritage_specific['cultural_domain_alignment'] = np.mean(cultural_scores)
+    
+    # Efficiency
+    efficiency = {
+        'total_time_seconds': timer.elapsed,
+        'avg_query_latency_ms': (timer.elapsed / len(query_results)) * 1000,
+        'queries_per_second': len(query_results) / timer.elapsed
+    }
+    
+    return {
+        'accuracy': accuracy,
+        'diversity': diversity,
+        'heritage_specific': heritage_specific,
+        'efficiency': efficiency
+    }
+
+
+def main():
+    print("="*80)
+    print("UNIFIED EVALUATION PIPELINE")
+    print("="*80)
+    
+    # Load data
+    data = load_all_data()
+    if data is None:
+        print("\n❌ Cannot proceed without ground truth")
+        return
+    
+    documents, embeddings, faiss_index, simrank_matrix, ground_truth_queries = data
+    
+    # Define methods to evaluate
+    methods = {
+        'embedding_only': {
+            'name': 'Embedding-Only (FAISS)',
+            'weight': 1.0
+        },
+        'simrank_only': {
+            'name': 'SimRank-Only',
+            'weight': 0.0
+        },
+        'hybrid_balanced': {
+            'name': 'Hybrid (50-50)',
+            'weight': 0.5
+        },
+        'hybrid_emb_heavy': {
+            'name': 'Hybrid (70% Embedding)',
+            'weight': 0.7
+        },
+        'hybrid_sr_heavy': {
+            'name': 'Hybrid (30% Embedding)',
+            'weight': 0.3
+        }
+    }
+    
+    # Evaluate all methods
     results = {}
     
-    for method_id, method_config in methods.items():
-        logger.info(f"\n[Evaluating] {method_config['name']}...")
-        
-        query_results = []
-        
-        with PerformanceTimer() as timer:
-            for query in ground_truth_queries[:50]:  # Evaluate on first 50 queries
-                query_idx = query['query_idx']
-                
-                # Generate recommendations
-                recommended = run_recommendations(
-                    query_idx, 
-                    embeddings, 
-                    faiss_index, 
-                    simrank_matrix, 
-                    k=20,
-                    hybrid_weight=method_config['weight']
-                )
-                
-                query_results.append({
-                    'query_id': query['query_id'],
-                    'query_item': query_idx,
-                    'recommended': recommended,
-                    'explanations': []  # Will add later
-                })
-        
-        # Compute metrics
-        ground_truth_dict = {q['query_id']: set(q['relevant_docs']) for q in ground_truth_queries[:50]}
-        
-        # Create metadata and embeddings dicts
-        item_metadata = {i: doc for i, doc in enumerate(documents)}
-        item_embeddings = {i: emb for i, emb in enumerate(embeddings)}
-        
-        metrics = compute_all_metrics(
-            query_results,
-            ground_truth_dict,
-            item_metadata,
-            item_embeddings,
-            k_values=[5, 10, 20]
+    for method_id, config in methods.items():
+        metrics = evaluate_method(
+            config['name'],
+            config['weight'],
+            documents, embeddings, faiss_index,
+            simrank_matrix, ground_truth_queries
         )
         
-        # Add timing
-        metrics['efficiency'] = {
-            'total_time_seconds': timer.elapsed,
-            'avg_query_latency_ms': (timer.elapsed / len(query_results)) * 1000,
-            'queries_per_second': len(query_results) / timer.elapsed
-        }
-        
         results[method_id] = {
-            'name': method_config['name'],
-            'config': method_config,
+            'name': config['name'],
+            'config': config,
             'metrics': metrics
         }
         
-        logger.info(f"  ✓ Precision@10: {metrics['accuracy'].get('precision@10', 0):.4f}")
-        logger.info(f"  ✓ NDCG@10: {metrics['accuracy'].get('ndcg@10', 0):.4f}")
-        logger.info(f"  ✓ Query latency: {metrics['efficiency']['avg_query_latency_ms']:.2f}ms")
+        # Print summary
+        print(f"   ✅ Precision@10: {metrics['accuracy']['precision@10']:.4f}")
+        print(f"   ✅ NDCG@10: {metrics['accuracy']['ndcg@10']:.4f}")
+        print(f"   ✅ MAP: {metrics['accuracy']['MAP']:.4f}")
     
-    return results
-
-def generate_report(results, output_dir):
-    """Generate evaluation report"""
-    logger.info("\n[Generating] Evaluation report...")
+    # Save results
+    print("\n💾 Saving results...")
     
+    output_dir = 'results'
     os.makedirs(output_dir, exist_ok=True)
     
-    # Full results
     results_file = os.path.join(output_dir, 'evaluation_results.json')
     with open(results_file, 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2)
     
-    logger.info(f"  ✓ Full results: {results_file}")
+    print(f"   ✅ Saved to: {results_file}")
     
-    # Comparison table
+    # Create comparison table
     comparison = {
         'timestamp': datetime.now().isoformat(),
         'methods': {}
@@ -204,13 +315,13 @@ def generate_report(results, output_dir):
     for method_id, result in results.items():
         metrics = result['metrics']
         comparison['methods'][result['name']] = {
-            'precision@5': metrics['accuracy'].get('precision@5', 0),
-            'precision@10': metrics['accuracy'].get('precision@10', 0),
-            'recall@10': metrics['accuracy'].get('recall@10', 0),
-            'ndcg@10': metrics['accuracy'].get('ndcg@10', 0),
-            'MAP': metrics['accuracy'].get('MAP', 0),
-            'diversity': metrics['diversity'].get('intra_list_diversity', 0),
-            'coverage': metrics['diversity'].get('coverage', 0),
+            'precision@5': metrics['accuracy']['precision@5'],
+            'precision@10': metrics['accuracy']['precision@10'],
+            'recall@10': metrics['accuracy']['recall@10'],
+            'ndcg@10': metrics['accuracy']['ndcg@10'],
+            'MAP': metrics['accuracy']['MAP'],
+            'diversity': metrics['diversity']['intra_list_diversity'],
+            'coverage': metrics['diversity']['coverage'],
             'temporal_accuracy': metrics['heritage_specific'].get('temporal_accuracy', 0),
             'query_latency_ms': metrics['efficiency']['avg_query_latency_ms']
         }
@@ -219,59 +330,31 @@ def generate_report(results, output_dir):
     with open(comparison_file, 'w', encoding='utf-8') as f:
         json.dump(comparison, f, indent=2)
     
-    logger.info(f"  ✓ Comparison: {comparison_file}")
+    print(f"   ✅ Comparison saved to: {comparison_file}")
     
-    return comparison
+    # Print comparison table
+    print("\n" + "="*80)
+    print("RESULTS COMPARISON")
+    print("="*80)
+    
+    print(f"\n{'Method':<30} {'P@10':<8} {'NDCG@10':<8} {'MAP':<8} {'Latency(ms)':<12}")
+    print("-"*80)
+    
+    for method_name, metrics in comparison['methods'].items():
+        print(f"{method_name:<30} {metrics['precision@10']:<8.4f} {metrics['ndcg@10']:<8.4f} "
+              f"{metrics['MAP']:<8.4f} {metrics['query_latency_ms']:<12.2f}")
+    
+    # Best method
+    best_method = max(comparison['methods'].items(), 
+                     key=lambda x: x[1]['precision@10'])
+    
+    print("\n" + "="*80)
+    print(f"🏆 BEST METHOD: {best_method[0]}")
+    print(f"   Precision@10: {best_method[1]['precision@10']:.4f}")
+    print(f"   NDCG@10: {best_method[1]['ndcg@10']:.4f}")
+    print(f"   MAP: {best_method[1]['MAP']:.4f}")
+    print("="*80)
 
-def print_comparison_table(comparison):
-    """Print formatted comparison table"""
-    logger.info("\n" + "="*70)
-    logger.info("METHOD COMPARISON")
-    logger.info("="*70)
-    
-    methods = list(comparison['methods'].keys())
-    metrics = ['precision@10', 'ndcg@10', 'MAP', 'diversity', 'temporal_accuracy', 'query_latency_ms']
-    
-    # Header
-    header = f"{'Method':<30} | " + " | ".join([f"{m:>12}" for m in metrics])
-    logger.info(header)
-    logger.info("-" * len(header))
-    
-    # Rows
-    for method in methods:
-        values = comparison['methods'][method]
-        row = f"{method:<30} | "
-        row += " | ".join([f"{values.get(m, 0):>12.4f}" for m in metrics])
-        logger.info(row)
-    
-    logger.info("="*70)
-
-def main():
-    logger.info("="*70)
-    logger.info("COMPREHENSIVE EVALUATION")
-    logger.info("="*70)
-    
-    # Load everything
-    documents, embeddings, faiss_index, simrank_matrix, ground_truth_queries = load_all_data()
-    
-    # Run evaluation
-    results = evaluate_all_methods(documents, embeddings, faiss_index, simrank_matrix, ground_truth_queries)
-    
-    # Generate report
-    output_dir = config.get_path('results', 'base')
-    comparison = generate_report(results, output_dir)
-    
-    # Print table
-    print_comparison_table(comparison)
-    
-    # Summary
-    logger.info("\n" + "="*70)
-    logger.info("EVALUATION COMPLETE")
-    logger.info("="*70)
-    logger.info(f"✅ Evaluated {len(results)} methods")
-    logger.info(f"✅ Used {len(ground_truth_queries[:50])} test queries")
-    logger.info(f"\n📂 Results saved to: {output_dir}")
-    logger.info("="*70)
 
 if __name__ == "__main__":
     main()
