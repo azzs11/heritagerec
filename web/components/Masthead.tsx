@@ -41,10 +41,13 @@ export function Masthead() {
   const next: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "auto" };
 
   let running = 0;
-  let pending = 0;
+  let waiting = 0;
+  let unbuilt = 0;
   if (health.state === "ready") {
     running = (["corpus", "graph", "keyword"] as const).filter((k) => health.data[k].status === "ok").length;
-    pending = Object.keys(health.data.planned).length;
+    const planned = Object.values(health.data.planned);
+    waiting = planned.filter((p) => p.status === "waiting for runs").length;
+    unbuilt = planned.length - waiting;
   }
 
   return (
@@ -72,10 +75,11 @@ export function Masthead() {
         </nav>
         {path.startsWith("/cases") ? null : <Finder />}
         <div className={s.tools}>
-          <Link href="/ledger/" className={s.status} title="Parts of the system that are running, and those not built yet">
+          <Link href="/ledger/" className={s.status} title="Parts of the system that are running, written but waiting for runs, and not built yet">
             {health.state === "ready" ? (
               <>
-                <i className={s.dotOk} aria-hidden /> {running} running <i className={s.dotPending} aria-hidden /> {pending} not built
+                <i className={s.dotOk} aria-hidden /> {running} running <i className={s.dotPending} aria-hidden /> {waiting} waiting
+                {unbuilt ? <> · {unbuilt} not built</> : null}
               </>
             ) : health.state === "loading" ? (
               "…"
