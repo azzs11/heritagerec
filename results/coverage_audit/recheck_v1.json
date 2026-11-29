@@ -1,0 +1,73 @@
+{
+  "generated": "2026-11-29T10:35:07Z",
+  "entries_marked": 32,
+  "compared": 32,
+  "agree": 20,
+  "share": 0.625,
+  "ci95": [
+    0.453,
+    0.771
+  ],
+  "disagreements": [
+    {
+      "sample_id": "cov018",
+      "first": "Q97096297",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov024",
+      "first": "Q97096317",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov044",
+      "first": "Q97096612",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov055",
+      "first": "Q97097635",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov059",
+      "first": "Q97096790",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov060",
+      "first": "none",
+      "second": "Q97096161"
+    },
+    {
+      "sample_id": "cov079",
+      "first": "Q97441099",
+      "second": "Q6748666"
+    },
+    {
+      "sample_id": "cov170",
+      "first": "Q97101173",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov187",
+      "first": "Q97101196",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov198",
+      "first": "Q97101037",
+      "second": "Q115613321"
+    },
+    {
+      "sample_id": "cov199",
+      "first": "Q97590216",
+      "second": "none"
+    },
+    {
+      "sample_id": "cov217",
+      "first": "Q60741846",
+      "second": "Q97459448"
+    }
+  ]
+}
