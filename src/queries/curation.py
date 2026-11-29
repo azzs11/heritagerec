@@ -50,6 +50,8 @@ DEV_PER_CELL = {"en": 8, "hi": 1, "kn": 1}
 # Decision 0031: sparse-tier queries at least 30 in test and 8 in dev.
 SPARSE_MIN = {"test": 30, "dev": 8}
 QID = re.compile(r"^Q\d+$")
+# The sparse-tier top-up (src/queries/topup.py): its slots carry their own split, so the benchmark's 200 keep theirs.
+TOPUP_CELLS = ROOT / "data/queries/topup_cells_v1.jsonl"
 CELL_FIELDS = ["slot", "rank", "language", "query_type", "style", "role", "purpose", "area", "region", "period"]
 AUTHOR_FIELDS = ["action", "edited_query", "reason", "target_entity", "notes"]
 COLUMNS = ["cell_id", *CELL_FIELDS, "backstory", "query", *AUTHOR_FIELDS]
@@ -169,6 +171,9 @@ def finalize() -> None:
         raise SystemExit("\n".join(problems + [f"slots without a kept or edited query: {', '.join(sorted(pending))}"]))
 
     gaz = load()
+    topup_split = {}
+    if TOPUP_CELLS.exists():
+        topup_split = {c["slot"]: c["split"] for c in map(json.loads, TOPUP_CELLS.open(encoding="utf-8"))}
     targets = sorted({r["target_entity"].strip() for r in final.values() if QID.match(r["target_entity"].strip())})
     tiers = tier_of(targets)
     queries = []
@@ -189,11 +194,12 @@ def finalize() -> None:
                 # The continuous score behind the tier, for the regression of decision 0031.
                 "coverage_score": tiers.get(target, {}).get("score") if QID.match(target) else None,
                 "linkable": bool(mentions),
+                "topup": slot in topup_split,
             }
         )
-    assignment = split(queries)
+    assignment = split([q for q in queries if not q["topup"]])
     for q in queries:
-        q["split"] = assignment[q["qid"]]
+        q["split"] = topup_split[q["qid"]] if q["topup"] else assignment[q["qid"]]
     for path, part in ((QUERIES, None), (DEV, "dev"), (TEST, "test")):
         with open(path, "w", encoding="utf-8") as f:
             for q in queries:
@@ -216,6 +222,7 @@ def finalize() -> None:
         "curation": dict(actions),
         "queries": len(queries),
         "by_split": dict(Counter(q["split"] for q in queries)),
+        "topup_by_split": dict(Counter(q["split"] for q in queries if q["topup"])),
         "by_split_language_type": {
             f"{s}/{lang}/{t}": n
             for (s, lang, t), n in sorted(
