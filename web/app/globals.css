@@ -190,9 +190,15 @@ kbd,
   font-weight: 500;
 }
 
+/* Figures keep the surrounding font, with digits of even width so columns and counters line up. A monospace face
+   gives the comma a full character's width, which reads as "14 , 485" inside a sentence; it stays for table cells,
+   where dates, commits and sizes are read as evidence. */
 .num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+td.num {
   font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
 }
 
 .visually-hidden {
