@@ -489,3 +489,6 @@ web/playwright-report/
 !results/coverage_audit/*.csv
 # Neo4j export: rebuilt on demand by src/graph/neo4j_export.py, published with the snapshots
 data/graph/neo4j_v1/
+
+# Vercel CLI link (contains projectId/orgId; not meant to be shared)
+.vercel/
