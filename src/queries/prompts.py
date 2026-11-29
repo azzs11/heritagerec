@@ -5,6 +5,16 @@ prompt text is versioned with the code; every output records PROMPT_VERSION.
 """
 
 PROMPT_VERSION = "v1"
+# The sparse top-up of decision 0031: the same prompts, with the topic line naming one entity instead of an area,
+# region and period. The benchmark's own cells never carry an entity, so their prompts are unchanged.
+TOPUP_PROMPT_VERSION = "v1-topup"
+ENTITY_TYPES = {
+    "site": "a heritage site or monument",
+    "culture": "a cultural tradition or practice",
+    "person": "a historical person",
+    "polity": "a dynasty or historical state",
+    "style": "an artistic or architectural style",
+}
 
 QUERY_TYPES = {
     "simple": "a simple keyword query of two to four words",
@@ -25,16 +35,26 @@ def article(noun: str) -> str:
     return ("an " if noun[0].lower() in "aeiou" else "a ") + noun
 
 
-def backstory_prompt(cell: dict) -> str:
+def prompt_version(cell: dict) -> str:
+    return TOPUP_PROMPT_VERSION if "entity_label" in cell else PROMPT_VERSION
+
+
+def topic_line(cell: dict) -> str:
+    if "entity_label" in cell:
+        return f"What they want to know about: {cell['entity_label']}, {ENTITY_TYPES[cell['entity_type']]}.\n\n"
     period = "a living tradition" if cell["period"] == "living tradition" else f"the period {cell['period']}"
     region = "across India" if cell["region"] == "pan-India" else f"in {cell['region']}"
+    return f"Topic area: {cell['area']}, {region}, {period}.\n\n"
+
+
+def backstory_prompt(cell: dict) -> str:
     return (
         "Someone is about to search a digital library of documents about Indian heritage: Wikipedia articles,"
         " museum object records and old books.\n\n"
         f"Who they are: {article(cell['role'])}.\n"
         f"Why they are searching: to {cell['purpose']}.\n"
-        f"Topic area: {cell['area']}, {region}, {period}.\n\n"
-        "In two or three sentences of English, describe this person and exactly what they want to find and why."
+        + topic_line(cell)
+        + "In two or three sentences of English, describe this person and exactly what they want to find and why."
         " Be concrete about their need. Write only the description."
     )
 
