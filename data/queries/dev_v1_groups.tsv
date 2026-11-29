@@ -1,0 +1,41 @@
+qid	query_type	language	coverage_tier
+q002	simple	en	no entity
+q003	simple	en	no entity
+q019	simple	en	no entity
+q022	simple	en	no entity
+q024	simple	en	no entity
+q026	simple	en	no entity
+q033	simple	en	no entity
+q037	simple	en	no entity
+q041	entity	en	no entity
+q050	entity	en	rich
+q060	entity	en	rich
+q064	entity	en	rich
+q067	entity	en	no entity
+q069	entity	en	rich
+q072	entity	en	no entity
+q075	entity	en	rich
+q082	concept	en	no entity
+q083	concept	en	no entity
+q085	concept	en	no entity
+q095	concept	en	no entity
+q098	concept	en	no entity
+q102	concept	en	no entity
+q110	concept	en	no entity
+q120	concept	en	no entity
+q128	complex	en	no entity
+q129	complex	en	no entity
+q130	complex	en	no entity
+q133	complex	en	no entity
+q134	complex	en	no entity
+q148	complex	en	no entity
+q150	complex	en	no entity
+q151	complex	en	no entity
+q161	simple	hi	no entity
+q170	entity	hi	no entity
+q175	concept	hi	no entity
+q178	complex	hi	no entity
+q182	simple	kn	no entity
+q189	entity	kn	rich
+q193	concept	kn	no entity
+q199	complex	kn	no entity
