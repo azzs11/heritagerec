@@ -121,7 +121,8 @@ def graph_client():
 def test_health_names_every_part_and_what_is_not_built(graph_client):
     h = graph_client.get("/api/health").json()
     assert h["graph"]["status"] == "ok" and h["keyword"]["status"] == "missing"
-    assert h["keyword"]["fix"] and h["planned"]["dense"]["status"] == "not built yet"
+    assert h["keyword"]["fix"] and h["planned"]["dense"]["status"] == "waiting for runs"
+    assert h["planned"]["recommender"]["status"] == "not built yet"
     # The graph lens runs (linker and PageRank) but is not measured until the dev queries are judged.
     assert h["graph_lens"]["status"] == "ok" and h["graph_lens"]["evaluated"] is False
 
