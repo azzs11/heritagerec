@@ -109,7 +109,10 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
                 "parts": "query linker (0026) and personalised PageRank (0027)",
                 "evaluated": False,
             }
-        out["planned"] = {k: {"status": "not built yet", "see": v} for k, v in parts["planned"].items()}
+        out["planned"] = {
+            k: {"status": "waiting for runs" if state == "waiting" else "not built yet", "see": see}
+            for k, (state, see) in parts["planned"].items()
+        }
         return out
 
     @app.get("/api/corpus/stats")
@@ -348,7 +351,9 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
         if system not in ("bm25", "bm25_rm3"):
             planned = parts["planned"].get(system.split("_")[0])
             if planned:
-                raise HTTPException(503, detail={"part": system, "reason": "not built yet", "fix": planned})
+                state, see = planned
+                reason = "waiting for runs" if state == "waiting" else "not built yet"
+                raise HTTPException(503, detail={"part": system, "reason": reason, "fix": see})
             raise HTTPException(400, detail="system must be bm25 or bm25_rm3")
         kw: Keyword = need("keyword")
         text = clean_query(q)

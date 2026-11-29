@@ -286,12 +286,13 @@ def load(paths: Paths, keyword: bool = True) -> dict:
                 f"the BM25 index {Path(e.args[0]).name} is missing",
                 "uv run python -m src.retrieval.bm25 index",
             )
-    # Systems that are planned but not built: named so the interface can say so, with their decision record.
+    # Systems that do not run in the interface yet, named so it can say so, with their decision record. "waiting"
+    # means written and tested, waiting for runs or labels that come from elsewhere; "not built" means no code yet.
     parts["planned"] = {
-        "dense": "decision 0024; runs arrive from the Kaggle notebook",
-        "fusion": "decision 0008",
-        "reranker": "decision 0008",
-        "lambdamart": "decision 0008",
-        "recommender": "decision 0009",
+        "dense": ("waiting", "written and tested (decision 0024); vectors and runs come from the Kaggle notebook"),
+        "fusion": ("waiting", "written and tested (decision 0008); runs once the dense runs are back"),
+        "reranker": ("waiting", "written and tested (decision 0008); runs in the Kaggle notebook on fused candidates"),
+        "lambdamart": ("waiting", "written and tested (decisions 0008, 0037); learns once relevance labels exist"),
+        "recommender": ("not built", "decision 0009"),
     }
     return parts
