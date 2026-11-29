@@ -219,6 +219,27 @@ def test_recheck_sheet_is_blind_and_agreement_counts_none_as_an_answer(tmp_path,
     assert report["compared"] == 3 and report["agree"] == 2  # "None" and "none" agree
     assert report["disagreements"] == [{"sample_id": "cov004", "first": "Q4", "second": "Q9"}]
 
+    # Settling: the sheet lists only the disagreement, refuses rows without a reason, and never touches the first pass.
+    for name, file in (("SETTLE", "settle.csv"), ("SETTLED", "settled.csv")):
+        monkeypatch.setattr(recheck, name, tmp_path / file)
+    recheck.settle_sheet()
+    rows = list(csv.DictReader(open(tmp_path / "settle.csv", encoding="utf-8")))
+    assert [(r["sample_id"], r["first_match"], r["second_match"]) for r in rows] == [("cov004", "Q4", "Q9")]
+    rows[0]["final"] = "Q9"
+    write(tmp_path / "settle.csv", recheck.SETTLE_COLUMNS, rows)
+    with pytest.raises(SystemExit):
+        recheck.settle()  # no reason given
+    rows[0]["reason"] = "code search"
+    write(tmp_path / "settle.csv", recheck.SETTLE_COLUMNS, rows)
+    with pytest.raises(SystemExit):
+        recheck.settle_sheet()  # final answers present: never rewritten
+    recheck.settle()
+    settled = {r["sample_id"]: r for r in csv.DictReader(open(tmp_path / "settled.csv", encoding="utf-8"))}
+    assert settled["cov004"]["match"] == "Q9" and "code search" in settled["cov004"]["notes"]
+    assert settled["cov001"]["match"] == "Q1" and settled["cov003"]["match"] == "none"
+    first_pass = {r["sample_id"]: r["match"] for r in csv.DictReader(open(tmp_path / "sheet.csv", encoding="utf-8"))}
+    assert first_pass["cov004"] == "Q4"
+
 
 def test_local_language_rates_leave_out_entries_without_a_local_language(tmp_path, monkeypatch):
     import src.coverage_audit.fill as fill
