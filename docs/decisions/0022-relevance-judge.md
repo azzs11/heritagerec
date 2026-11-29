@@ -83,3 +83,17 @@ is the strongest candidate that does.
 - Steps: `src.benchmark.judging pool` (union of each run's top 10), `pilot` (100 pairs: 50 English, 25 Hindi,
   25 Kannada, half from ranks 1-3), `agreement` (weighted kappa, linear, overall and per language), `qrels`.
 
+
+## Implementation note: batched judging (29 Nov 2026)
+
+- The notebook judges `BATCH` = 8 pairs at once, left-padded, with the same model, revision, prompt, 4-bit loading
+  and greedy decoding, as the query generation notebook does (decision 0021). Pilot pairs still come first; inside
+  each group pairs are ordered by prompt length so a batch needs little padding. A batch that runs out of GPU memory
+  is split in half and retried. Each output records its `batch_size`.
+- Why: one pair at a time made the judge the slowest step before the interim checkpoint. Batching changes speed,
+  not the judge; padded batches in float16 can differ from single-pair runs in rare near-ties, which is why the
+  batch size is saved with every label.
+- A run stops cleanly after `STOP_AFTER_HOURS` = 11 (Kaggle's limit is 12) and continues in a new version from the
+  attached earlier output, skipping pairs already judged.
+- Judging in rounds needs no change: `judging pool` keeps stable pair ids, so pooling later runs (dense, reranker)
+  adds only new pairs, and the notebook judges only those.
