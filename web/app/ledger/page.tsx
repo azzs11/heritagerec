@@ -9,6 +9,17 @@ import { useResource } from "@/lib/useResource";
 
 import s from "../pages.module.css";
 
+/** A setting as a reader would write it: lists joined, small objects as "k1 0.9, b 0.4", not raw JSON. */
+function readable(v: unknown): string {
+  if (Array.isArray(v)) return v.map(readable).join(", ");
+  if (v && typeof v === "object") {
+    return Object.entries(v as Record<string, unknown>)
+      .map(([k, x]) => `${k.replace(/_/g, " ")} ${readable(x)}`)
+      .join(", ");
+  }
+  return String(v);
+}
+
 export default function Ledger() {
   const rows = useResource(api.ledger, "ledger");
   const health = useResource(api.health, "health");
@@ -45,7 +56,7 @@ export default function Ledger() {
                         {h[k].status === "ok"
                           ? Object.entries(h[k])
                               .filter(([key]) => key !== "status")
-                              .map(([key, v]) => `${key}: ${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
+                              .map(([key, v]) => `${key}: ${readable(v)}`)
                               .join(" · ")
                           : `${h[k].reason}. To fix: ${h[k].fix}`}
                       </td>
@@ -55,7 +66,7 @@ export default function Ledger() {
                     <tr key={k}>
                       <td>{k.replace(/_/g, " ")}</td>
                       <td>
-                        <Seal kind="pending">not built yet</Seal>
+                        <Seal kind="pending">{v.status}</Seal>
                       </td>
                       <td className={s.small}>{v.see}</td>
                     </tr>
