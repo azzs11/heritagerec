@@ -161,3 +161,11 @@ coverage-audit table and a results-by-coverage-tier table.
 - Queries: a `target_entity` and `coverage_tier` column in the query file.
 - `docs/plan/analysis_plan.md`: the tier hypotheses, written in before any test run.
 - The author's time: confirming about 300 audit matches.
+
+## Note: the split stays fixed through the top-up (29 Nov 2026, author's decision)
+
+`curation finalize` on 29 Nov gave 200 queries (40 dev, 160 test) with no sparse-tier query: 32 queries name a
+target entity and all of them are middle or rich (`results/queries/split_v1.md`). The top-up of step 3 is needed.
+Dev runs started on the 40 dev queries the same day, so the split of these 200 is now fixed: the top-up queries
+(at least 8 dev, 30 test) get a split of their own and are added beside them, flagged as top-up. Re-splitting all
+queries together could move a dev query that systems have already run on into the sealed test set.
