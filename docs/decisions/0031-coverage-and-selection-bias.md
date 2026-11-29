@@ -169,3 +169,22 @@ target entity and all of them are middle or rich (`results/queries/split_v1.md`)
 Dev runs started on the 40 dev queries the same day, so the split of these 200 is now fixed: the top-up queries
 (at least 8 dev, 30 test) get a split of their own and are added beside them, flagged as top-up. Re-splitting all
 queries together could move a dev query that systems have already run on into the sealed test set.
+
+## Change: where the top-up queries come from (29 Nov 2026, author's decision)
+
+Step 3 drew top-up backstories from audit entries that have an item and are in the corpus. On 29 Nov no audit
+entry met both conditions: every sparse-tier audit entry lacks a corpus document, because the entries without a
+Wikipedia article in English, Hindi or Kannada never entered the corpus. Three options were weighed: (A) draw from
+the corpus's own sparse-tier entities, (B) use sparse audit entries outside the corpus, whose queries could have no
+relevant document, (C) drop the quota and report the tier results as underpowered. The author chose A.
+
+- `src/queries/topup.py`: an entity is eligible when a corpus document is about it, the gazetteer gives it an
+  English label and a heritage type (site, culture, person, polity, style), and its provisional tier is sparse. The
+  draw is seeded (20261129) and uses the tier alone. Counts: `results/queries/topup_cells_v1.json`.
+- 38 slots (8 dev, 30 test; English, Hindi and Kannada in the benchmark's proportions), each with two reserve
+  entities. Query types are simple, entity and complex: a concept query names no entity, so it cannot be about one.
+- The split is fixed in the cells, slot by slot; `curation finalize` keeps the 200 benchmark queries' split
+  unchanged and flags the top-up queries (`topup` in the query file).
+- Generation: the same notebook, model, revision and settings. The backstory prompt names the entity in place of
+  the area, region and period (`prompts.py`, version `v1-topup`); the benchmark's own prompts are unchanged.
+- The author curates the top-up queries like the others and marks the target entity from the query and backstory.
