@@ -5,12 +5,22 @@ searches but none of the first answers, so the second pass is blind to the first
 the first pass, or by a second person. `agreement` compares the two passes: the share of entries where both give
 the same item (or both say none), with a Wilson 95% interval, and lists every disagreement for a look.
 
+`settle-sheet` lists every disagreement with both answers and both passes' notes, for the author to give the final
+answer with a reason. `settle` writes a settled copy of the matching sheet: the first pass with those final answers.
+The first pass itself is never changed, so the agreement above stays reportable as it was measured; the coverage rates
+are then rebuilt from the settled copy with `src.coverage_audit.fill`.
+
 Usage:
     uv run python -m src.coverage_audit.recheck sheet
     uv run python -m src.coverage_audit.recheck agreement
+    uv run python -m src.coverage_audit.recheck settle-sheet
+    uv run python -m src.coverage_audit.recheck settle
+    uv run python -m src.coverage_audit.fill --sheet results/coverage_audit/match_sheet_settled_v1.csv
 Files:
-    results/coverage_audit/recheck_sheet_v1.csv    for the second pass: fill in `match`
-    results/coverage_audit/recheck_v1.json, .md     agreement and the disagreements
+    results/coverage_audit/recheck_sheet_v1.csv        for the second pass: fill in `match`
+    results/coverage_audit/recheck_v1.json, .md         agreement and the disagreements
+    results/coverage_audit/settle_sheet_v1.csv          for the author: fill in `final` (a QID or none) and `reason`
+    results/coverage_audit/match_sheet_settled_v1.csv   the first pass with the settled answers
 """
 
 import argparse
@@ -25,6 +35,12 @@ SHEET = RESULTS / "match_sheet_v1.csv"
 SAMPLE = RESULTS / "sample_v1.csv"
 RECHECK = RESULTS / "recheck_sheet_v1.csv"
 OUT = RESULTS / "recheck_v1"
+SETTLE = RESULTS / "settle_sheet_v1.csv"
+SETTLED = RESULTS / "match_sheet_settled_v1.csv"
+SETTLE_COLUMNS = [
+    "sample_id", "stratum", "name", "locality", "district", "state", "place_item", "candidates",
+    "first_match", "first_searched", "first_notes", "second_match", "second_searched", "second_notes", "final", "reason",
+]  # fmt: skip
 
 
 def normalise(match: str) -> str:
@@ -83,10 +99,68 @@ def agreement() -> None:
     print(f"agree on {len(same)} of {len(both)}")
 
 
+def settle_sheet() -> None:
+    if SETTLE.exists() and any(r["final"].strip() for r in read_csv(SETTLE)):
+        raise SystemExit(f"{SETTLE.name} already has final answers; it is never rewritten")
+    if not OUT.with_suffix(".json").exists():
+        raise SystemExit("run `agreement` first")
+    disagreements = json.loads(OUT.with_suffix(".json").read_text())["disagreements"]
+    first = {r["sample_id"]: r for r in read_csv(SHEET)}
+    second = {r["sample_id"]: r for r in read_csv(RECHECK)}
+    rows = []
+    for d in disagreements:
+        a, b = first[d["sample_id"]], second[d["sample_id"]]
+        rows.append(
+            {
+                **{c: a.get(c, "") for c in SETTLE_COLUMNS},
+                "first_match": a["match"],
+                "first_searched": a["searched"],
+                "first_notes": a["notes"],
+                "second_match": b["match"],
+                "second_searched": b["searched"],
+                "second_notes": b["notes"],
+                "final": "",
+                "reason": "",
+            }
+        )
+    with open(SETTLE, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=SETTLE_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"{SETTLE.name}: {len(rows)} disagreements to settle")
+
+
+def settle() -> None:
+    rows = read_csv(SETTLE)
+    problems = [
+        r["sample_id"]
+        for r in rows
+        if not (QID.match(r["final"].strip()) or r["final"].strip().lower() == "none") or not r["reason"].strip()
+    ]
+    if problems:
+        raise SystemExit(f"each row needs `final` (a QID or none) and a `reason`: {', '.join(problems)}")
+    final = {r["sample_id"]: (normalise(r["final"]), r["reason"].strip()) for r in rows}
+    sheet_rows = read_csv(SHEET)
+    changed = 0
+    for r in sheet_rows:
+        if r["sample_id"] in final:
+            answer, reason = final[r["sample_id"]]
+            if normalise(r["match"]) != answer:
+                changed += 1
+            r["match"] = answer
+            r["notes"] = f"{r['notes']} | settled after the second pass: {reason}".strip(" |")
+    with open(SETTLED, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=SHEET_COLUMNS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(sheet_rows)
+    print(f"{SETTLED.name}: {len(final)} settled, {changed} differ from the first pass")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["sheet", "agreement"])
-    {"sheet": sheet, "agreement": agreement}[parser.parse_args().step]()
+    parser.add_argument("step", choices=["sheet", "agreement", "settle-sheet", "settle"])
+    steps = {"sheet": sheet, "agreement": agreement, "settle-sheet": settle_sheet, "settle": settle}
+    steps[parser.parse_args().step]()
 
 
 if __name__ == "__main__":
