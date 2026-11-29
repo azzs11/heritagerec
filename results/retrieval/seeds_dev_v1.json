@@ -1,0 +1,16 @@
+{
+  "generated": "2026-11-29T14:48:37Z",
+  "commit": "2a340de89e88e2bc01ebc9839f3760522bc1d1f7",
+  "queries": 40,
+  "with_seeds": 36,
+  "with_seeds_by_language": {
+    "en": "32 of 32",
+    "hi": "2 of 4",
+    "kn": "2 of 4"
+  },
+  "mentions_by_method": {
+    "exact": 31,
+    "fuzzy": 14
+  },
+  "seeds_file": "data/queries/dev_v1_seeds.tsv"
+}
