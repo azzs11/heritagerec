@@ -158,3 +158,15 @@ copied here.
   linkable-entity share (query linker, decision 0026). Tiers are provisional until the corpus freeze
   (`src/queries/tiers.py`). If a quota is short, 0031's top-up from audit entries applies before any test run.
 
+
+## Implementation note: how the 200 queries ran (29 Nov 2026)
+
+Read from `results/queries/generation_v1/outputs.jsonl`; every output records its settings and environment.
+
+- 78 cells were generated one at a time (repository commit `b4d4e99`, transformers 5.24.0). The run was too slow
+  for Kaggle's time limit, so the other 122 were generated in batches of 8 with left padding (commit `7984924`,
+  transformers 5.24.1). Model, revision, prompts, 4-bit loading and greedy decoding are the same for all 200; the
+  batch size and padding are recorded per output.
+- Batching with padding can change a greedy output in rare near-ties, so the two groups are not guaranteed to be
+  word-for-word what the other setting would give. Every query was curated by the author either way, and the
+  outputs say which group each query came from.
