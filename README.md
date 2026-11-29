@@ -48,23 +48,42 @@ them, the centuries they share, and a way to get there.
 **Lab** is where the system tries to break itself, run live each time the page opens. **Ledger** traces every
 number on the site to the file that produced it and the commit that built it.
 
-## What is known, and what is not yet
+## Where it stands, honestly
 
-| | State |
+Short version: everything needed to answer the question is built, the questions are written, and the judging is
+being set up. The answer itself isn't in yet. Here is the longer version, piece by piece.
+
+| Piece | Where it is |
 | --- | --- |
-| The archive | Built and frozen per version. Documents from Wikipedia (en, hi, kn), The Met, the Cleveland Museum of Art, the Art Institute of Chicago, the Wellcome Collection and the Internet Archive. Every count lives in the generated [data card](docs/data_card.md). |
-| The knowledge graph | Built from Wikidata statements only, never from text similarity, so "graph against text" is a clean comparison. Statistics are in [`results/graph/core_v1.md`](results/graph/core_v1.md). |
-| The text lens and the graph lens | Running: BM25 and BM25+RM3 per language; PageRank from linked entities. |
-| Dense retrieval, fusion, the reranker, learning to rank | Code in progress, no runs yet: each is marked *not built* wherever it would appear. |
-| The benchmark | 200 questions written from descriptions of who is searching and why, curated by hand, 40 of them in Hindi or Kannada. Being made now; the test half stays sealed until the analysis plan is frozen. |
-| **The verdict** | **None yet.** No number about which lens is better will appear anywhere until the benchmark is judged and every result can be rebuilt from a tagged commit. |
+| **The archive** | Built and frozen per version. Wikipedia in English, Hindi and Kannada, plus The Met, the Cleveland Museum of Art, the Art Institute of Chicago, the Wellcome Collection and public-domain books from the Internet Archive. Every count is in the generated [data card](docs/data_card.md), not here, because counts typed into a README go stale. |
+| **The knowledge graph** | Built from Wikidata statements and nothing else. No "these two texts look alike" edges ever get in, otherwise "graph against text" would quietly turn into "text against text". Statistics: [`results/graph/core_v1.md`](results/graph/core_v1.md). |
+| **The text side** | BM25 and BM25+RM3 per language, an entity-expanded BM25 that adds the names Wikidata knows for each entity, and translate-then-search for the Hindi and Kannada questions. |
+| **The meaning side** | Four dense models (two MiniLMs, multilingual-e5, BGE-M3). The code is done; the passages are being encoded on a free GPU. |
+| **The graph side** | Personalised PageRank, starting from the entities a question names, at three settings for how much the huge hub nodes (a whole century, a whole country) get to shout. |
+| **Putting them together** | Reciprocal rank fusion, a cross-encoder reranker and LambdaMART with graph features, all written and tested. Fusion and the reranker wait for the dense runs; LambdaMART waits for relevance labels to learn from. |
+| **The questions** | 200 of them, written by a model from descriptions of real people searching (a teacher planning a lesson, a pilgrim planning a trip, a researcher chasing a source), then read, fixed or thrown out by hand. 40 are in Hindi or Kannada. They are split into 40 for development and 160 for the final test, and the test half stays sealed until the analysis plan is frozen. Curation counts: [`results/queries/split_v1.md`](results/queries/split_v1.md). |
+| **The judging** | Being set up on the development questions: the pool of documents to judge is built. An open-weight model labels each (question, document) pair 0 to 3, and a person labels a blind sample first, so the model's agreement with a human is known before its labels are trusted. |
+| **The verdict** | **Not yet.** No claim about which side wins will appear anywhere until the test questions are judged and every number can be rebuilt from a tagged commit. |
 
-The study is also auditing its own blind spot: it only knows heritage that Wikidata already describes. A sample
-of official monument lists (ASI, Karnataka, Madhya Pradesh, UNESCO) is being matched against Wikidata by hand. The
-results will be reported by how well each place is covered, so the paper can say where the graph's help stops
-([decision 0031](docs/decisions/0031-coverage-and-selection-bias.md)).
+### The blind spot it is measuring on itself
+
+A graph built from Wikidata can only know what Wikidata knows. So the study checks how much that is: about 300
+entries from official monument lists (the Archaeological Survey of India, Karnataka, Madhya Pradesh, UNESCO)
+were matched to Wikidata by hand, and a blind second pass a few days later re-checked a sample of them.
+
+The first finding is already uncomfortable. Plenty of protected monuments *have* a Wikidata item, but many of
+those items are nearly empty: no description, no label in Hindi or Kannada, no Wikipedia article in any language.
+In practice the graph knows the famous places well and the rest barely at all. That's why every result will be
+reported by how well its target is covered, and the benchmark gets extra questions about thinly described places
+so that "sparse" has enough data behind it
+([decision 0031](docs/decisions/0031-coverage-and-selection-bias.md)). Rates, with their intervals, are in
+[`results/coverage_audit/coverage_v1.md`](results/coverage_audit/coverage_v1.md), and the second-pass agreement is
+in [`results/coverage_audit/recheck_v1.md`](results/coverage_audit/recheck_v1.md).
 
 ## The rules it keeps
+
+A study like this is only worth something if you can catch it out. So it keeps a few rules, strictly.
+
 
 - **Every number is read from a file a script wrote.** Nothing is typed in by hand, on the site or in the paper.
 - **Every choice has a record.** [`docs/decisions/`](docs/decisions/) holds one file per design decision, with
@@ -79,7 +98,10 @@ results will be reported by how well each place is covered, so the paper can say
   against human labels on a held-out set, with the agreement reported.
 - **Not built means not built.** A missing part says so, with its reason, rather than showing a placeholder.
 
-## Run it
+## Run it yourself
+
+It runs on an ordinary laptop. The GPU jobs (encoding, translation, judging) live in `notebooks/` and run on
+free Kaggle or Colab GPUs; only their results come back.
 
 You need Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node.js with npm, and a Java 21 JDK for the search
 indexes (set `JAVA_HOME` in `.env`).
@@ -107,12 +129,12 @@ accessibility violation (axe).
 | Path | What it holds |
 | --- | --- |
 | `src/corpus/` | The archive: entity lists, collectors, gazetteer, linking, snapshot, data card |
-| `src/graph/`, `src/graph_retrieval/` | The Wikidata graph, and PageRank with the query linker |
-| `src/retrieval/` | BM25 and BM25+RM3 per language, dense baselines, reciprocal rank fusion |
+| `src/graph/`, `src/graph_retrieval/` | The Wikidata graph; PageRank, the query linker and graph features |
+| `src/retrieval/` | BM25 and BM25+RM3 per language, entity-expanded BM25, dense baselines, fusion, the reranker, LambdaMART |
 | `src/queries/` | The benchmark's information-need grid, generation, curation, split and coverage tiers |
 | `src/benchmark/` | The judge's prompt, pools, human validation, evaluation (ir-measures), the tier analysis |
 | `src/coverage_audit/` | Official monument lists against Wikidata (decisions 0031, 0032) |
-| `notebooks/` | The runs that need a GPU (Kaggle or Colab): query generation, judging, dense encoding, translation |
+| `notebooks/` | The runs that need a GPU (Kaggle or Colab): query generation, judging, dense encoding, translation, reranking |
 | `server/`, `web/` | The interface: a FastAPI server and a static Next.js site ([`web/README.md`](web/README.md)) |
 | `docs/` | The [specification](docs/plan/specification.md), decision records, data card, data notes |
 | `results/` | Every generated report, each naming the commit that built it |
