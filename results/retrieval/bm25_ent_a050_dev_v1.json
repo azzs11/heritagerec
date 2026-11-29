@@ -1,0 +1,1592 @@
+{
+  "generated": "2026-11-29T14:50:35Z",
+  "commit": "2a340de89e88e2bc01ebc9839f3760522bc1d1f7",
+  "alpha": 0.5,
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4
+  },
+  "queries": 40,
+  "queries_with_entities": 36,
+  "per_query": {
+    "q002": {
+      "entities": [
+        "Q2624660",
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Patachitra",
+            "Pattachitra",
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 22
+        },
+        "hi": {
+          "names": [
+            "पट्टचित्र",
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 9
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q003": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 20
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q019": {
+      "entities": [
+        "Q80706"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Architecture in Hinduism",
+            "Hindu architecture",
+            "Hindu sacred architecture",
+            "Hindu temple architecture"
+          ],
+          "terms": 10
+        },
+        "hi": {
+          "names": [
+            "हिंदू मंदिर वास्तुकला",
+            "हिन्दू मंदिर स्थापत्य"
+          ],
+          "terms": 4
+        },
+        "kn": {
+          "names": [
+            "ಹಿಂದೂ ದೇವಾಲಯ ವಾಸ್ತುಶಿಲ್ಪ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q022": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 20
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q024": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 19
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q026": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 21
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q033": {
+      "entities": [
+        "Q2014687",
+        "Q1071518"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Odissi",
+            "Orissi",
+            "Chhau dance"
+          ],
+          "terms": 9
+        },
+        "hi": {
+          "names": [
+            "ओड़िसी",
+            "ओडिशी",
+            "ओडिसी",
+            "छऊ",
+            "छऊ नृत्य"
+          ],
+          "terms": 4
+        },
+        "kn": {
+          "names": [
+            "ಒಡಿಸ್ಸಿ ಶಾಸ್ತ್ರೀಯ ನೃತ್ಯ",
+            "ಚೌ ನೃತ್ಯ"
+          ],
+          "terms": 4
+        }
+      }
+    },
+    "q037": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 21
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q041": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 22
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q050": {
+      "entities": [
+        "Q167298",
+        "Q2301769"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Khajuraho Group of Monuments",
+            "Khajuraho Hindu temples",
+            "Khajuraho Jain temples",
+            "Khajuraho temples",
+            "Kharjuravahaka",
+            "Chandel",
+            "Chandel district"
+          ],
+          "terms": 14
+        },
+        "hi": {
+          "names": [
+            "खजुराहो जैन मंदिर",
+            "खजुराहो मंदिर्",
+            "खजुराहो स्मारकों का समूह",
+            "खजुराहो हिंदू मंदिर",
+            "खर्जुरावाहाका",
+            "चंडेल जिला",
+            "चन्डेल जिला"
+          ],
+          "terms": 9
+        },
+        "kn": {
+          "names": [
+            "ಖಜುರಾಹೊ ಸ್ಮಾರಕಗಳ ತಾಣ",
+            "ಖಜುರಾಹೊ ಸ್ಮಾರಕಗಳು"
+          ],
+          "terms": 4
+        }
+      }
+    },
+    "q060": {
+      "entities": [
+        "Q2308237",
+        "Q1164"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Ahom Kingdom",
+            "Kingdom of Ahom",
+            "Asom",
+            "Assam",
+            "Axom",
+            "IN-AS",
+            "The Land of Red Rivers and Blue Hills"
+          ],
+          "terms": 16
+        },
+        "hi": {
+          "names": [
+            "अहोम राज्य",
+            "असम"
+          ],
+          "terms": 3
+        },
+        "kn": {
+          "names": [
+            "ಅಹೋಮ್ ಸಾಮ್ರಾಜ್ಯ",
+            "ಅಸ್ಸಾಂ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q064": {
+      "entities": [
+        "Q839500",
+        "Q1186"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Kathakali",
+            "God's Own Country",
+            "IN-KL",
+            "Keral",
+            "Kerala",
+            "Keralam",
+            "Kerla",
+            "Land of coconuts"
+          ],
+          "terms": 19
+        },
+        "hi": {
+          "names": [
+            "कथकलि",
+            "कथकली",
+            "कथकली नृत्य",
+            "रामनाट्ट्म",
+            "केरल",
+            "केरलम"
+          ],
+          "terms": 5
+        },
+        "kn": {
+          "names": [
+            "ಕಥಕ್ಕಳಿ",
+            "ರಾಮಾಣಾಟಂ",
+            "ಕೇರಳ",
+            "ಕೇರಳಂ",
+            "ಕೇರಳಮ್"
+          ],
+          "terms": 5
+        }
+      }
+    },
+    "q067": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 20
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q069": {
+      "entities": [
+        "Q2301769",
+        "Q178948"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Chandel",
+            "Chandel district",
+            "Khajuraho"
+          ],
+          "terms": 7
+        },
+        "hi": {
+          "names": [
+            "चंडेल जिला",
+            "चन्डेल जिला",
+            "खजुराहा",
+            "खजुराहो"
+          ],
+          "terms": 3
+        },
+        "kn": {
+          "names": [
+            "ಖಜುರಾಹೊ",
+            "ಖಜುರಾಹೋದ ದೇವಾಲಯ ಸಮೂಹ"
+          ],
+          "terms": 4
+        }
+      }
+    },
+    "q072": {
+      "entities": [
+        "Q2014687"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Odissi",
+            "Orissi"
+          ],
+          "terms": 10
+        },
+        "hi": {
+          "names": [
+            "ओड़िसी",
+            "ओडिशी",
+            "ओडिसी"
+          ],
+          "terms": 2
+        },
+        "kn": {
+          "names": [
+            "ಒಡಿಸ್ಸಿ ಶಾಸ್ತ್ರೀಯ ನೃತ್ಯ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q075": {
+      "entities": [
+        "Q167639"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Karnata Kingdom",
+            "Kingdom of Bisnegar",
+            "Vijayanagar Empire",
+            "Vijayanagara Empire",
+            "Vijayangara"
+          ],
+          "terms": 11
+        },
+        "hi": {
+          "names": [
+            "विजयनगर साम्राज्य"
+          ],
+          "terms": 2
+        },
+        "kn": {
+          "names": [
+            "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ"
+          ],
+          "terms": 2
+        }
+      }
+    },
+    "q082": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 20
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q083": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 23
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q085": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 21
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q095": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 21
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q098": {
+      "entities": [
+        "Q201022",
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "ethnic dance",
+            "folk dance",
+            "folkloric dance",
+            "traditional dance",
+            "сhoreographic folklore",
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 29
+        },
+        "hi": {
+          "names": [
+            "लोक नृत्य",
+            "लोकनृत्य",
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 11
+        },
+        "kn": {
+          "names": [
+            "ಜನಪದ ನೃತ್ಯಗಳು",
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 5
+        }
+      }
+    },
+    "q102": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 20
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q110": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 23
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q120": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 24
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q128": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 34
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q129": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 30
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q130": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 23
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q133": {
+      "entities": [
+        "Q668",
+        "Q1188"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu",
+            "IN-MP",
+            "Madhya Pradesh"
+          ],
+          "terms": 34
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान",
+            "मध्य प्रदेश"
+          ],
+          "terms": 10
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ",
+            "ಮಧ್ಯ ಪ್ರದೇಶ"
+          ],
+          "terms": 5
+        }
+      }
+    },
+    "q134": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 30
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q148": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 24
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q150": {
+      "entities": [
+        "Q668",
+        "Q2018662"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu",
+            "Western Ganga",
+            "Western Ganga dynasty"
+          ],
+          "terms": 28
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान",
+            "पश्चिम गंग वंश",
+            "पश्चिमी गंग वंश"
+          ],
+          "terms": 11
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ",
+            "ಗಂಗ",
+            "ಗಂಗ ವಂಶ",
+            "ಗಂಗರು"
+          ],
+          "terms": 6
+        }
+      }
+    },
+    "q151": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 31
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 8
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q161": {
+      "entities": [
+        "Q1308627"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Madhya Bharat"
+          ],
+          "terms": 2
+        },
+        "hi": {
+          "names": [
+            "मध्य भारत"
+          ],
+          "terms": 8
+        }
+      }
+    },
+    "q170": {
+      "entities": [],
+      "indexes": {
+        "hi": {
+          "names": [],
+          "terms": 2
+        }
+      }
+    },
+    "q175": {
+      "entities": [],
+      "indexes": {
+        "hi": {
+          "names": [],
+          "terms": 6
+        }
+      }
+    },
+    "q178": {
+      "entities": [
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 13
+        },
+        "hi": {
+          "names": [
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 22
+        },
+        "kn": {
+          "names": [
+            "ಭಾರತ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "q182": {
+      "entities": [
+        "Q1800",
+        "Q321475",
+        "Q42941",
+        "Q668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Cochin",
+            "Kochi",
+            "Kochi, India",
+            "Coylan",
+            "Coylang",
+            "Desinganadu",
+            "Kollam",
+            "Kollam, India",
+            "Kollam, Kerala",
+            "Land of Cashewnuts",
+            "Quilon",
+            "Tarshish",
+            "Agra",
+            "Agra, India",
+            "Agrah",
+            "Al Hind",
+            "Bharat Ganarajya",
+            "Bharata",
+            "Bharatvarsh",
+            "Hindoostan",
+            "Hindustan",
+            "India",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu"
+          ],
+          "terms": 26
+        },
+        "hi": {
+          "names": [
+            "कोचीन",
+            "कोच्चि",
+            "कोल्लम",
+            "आगरा",
+            "ताज का शहर",
+            "आर्यवर्त",
+            "इंडिया",
+            "इण्डिया",
+            "भारत",
+            "भारत गणराज्य",
+            "भारतवर्ष",
+            "हिंदुस्तान",
+            "हिन्दुस्तान",
+            "हिन्दोस्तान"
+          ],
+          "terms": 14
+        },
+        "kn": {
+          "names": [
+            "ಕೊಚ್ಚಿ",
+            "ಕೊಚ್ಚಿನ್",
+            "ಭಾರತ",
+            "ಕೇರಳ",
+            "ಕೊಯ್ಲಾಂಗ್",
+            "ಕೊಯ್ಲಾನ್",
+            "ಕೊಲ್ಲಂ",
+            "ಕ್ವಿಲಾನ್",
+            "ಗೋಡಂಬಿ ಭೂಮಿ",
+            "ತಾರ್ಶಿಶ್",
+            "ದೇಸಿಂಗನಾಡು",
+            "ಆಗ್ರಾ",
+            "ಭಾರತವರ್ಷ",
+            "ಹಿಂದುಸ್ತಾನ"
+          ],
+          "terms": 18
+        }
+      }
+    },
+    "q189": {
+      "entities": [
+        "Q1584013"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Yaksha gana",
+            "Yakshagana"
+          ],
+          "terms": 3
+        },
+        "hi": {
+          "names": [
+            "यक्षगान",
+            "यक्षगाना"
+          ],
+          "terms": 2
+        },
+        "kn": {
+          "names": [
+            "ಯಕ್ಷ ಗಾನ",
+            "ಯಕ್ಷಗಾನ"
+          ],
+          "terms": 4
+        }
+      }
+    },
+    "q193": {
+      "entities": [],
+      "indexes": {
+        "kn": {
+          "names": [],
+          "terms": 11
+        }
+      }
+    },
+    "q199": {
+      "entities": [],
+      "indexes": {
+        "kn": {
+          "names": [],
+          "terms": 14
+        }
+      }
+    }
+  }
+}

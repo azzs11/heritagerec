@@ -37,7 +37,8 @@ def main() -> None:
     a = p.parse_args()
     rows = list(csv.reader(open(a.queries, encoding="utf-8"), delimiter="\t"))
     gaz = load()
-    out = a.queries.with_name(f"{a.queries.stem}_seeds.tsv")
+    # Resolved, so the report can name the file relative to the repository when the path was given relative.
+    out = a.queries.resolve().with_name(f"{a.queries.stem}_seeds.tsv")
     linked, methods, by_lang = 0, Counter(), Counter()
     total_lang = Counter(lang for _, lang, _ in rows)
     with open(out, "w", encoding="utf-8", newline="") as f:

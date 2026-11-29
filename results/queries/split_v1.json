@@ -1,0 +1,76 @@
+{
+  "generated": "2026-11-29T14:44:03Z",
+  "commit": "2a340de89e88e2bc01ebc9839f3760522bc1d1f7",
+  "tiers": "provisional (decision 0031 fixes them on the frozen snapshot)",
+  "curation": {
+    "keep": 122,
+    "edit": 78,
+    "reject": 8
+  },
+  "queries": 200,
+  "by_split": {
+    "test": 160,
+    "dev": 40
+  },
+  "by_split_language_type": {
+    "dev/en/complex": 8,
+    "dev/en/concept": 8,
+    "dev/en/entity": 8,
+    "dev/en/simple": 8,
+    "dev/hi/complex": 1,
+    "dev/hi/concept": 1,
+    "dev/hi/entity": 1,
+    "dev/hi/simple": 1,
+    "dev/kn/complex": 1,
+    "dev/kn/concept": 1,
+    "dev/kn/entity": 1,
+    "dev/kn/simple": 1,
+    "test/en/complex": 32,
+    "test/en/concept": 32,
+    "test/en/entity": 32,
+    "test/en/simple": 32,
+    "test/hi/complex": 4,
+    "test/hi/concept": 4,
+    "test/hi/entity": 4,
+    "test/hi/simple": 4,
+    "test/kn/complex": 4,
+    "test/kn/concept": 4,
+    "test/kn/entity": 4,
+    "test/kn/simple": 4
+  },
+  "by_split_tier": {
+    "dev/no entity": 34,
+    "dev/rich": 6,
+    "test/no entity": 134,
+    "test/middle": 1,
+    "test/rich": 25
+  },
+  "sparse_quota": {
+    "test": {
+      "needed": 30,
+      "have": 0,
+      "met": false
+    },
+    "dev": {
+      "needed": 8,
+      "have": 0,
+      "met": false
+    }
+  },
+  "linkable_share": {
+    "en/complex": 1.0,
+    "en/concept": 1.0,
+    "en/entity": 0.9,
+    "en/simple": 1.0,
+    "hi/complex": 0.8,
+    "hi/concept": 0.6,
+    "hi/entity": 0.6,
+    "hi/simple": 1.0,
+    "kn/complex": 0.0,
+    "kn/concept": 0.2,
+    "kn/entity": 0.6,
+    "kn/simple": 0.2
+  },
+  "linkable_share_overall": 0.88,
+  "test_sha256": "8ea6baadd831c8770b97f4646be95eb6fc86db6255fc37a47bfda485c4752866"
+}

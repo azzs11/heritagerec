@@ -337,6 +337,8 @@ mlflow/
 # TensorBoard
 runs/
 tensorboard/
+# Retrieval run files (TREC format) are results of the study and are kept in git.
+!results/retrieval/runs/
 
 # Weights & Biases
 wandb/
