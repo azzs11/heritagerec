@@ -1,0 +1,33 @@
+{
+  "seed": 20261129,
+  "eligible": 1824,
+  "eligible_by_type": {
+    "site": 1699,
+    "culture": 93,
+    "person": 9,
+    "polity": 23
+  },
+  "slots": {
+    "dev/en/complex": 2,
+    "dev/en/entity": 2,
+    "dev/en/simple": 2,
+    "dev/hi/entity": 1,
+    "dev/kn/simple": 1,
+    "test/en/entity": 8,
+    "test/en/simple": 8,
+    "test/en/complex": 8,
+    "test/hi/entity": 1,
+    "test/hi/simple": 1,
+    "test/hi/complex": 1,
+    "test/kn/complex": 1,
+    "test/kn/entity": 1,
+    "test/kn/simple": 1
+  },
+  "cells": 114,
+  "drawn_by_type": {
+    "site": 108,
+    "culture": 5,
+    "polity": 1
+  },
+  "tiers": "provisional (decision 0031 fixes them on the frozen snapshot)"
+}

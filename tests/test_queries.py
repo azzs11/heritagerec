@@ -173,3 +173,38 @@ def test_dev_tsv_has_no_header_and_no_stray_tabs(tmp_path):
     path = tmp_path / "dev.tsv"
     curation.write_tsv(path, [{"qid": "q001", "language": "kn", "text": "ಬೇಲೂರು\tದೇವಾಲಯ\nಶಿಲ್ಪ"}])
     assert path.read_text(encoding="utf-8") == "q001\tkn\tಬೇಲೂರು ದೇವಾಲಯ ಶಿಲ್ಪ\n"
+
+
+# ---------------------------------------------------------------- sparse top-up (src/queries/topup.py, decision 0031)
+
+
+def test_topup_prompt_names_the_entity_and_leaves_benchmark_prompts_alone():
+    from src.queries.prompts import PROMPT_VERSION, TOPUP_PROMPT_VERSION, prompt_version
+
+    cell = trial_cells()[0]
+    assert "Topic area:" in backstory_prompt(cell) and prompt_version(cell) == PROMPT_VERSION
+    topup = {**cell, "entity_label": "Payyakkal Bhagavathi Temple", "entity_type": "site"}
+    text = backstory_prompt(topup)
+    assert "Topic area:" not in text
+    assert "What they want to know about: Payyakkal Bhagavathi Temple, a heritage site or monument." in text
+    assert prompt_version(topup) == TOPUP_PROMPT_VERSION
+
+
+def test_topup_cells_fix_the_split_and_never_reuse_an_entity():
+    from src.queries import topup
+
+    pool = [{"qid": f"Q{i}", "label": f"Site {i}", "type": "site", "coverage_score": 0.1} for i in range(200)]
+    cells = topup.cells(pool)
+    assert cells == topup.cells(pool)  # seeded
+    slots = [c for c in cells if c["rank"] == 0]
+    assert Counter(c["split"] for c in slots) == {"dev": 8, "test": 30}
+    assert Counter((c["split"], c["language"]) for c in slots) == {
+        ("dev", "en"): 6, ("dev", "hi"): 1, ("dev", "kn"): 1,
+        ("test", "en"): 24, ("test", "hi"): 3, ("test", "kn"): 3,
+    }  # fmt: skip
+    assert {c["query_type"] for c in cells} <= {"simple", "entity", "complex"}  # a concept query names no entity
+    assert len({c["entity_qid"] for c in cells}) == len(cells) == 38 * 3
+    by_slot = {}
+    for c in cells:
+        by_slot.setdefault(c["slot"], set()).add((c["split"], c["language"], c["query_type"]))
+    assert all(len(v) == 1 for v in by_slot.values())  # reserves keep their slot's split, language and type
