@@ -50,8 +50,10 @@ export function Portrait({ data, language, label }: { data?: Data; language: str
           <circle className={s.dot} cx={x(data!.lon!)} cy={y(data!.lat!)} r={2.2} />
         </>
       ) : (
-        <text className={s.unknown} x={32} y={28} textAnchor="middle">
-          ?
+        // Said in words: a lone "?" at thumbnail size read as a broken image, not as an unrecorded place.
+        <text className={s.unknown} x={32} y={27} textAnchor="middle">
+          <tspan x={32}>no place</tspan>
+          <tspan x={32} dy={8}>recorded</tspan>
         </text>
       )}
       <line className={s.axis} x1={4} y1={54} x2={60} y2={54} />

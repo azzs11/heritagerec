@@ -34,7 +34,8 @@
 
 .unknown {
   fill: var(--ink-faint);
-  font-size: 10px;
+  font-size: 7px;
+  letter-spacing: 0.02em;
   font-family: var(--sans);
 }
 
