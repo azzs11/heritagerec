@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/atlas/", "/cases/", "/cases/?q=Hoysala%20temples%20Belur", "/graph/", "/graph/?node=Q668", "/ledger/", "/lab/", "/guide/", "/document/?id=wikipedia%3Aen%3A7051661"];
+const PAGES = ["/", "/atlas/", "/cases/", "/cases/?q=Hoysala%20temples%20Belur", "/graph/", "/graph/?node=Q668", "/ledger/", "/lab/", "/results/", "/guide/", "/document/?id=wikipedia%3Aen%3A7051661"];
 
 async function settle(page: Page) {
   await page.waitForLoadState("networkidle");
@@ -345,4 +345,23 @@ test("communities are rings of what they hold, as a network or where they lie", 
   // The same rings as text, for readers who do not see the drawing.
   await page.getByText("Every community, as text").click();
   await expect(page.getByRole("cell", { name: /Chennai, Chennai district/ })).toBeVisible();
+});
+
+test("the results page shows what is measured and says what each missing part waits for", async ({ page }) => {
+  const res = await page.request.get("http://127.0.0.1:8000/api/results");
+  test.skip(res.status() !== 200, "the interim report has not been generated");
+  const report = await res.json();
+  await page.goto("/results/");
+  await settle(page);
+  await expect(page.getByRole("heading", { name: "Does the graph beat the text?" })).toBeVisible();
+  await expect(page.getByText(/^interim$/).first()).toBeVisible();
+  // Each part either shows its table or names the file it waits for; never a number typed into the page.
+  for (const [part, available] of Object.entries(report.available as Record<string, boolean>)) {
+    if (!available && ["baselines", "judge_pilot", "translation_adequacy"].includes(part)) {
+      await expect(page.getByText(report.sources[part], { exact: true })).toBeVisible();
+    }
+  }
+  if (report.coverage_audit) {
+    await expect(page.getByRole("region", { name: "What Wikidata holds for official monument lists" })).toBeVisible();
+  }
 });
