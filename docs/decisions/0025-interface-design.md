@@ -197,3 +197,20 @@ the interface when their run files exist; no interface change should be needed b
   addition that does not move the phase 1 gates.
 - The 15-query validation judging sheet (phase 2) is built later in the same visual language, blind to systems.
 - CI gains the web checks; `.github/workflows/tests.yml` stops linting `api/`.
+
+## Addendum: the home page's lantern, and compressed answers (30 Nov 2026)
+
+The author asked which of a list of three.js effects (particle scatter, liquid-mask reveal, falling page, exploded
+product, jelly scroll, 3D road, spinning product, photo tunnel, spiral gallery, letter portal) the site could use.
+Most are product-marketing effects and would add a 3D library to pages that already load slowly on phones
+(Lighthouse, mobile, 29 Nov). One fits once adapted, because the site already has its picture made of points: the
+background sky is India drawn from the corpus's placed entities.
+
+- On the home page, over empty background, the pointer is a lantern: it lights the points around it, nudges them
+  aside (a damped spring returns them), and names the nearest place with the number of documents about it, in a
+  small label in front of the page. It is plain canvas, with no new dependency.
+- It answers only where the device can afford it: a fine pointer, no reduced motion, Data Saver off, and at least
+  4 GB of device memory. Elsewhere the sky stays a still image, as before. It never reacts over text, cards or
+  controls, and stays decoration (`aria-hidden`): the same places are available as information in the Atlas.
+- The server compresses its answers (`GZipMiddleware`): the places list behind every page drops from about 907 KB
+  to about 190 KB.

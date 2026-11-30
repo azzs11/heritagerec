@@ -56,3 +56,27 @@ Separately, sigma.js 4 should be tried once it has been out for a few months; th
 C. The graph stays in files, computed with scipy and drawn with sigma.js. The Neo4j export
 (`src/graph/neo4j_export.py`) is written now, not at release: it can be loaded any time for exploration, and its
 dumps are published with the 30 Nov interim snapshot (labelled interim) and with the corpus freeze.
+
+## Check: the export loads into Neo4j (30 Nov 2026)
+
+The export was loaded into a fresh Neo4j 5 Community database (the official `neo4j:5-community` Docker image) with
+`neo4j-admin database import full`, using the export's own files and settings. The node and relationship counts in
+the database equal those in `results/graph/neo4j_v1.md`, `schema.cypher` runs without error, and the four queries in
+`examples.cypher` return answers (the full-text index finds a place by its English, Hindi or Kannada name).
+`tests/test_neo4j_export.py` now checks, wherever the files exist, that the export holds exactly the nodes and the
+core and proximity edges of `data/graph/`, with no dangling ends, and that the files are byte-identical on a rebuild.
+
+To repeat it with Docker, from the repository root:
+
+    docker run --rm -v "$PWD/data/graph/neo4j_v1:/import" -v neo4j-data:/data neo4j:5-community \
+      neo4j-admin database import full neo4j --overwrite-destination --nodes=/import/nodes.csv.gz \
+      --relationships=/import/relationships_core.csv.gz --relationships=/import/relationships_proximity.csv.gz \
+      --array-delimiter=";"
+    docker run -d --name heritagerec-neo4j -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=none -v neo4j-data:/data \
+      neo4j:5-community
+
+then open http://localhost:7474 and run `schema.cypher`, then the examples.
+
+One thing the check showed: shortest paths in the full graph run through century nodes (a temple, "12th century", a
+museum object, "13th century", another temple), because a century joins thousands of nodes. That is why PageRank
+down-weights hubs (decision 0027); a Cypher user exploring chains of facts should exclude `IN_CENTURY` the same way.

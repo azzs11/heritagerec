@@ -14,6 +14,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from server import graph_rank as graph_rank_module
 from server import graph_views, keyword
@@ -31,6 +32,8 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
     app.add_middleware(
         CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_methods=["GET"]
     )
+    # Compressed answers: the places list behind every page is about 0.9 MB of JSON, which compresses several-fold.
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.state.parts = parts
 
     def need(name: str):
