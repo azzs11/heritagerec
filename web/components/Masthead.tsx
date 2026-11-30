@@ -18,6 +18,7 @@ const SECTIONS: [string, string][] = [
   ["/atlas/", "Atlas"],
   ["/graph/", "Graph"],
   ["/lab/", "Lab"],
+  ["/results/", "Results"],
   ["/ledger/", "Ledger"],
   ["/guide/", "Guide"],
 ];

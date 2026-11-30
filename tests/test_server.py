@@ -192,11 +192,17 @@ def test_every_route_degrades_when_nothing_is_on_disk(tmp_path):
         "/api/search?q=fort",
         "/api/explain?q=fort&doc=x",
         "/api/documents/x",
+        "/api/results",
     ]:
         r = client.get(url)
         assert r.status_code == 503, url
+    assert client.get("/api/results").json()["detail"]["fix"] == "uv run python -m src.benchmark.interim"
     assert client.get("/api/health").status_code == 200
     assert client.get("/api/ledger").json() == []
+    # Once the report exists, it is served exactly as written.
+    (tmp_path / "results/interim").mkdir(parents=True)
+    (tmp_path / "results/interim/checkpoint_v1.json").write_text('{"label": "INTERIM", "available": {}}')
+    assert client.get("/api/results").json() == {"label": "INTERIM", "available": {}}
 
 
 # ---------- fuzzing: nothing may answer 500 ----------

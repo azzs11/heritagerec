@@ -85,6 +85,8 @@
   height: auto;
   background: var(--paper-deep);
   min-height: 6rem;
+  /* A wide, short picture lifted to the minimum height is cropped, not stretched. */
+  object-fit: cover;
 }
 
 .tile a:hover img {

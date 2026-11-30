@@ -31,9 +31,10 @@
   min-width: 0;
 }
 
+/* The same gold ring as every other control, so a keyboard user sees where they are. */
 .queryBar input:focus-visible {
   border-color: var(--ink);
-  box-shadow: none;
+  box-shadow: var(--focus);
 }
 
 .queryBar select {

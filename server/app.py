@@ -149,6 +149,22 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
             rows.append(row)
         return rows
 
+    @app.get("/api/results")
+    def results() -> dict:
+        """The interim results, exactly as `src/benchmark/interim.py` wrote them from the result files (labelled
+        interim; parts not built yet say what they wait for). The site and the written report read the same file."""
+        path = paths.results / "interim/checkpoint_v1.json"
+        if not path.exists():
+            raise HTTPException(
+                503,
+                detail={
+                    "part": "results",
+                    "reason": "the interim report has not been generated",
+                    "fix": "uv run python -m src.benchmark.interim",
+                },
+            )
+        return json.loads(path.read_text(encoding="utf-8"))
+
     # ---------- documents ----------
 
     @app.get("/api/documents/{doc_id:path}/download")
