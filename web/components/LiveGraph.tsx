@@ -147,9 +147,13 @@ export function LiveGraph({
         labelWeight: "500",
         edgeLabelFont: '"Noto Sans", sans-serif',
         edgeLabelSize: 11,
-        labelDensity: 0.9,
-        labelGridCellSize: 90,
+        // Most names are wider than 90 px, so a 90 px label grid let neighbours overlap; a wider cell keeps one label
+        // per patch (the rest appear on hover or zoom). The padding keeps nodes, and the labels to their right, off
+        // the canvas edge, where the side panel would cut them.
+        labelDensity: 0.7,
+        labelGridCellSize: 150,
         labelRenderedSizeThreshold: 6,
+        stagePadding: 70,
         zIndex: true,
         defaultEdgeType: "line",
         nodeReducer: (key, attr) => {
