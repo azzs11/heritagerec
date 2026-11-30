@@ -45,7 +45,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SkyField />
         <Masthead />
         <Trail />
-        <main id="main">
+        {/* At least a screen tall, so the footer starts below the fold and is not pushed down as data arrives. */}
+        <main id="main" style={{ minHeight: "100vh" }}>
           {/* Navigations are transitions in the App Router, so pages fade and rise in; the masthead stays still. */}
           <ViewTransition default="page">{children}</ViewTransition>
         </main>
