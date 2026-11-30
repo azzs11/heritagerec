@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-24T03:21:24Z",
-  "commit": "dfe8c6113067469fcdc013e80d48856537442bb3",
+  "generated": "2026-11-30T16:09:17Z",
+  "commit": "fac02c352c8156345c9f5c18c695316dfe93bb0c",
   "progress": {
-    "matched": 294,
-    "none": 22
+    "matched": 292,
+    "none": 24
   },
   "strata": {
     "karnataka_state": {
@@ -11,30 +11,30 @@
       "done": 75,
       "measures": {
         "item on Wikidata": {
-          "k": 68,
+          "k": 66,
           "n": 75,
-          "share": 0.907,
+          "share": 0.88,
           "ci95": [
-            0.82,
-            0.954
+            0.787,
+            0.936
           ]
         },
         "monument code (P1371)": {
-          "k": 67,
+          "k": 65,
           "n": 75,
-          "share": 0.893,
+          "share": 0.867,
           "ci95": [
-            0.803,
-            0.945
+            0.772,
+            0.926
           ]
         },
         "English description": {
-          "k": 5,
+          "k": 4,
           "n": 75,
-          "share": 0.067,
+          "share": 0.053,
           "ci95": [
-            0.029,
-            0.147
+            0.021,
+            0.129
           ]
         },
         "Hindi label": {

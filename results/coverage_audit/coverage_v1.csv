@@ -53,11 +53,11 @@ cov051,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096784,S-KA-588,6,6,0,0
 cov052,karnataka_state,Karnataka,kn,0.094221,,matched,Q97097634,S-KA-597,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov053,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096834,S-KA-617,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov054,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096801,S-KA-606,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
-cov055,karnataka_state,Karnataka,kn,0.094221,yes,matched,Q97097635,S-KA-601,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
+cov055,karnataka_state,Karnataka,kn,0.094221,yes,none,,,,,,,,,,,,,,,,,,,,,,,
 cov056,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096847,S-KA-630,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov057,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096837,S-KA-621,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov058,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096853,S-KA-637,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
-cov059,karnataka_state,Karnataka,kn,0.094221,yes,matched,Q97096790,S-KA-595,6,6,0,0,False,False,True,True,False,,False,False,,False,False,,False,False,,False,0
+cov059,karnataka_state,Karnataka,kn,0.094221,yes,none,,,,,,,,,,,,,,,,,,,,,,,
 cov060,karnataka_state,Karnataka,kn,0.094221,yes,none,,,,,,,,,,,,,,,,,,,,,,,
 cov061,karnataka_state,Karnataka,kn,0.094221,,matched,Q19893067,S-KA-667,9,9,4,3,True,True,True,True,True,8194,False,False,,True,True,17513,True,True,17513,True,3
 cov062,karnataka_state,Karnataka,kn,0.094221,,matched,Q97096878,S-KA-662,6,6,0,0,False,False,False,True,False,,False,False,,False,False,,False,False,,False,0
@@ -197,7 +197,7 @@ cov195,hindi_belt_state,Madhya Pradesh,hi,0.100604,,matched,Q97101318,S-MP-173,7
 cov196,hindi_belt_state,Madhya Pradesh,hi,0.100604,,matched,Q142201259,S-MP-397,7,7,0,0,True,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov197,hindi_belt_state,Madhya Pradesh,hi,0.100604,,matched,Q98928422,S-MP-311,9,9,1,0,True,True,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov198,hindi_belt_state,Madhya Pradesh,hi,0.100604,yes,matched,Q97101037,S-MP-68,9,9,1,0,True,True,False,True,False,,False,False,,False,False,,False,False,,False,0
-cov199,hindi_belt_state,Madhya Pradesh,hi,0.100604,yes,matched,Q97590216,S-MP-14,7,7,0,0,True,False,False,True,False,,False,False,,False,False,,False,False,,False,0
+cov199,hindi_belt_state,Madhya Pradesh,hi,0.100604,yes,matched,Q97100872,S-MP-25,7,7,0,0,True,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov200,hindi_belt_state,Madhya Pradesh,hi,0.100604,,matched,Q142202745,S-MP-401,7,7,0,0,True,False,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov201,hindi_belt_asi,Bihar,hi,0.042857,yes,matched,Q18913464,N-BR-4,12,12,1,0,True,True,False,True,False,,False,False,,False,False,,False,False,,False,0
 cov202,hindi_belt_asi,Bihar,hi,0.042857,,matched,Q18913465,N-BR-5,9,9,0,0,True,False,False,True,False,,False,False,,False,False,,False,False,,False,0
