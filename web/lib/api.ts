@@ -240,7 +240,7 @@ export interface DocumentView {
 }
 
 export interface PartStatus {
-  status: "ok" | "missing" | "not built yet";
+  status: "ok" | "missing" | "waiting for runs" | "not built yet";
   reason?: string;
   fix?: string;
   see?: string;

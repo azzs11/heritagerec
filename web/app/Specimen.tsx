@@ -161,7 +161,7 @@ function AtlasPicture({ places, lit }: { places: Resource<Place[]>; lit: string[
         {lit == null
           ? "Finding the places it names…"
           : on.length
-            ? `${on.map((p) => label(p.labels, p.id)).join(", ")}, among ${specks.length.toLocaleString("en-IN")} places.`
+            ? `${on.map((p) => label(p.labels, p.id)).join(", ")}, among ${specks.length.toLocaleString("en-IN")} places on this map.`
             : `It names no place with coordinates; ${specks.length.toLocaleString("en-IN")} places on the map.`}
       </span>
     </>

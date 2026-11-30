@@ -190,7 +190,18 @@ function Case({
       state: seeds && Object.keys(seeds).length ? "done" : "pending",
       detail: <GraphSettings hub={hub} restart={restart} go={go} />,
     },
-    { key: "fusion", name: "Fusion", value: "not built", state: "missing", detail: <p>Reciprocal rank fusion, the reranker and LambdaMART come next (decision 0008).</p> },
+    {
+      key: "fusion",
+      name: "Fusion",
+      value: "waiting",
+      state: "missing",
+      detail: (
+        <p>
+          Reciprocal rank fusion, the reranker and LambdaMART are written and tested (decision 0008); they run once the
+          dense runs and the relevance labels are back, and are not wired into this page yet.
+        </p>
+      ),
+    },
     {
       key: "verdict",
       name: "Verdict",
