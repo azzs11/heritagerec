@@ -254,6 +254,51 @@ export interface Health {
   planned: Record<string, PartStatus>;
 }
 
+/** A share with its Wilson 95% interval, as the result files write it. */
+export interface Share {
+  k?: number;
+  n?: number;
+  share: number | null;
+  ci95: [number, number] | null;
+}
+
+/** The interim report (`results/interim/checkpoint_v1.json`, written by src/benchmark/interim.py). A part that is
+ * not available yet is null; `sources` names the file it waits for. */
+export interface InterimReport {
+  label: string;
+  generated: string;
+  commit: string;
+  sources: Record<string, string>;
+  available: Record<string, boolean>;
+  snapshot: { snapshot: { records: number; sha256: string }; records_by_language?: Record<string, number> } | null;
+  graph: { stats: { nodes: number; edges: number } } | null;
+  queries: {
+    queries: number;
+    by_split: Record<string, number>;
+    linkable_share_overall: number;
+    sparse_quota: Record<string, { needed: number; have: number; met: boolean }>;
+    curation?: Record<string, number>;
+  } | null;
+  pool: { pairs: number; runs: Record<string, string>; depth: number } | null;
+  judge_pilot: {
+    overall: { n: number; weighted_kappa_linear: number | null; raw_agreement: number };
+    by_language?: Record<string, { n: number; weighted_kappa_linear: number | null; raw_agreement: number }>;
+  } | null;
+  baselines: {
+    settings: { primary: string };
+    queries_scored: number;
+    queries_without_relevant_judgement: string[];
+    systems: Record<string, { measures: Record<string, { mean: number; ci95: [number, number] }>; unjudged_in_top10?: number }>;
+    groups?: Record<string, Record<string, { queries: number; systems: Record<string, number> }>>;
+  } | null;
+  coverage_audit: {
+    progress: Record<string, number>;
+    strata: Record<string, { measures: Record<string, Share> }>;
+  } | null;
+  coverage_recheck: { agree: number; compared: number; share: number; ci95: [number, number] } | null;
+  translation_adequacy: { by_language: Record<string, { adequate: number; of: number; share: number | null; ci95: [number, number] | null }> } | null;
+}
+
 export interface CorpusStats {
   source_file: string;
   built: string;
@@ -332,6 +377,7 @@ export const api = {
   health: () => get<Health>("/api/health"),
   corpusStats: () => get<CorpusStats>("/api/corpus/stats"),
   ledger: () => get<LedgerRow[]>("/api/ledger"),
+  results: () => get<InterimReport>("/api/results"),
   overview: (minSize = 10) => get<Overview>("/api/graph/overview", { min_size: minSize }),
   ego: (id: string, budget?: number, relations?: string, depth?: 1 | 2) =>
     get<EgoView>(`/api/graph/ego/${enc(id)}`, { budget, relations, depth }),
