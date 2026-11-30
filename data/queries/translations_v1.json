@@ -1,0 +1,22 @@
+{
+  "model": "ai4bharat/indictrans2-indic-en-1B",
+  "revision": "ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a",
+  "indictranstoolkit": "1.1.1",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cpu",
+  "device": "cpu",
+  "dtype": "float32",
+  "tags": {
+    "hi": "hin_Deva",
+    "kn": "kan_Knda"
+  },
+  "target": "eng_Latn",
+  "generation": {
+    "num_beams": 5,
+    "max_length": 256,
+    "num_return_sequences": 1,
+    "min_length": 0,
+    "use_cache": false
+  },
+  "date": "2026-11-30T15:51:01.478590+00:00"
+}

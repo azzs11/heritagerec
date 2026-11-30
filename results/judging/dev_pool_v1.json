@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-29T15:37:24Z",
-  "commit": "bfc0ebaeb67e6df6dc080d9bae9a920ed1886a31",
+  "generated": "2026-11-30T15:54:19Z",
+  "commit": "fdfb8671dfdd6d43def8952289fa92a2e18b9c4f",
   "split": "dev",
   "depth": 10,
   "runs": {
@@ -9,21 +9,23 @@
     "bm25_ent_a050_dev_v1": "32cb7bd26664f6a05be559b80a8756afbf47d67ebec59bb2aca2bdf9b1407cd1",
     "bm25_ent_a100_dev_v1": "a34df3de3012f2d50d3aa623fb00266c48c8054b10a1d77daed141cb19801896",
     "bm25_rm3_dev_v1": "141dec8362b3f0d2345f388ed8076f1038f40bab9cfd83e4d025c7760fe2bfa4",
+    "bm25_rm3_translate_dev_v1": "c1b70af51164ed6d0037707e1ebabb731b55422e9db2427d66637dffa7d6fa53",
+    "bm25_translate_dev_v1": "f8565db8a6cc8afc93cca1587957d4be9c315d95420629716e2e78c9daf2eafd",
     "ppr_dev_v1": "cfc1003d3fda47efd80ee6288d850fb8f4be96e096bd25ea33acbc2b219decf9",
     "ppr_hub05_dev_v1": "b98fc14d580bfdecb73b79d6051273f589e7c95b4ab30ed727578a44657afbe9",
     "ppr_hub0_dev_v1": "ecfe4a660d59751076be07c531435d90529c4d00e52aaf1280c27e5a00da8bf2"
   },
-  "pairs": 1402,
-  "new_pairs": 1402,
+  "pairs": 1516,
+  "new_pairs": 114,
   "queries": 40,
   "pairs_per_query": {
-    "min": 14,
-    "max": 47
+    "min": 17,
+    "max": 60
   },
   "pairs_by_query_language": {
     "en": 1233,
-    "hi": 97,
-    "kn": 72
+    "hi": 152,
+    "kn": 131
   },
-  "pool_sha256": "caaf8e4fde6fae82ece2f5a31333f0a0444d571418380f47c4cb005459e51f7f"
+  "pool_sha256": "dd272181bca724e3736e85eaf8e7d154197dc639e668de4e6dd308dabcc9a6de"
 }
