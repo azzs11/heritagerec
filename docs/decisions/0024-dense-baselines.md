@@ -114,3 +114,20 @@ How BGE-M3 B is run:
   faiss-cpu 1.15.1. These are notebook-only and not added to `pyproject.toml`, whose lock keeps transformers 5
   for the laptop. BGEM3FlagModel takes no revision argument, so every model is downloaded at its pinned commit
   first and loaded from disk.
+
+## Where the encoding runs (addendum, 1 Dec 2026)
+
+Kaggle's T4 queue held the encoding for days (the author's dense version and an interactive session both sat
+queued, the latter at position 177). The author chose to split the work:
+
+- The two MiniLMs are encoded and searched on the author's laptop (Apple M5, PyTorch's MPS backend), with
+  `--device auto` and an `--emb` folder outside the repository. They are small models with 384-dimensional
+  vectors (about 220 MB each in fp16), so this stays within the keep-the-laptop-light rule; the encoding time
+  is in each report.
+- multilingual-e5-large and BGE-M3 run in the same notebook on a free Colab T4. On Colab the notebook keeps its
+  passages, embeddings, logs and results zip in a Google Drive folder, so a dropped session resumes from the
+  last finished chunk.
+- Nothing about the models changes: the same pinned revisions, fp16, input lengths and prefixes. The laptop
+  uses the project's locked library versions (transformers 5), not the notebook pins, and each report records
+  its device and library versions, so the difference is visible. fp16 arithmetic on a different GPU can move
+  scores in the last digits; rankings are compared through the metrics, not vector by vector.
