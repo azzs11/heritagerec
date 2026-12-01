@@ -97,3 +97,28 @@ is the strongest candidate that does.
   attached earlier output, skipping pairs already judged.
 - Judging in rounds needs no change: `judging pool` keeps stable pair ids, so pooling later runs (dense, reranker)
   adds only new pairs, and the notebook judges only those.
+
+## Where the judge runs (addendum, 1 Dec 2026)
+
+Kaggle's T4 x2 queue held GPU work for days, so the author chose to run the judge through a hosted API before
+any label existed, which keeps every label from one setup:
+
+- Same open-weight model (Gemma 4 31B, instruction-tuned), same fixed prompt and prompt version, same record
+  format; `src/benchmark/judge_api.py` calls it through OpenRouter, pinned to one provider (Parasail, fp8
+  weights) with fallbacks to other providers off. Each judgement saves the provider OpenRouter reports, and a
+  run stops if it differs from the pin. Chosen from OpenRouter's endpoint list on 1 Dec 2026: fp8 rather than
+  the notebook's 4-bit, the lowest fp8 price, full recent uptime.
+- Temperature 0 and thinking off; a hosted server does not promise bit-for-bit repeatable output, so the saved
+  judgements, not a rerun, are the labels. The served weights' Hugging Face revision is not exposed by the API;
+  the provider and date are recorded instead.
+- Paid (prepaid OpenRouter credit, within the author's budget); this is the same open-weight judge, not the
+  closed-model fallback of the benchmark rules, which still applies only if weighted kappa with the author's
+  labels is below about 0.4. Pilot pairs are judged first and the agreement is checked before the rest.
+- The notebook stays as the free way to rerun the judge on a GPU.
+- The first pilot attempt through the API kept the notebook's limit of 160 new tokens; the judge writes its steps
+  before the score line, so most answers were cut off before it. That attempt is kept, unused, in
+  `results/judging/discarded/`; the limit is now 512 in both the API script and the notebook.
+- With 512, every pilot answer had a score line, and the agreement with the author's labels
+  (`results/judging/dev_pilot_agreement_v1.md`) is far below the 0.4 threshold of the benchmark rules. The full
+  pool was not judged. The fallback of the rules applies: the next judge is chosen and checked on the same pilot
+  pairs before any further pair is judged, and both runs are reported.
