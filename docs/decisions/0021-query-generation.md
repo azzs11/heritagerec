@@ -170,3 +170,10 @@ Read from `results/queries/generation_v1/outputs.jsonl`; every output records it
 - Batching with padding can change a greedy output in rare near-ties, so the two groups are not guaranteed to be
   word-for-word what the other setting would give. Every query was curated by the author either way, and the
   outputs say which group each query came from.
+- The 38 sparse-tier top-up cells (decision 0031) ran on 1 Dec 2026 with the same notebook settings and batching
+  (repository commit `1e6ef7c`), in one Kaggle session that was restarted once after a second model load ran out
+  of GPU memory; finished batches were already saved, so the run resumed without regenerating any of them.
+- Every run of Sarvam-M on transformers 5 prints a warning that its tokenizer's pre-tokenisation pattern differs
+  from the upstream Mistral fix (`fix_mistral_regex`). It was left as it is: every benchmark and top-up query
+  was generated with the same tokenizer files at the pinned revision and the same settings, so changing it part
+  way would split the benchmark into two setups; every query was curated by hand.

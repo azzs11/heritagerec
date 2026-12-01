@@ -163,11 +163,16 @@ def device_name(device: str) -> str:
 
 def load(name: str, device: str):
     """Download the pinned revision, then load it from disk; BGEM3FlagModel takes no revision argument."""
-    from huggingface_hub import snapshot_download
+    from huggingface_hub import list_repo_files, snapshot_download
     from transformers import AutoTokenizer
 
     spec = MODELS[name]
-    path = snapshot_download(spec.repo, revision=spec.revision)
+    # Only the files the libraries load: model pages also carry ONNX and OpenVINO exports, benchmark files, images
+    # and, next to safetensors, the same weights again as a .bin, which would multiply the download for nothing.
+    skip = ["onnx/*", "openvino/*", "imgs/*", ".eval_results/*", "*.onnx", "*.jpg", "*.png"]
+    if any(f.endswith(".safetensors") for f in list_repo_files(spec.repo, revision=spec.revision)):
+        skip.append("*.bin")
+    path = snapshot_download(spec.repo, revision=spec.revision, ignore_patterns=skip)
     tokenizer = AutoTokenizer.from_pretrained(path)
     if spec.library == "FlagEmbedding":
         from FlagEmbedding import BGEM3FlagModel

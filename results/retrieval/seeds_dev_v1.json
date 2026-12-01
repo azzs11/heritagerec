@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-29T14:48:37Z",
-  "commit": "2a340de89e88e2bc01ebc9839f3760522bc1d1f7",
-  "queries": 40,
-  "with_seeds": 36,
+  "generated": "2026-12-01T13:42:31Z",
+  "commit": "2f97c8ccf85a297df9905743680b5f9bba5d502c",
+  "queries": 48,
+  "with_seeds": 41,
   "with_seeds_by_language": {
-    "en": "32 of 32",
-    "hi": "2 of 4",
-    "kn": "2 of 4"
+    "en": "37 of 38",
+    "hi": "2 of 5",
+    "kn": "2 of 5"
   },
   "mentions_by_method": {
-    "exact": 31,
+    "exact": 37,
     "fuzzy": 14
   },
   "seeds_file": "data/queries/dev_v1_seeds.tsv"

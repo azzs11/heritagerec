@@ -69,17 +69,28 @@ def check() -> None:
     problems += [f"{q}: empty translation" for q in empty]
     if problems:
         raise SystemExit("\n".join(problems))
-    if ADEQUACY.exists() and any(r["adequate"].strip() for r in csv.DictReader(ADEQUACY.open(encoding="utf-8-sig"))):
-        print(f"translations complete; {ADEQUACY.name} already has the author's marks and is kept")
-        return
+    # The author's marks are kept; queries added later (the sparse-tier top-up, 0031) get blank rows to mark. A kept
+    # row whose machine translation changed is flagged rather than silently re-marked.
+    marked = list(csv.DictReader(ADEQUACY.open(encoding="utf-8-sig"))) if ADEQUACY.exists() else []
+    old = {r["qid"]: r for r in marked}
+    rows, added, changed = [], 0, []
+    for qid, lang, original, english in read_tsv(TRANSLATIONS):
+        if qid in old:
+            rows.append(old[qid])
+            if old[qid]["english"] != english:
+                changed.append(qid)
+            continue
+        rows.append(
+            {"qid": qid, "language": lang, "original": original, "english": english, "adequate": "", "notes": ""}
+        )
+        added += 1
+    if changed:
+        raise SystemExit(f"translations differ from the marked ones for {', '.join(changed)}: check before re-marking")
     with open(ADEQUACY, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["qid", "language", "original", "english", "adequate", "notes"])
         writer.writeheader()
-        for qid, lang, original, english in read_tsv(TRANSLATIONS):
-            writer.writerow(
-                {"qid": qid, "language": lang, "original": original, "english": english, "adequate": "", "notes": ""}
-            )
-    print(f"translations complete: {len(wanted)}; {ADEQUACY.relative_to(ROOT)} written for the author")
+        writer.writerows(rows)
+    print(f"translations complete: {len(wanted)}; {ADEQUACY.relative_to(ROOT)}: {added} rows added for the author")
 
 
 def runs() -> None:

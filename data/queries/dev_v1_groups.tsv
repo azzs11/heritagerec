@@ -39,3 +39,11 @@ q182	simple	kn	no entity
 q189	entity	kn	rich
 q193	concept	kn	no entity
 q199	complex	kn	no entity
+t001	complex	en	sparse
+t002	entity	en	sparse
+t003	simple	en	sparse
+t004	simple	en	sparse
+t005	entity	en	sparse
+t006	complex	en	sparse
+t007	entity	hi	sparse
+t008	simple	kn	sparse

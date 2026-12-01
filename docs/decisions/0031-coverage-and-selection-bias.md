@@ -188,3 +188,7 @@ relevant document, (C) drop the quota and report the tier results as underpowere
 - Generation: the same notebook, model, revision and settings. The backstory prompt names the entity in place of
   the area, region and period (`prompts.py`, version `v1-topup`); the benchmark's own prompts are unchanged.
 - The author curates the top-up queries like the others and marks the target entity from the query and backstory.
+- Done 1 Dec 2026. The curation sheet showed each top-up row's cell entity as a suggested target, labelled as such
+  in `notes`; the author checked each one against the query and backstory, kept, edited or rejected the query,
+  and confirmed or changed the target. Counts and the quota check: `results/queries/split_v1.md`. The 40 earlier
+  dev queries and their runs are unchanged; the dev runs were re-run so they cover the added dev queries.
