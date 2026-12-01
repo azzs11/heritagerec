@@ -31,8 +31,10 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import platform
 import subprocess
+import sys
 import time
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -47,6 +49,11 @@ from src.retrieval.bm25 import PASSAGE_DEPTH, RUNS, max_passage
 PASSAGES = ROOT / "data/passages/passages_v1.jsonl.gz"
 MANIFEST = ROOT / "data/passages/manifest_v1.json"
 RESULTS = ROOT / "results/retrieval"
+# On macOS, FAISS and PyTorch each bring their own OpenMP library, and the search step crashes (segmentation
+# fault) once both are loaded with several threads. One thread avoids it; flat search over 282K vectors is still
+# quick, and the scores are the same.
+if sys.platform == "darwin":
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
 CHUNK = 10_000  # passages per saved file; a stopped session resumes at the first missing chunk
 RESCORE_BATCH = 500  # BGE-M3 candidates encoded at a time, to keep multi-vector output small in memory
 BGE_WEIGHTS = {"dense": 0.4, "sparse": 0.2, "colbert": 0.4}  # BGE-M3 model card
