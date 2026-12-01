@@ -87,3 +87,26 @@ def test_run_input_is_english_and_dev_only_and_adequacy_is_reported(files):
     report = json.loads((files / "report.json").read_text())
     assert report["by_language"]["hi"]["adequate"] == 1 and report["by_language"]["hi"]["of"] == 2
     assert report["by_language"]["kn"]["share"] == 1.0
+
+
+def test_marks_are_kept_when_queries_are_added_and_a_changed_translation_stops(files):
+    translate.make_input()
+    first = [["q161", "hi", "x", "Khajuraho temples"], ["q162", "hi", "y", "Mughal painting"]]
+    with open(files / "adequacy.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["qid", "language", "original", "english", "adequate", "notes"])
+        writer.writeheader()
+        for qid, lang, original, english in first:
+            writer.writerow({"qid": qid, "language": lang, "original": original, "english": english, "adequate": "no",
+                             "notes": "kept"})  # fmt: skip
+    write_translations(files / "translations.tsv", [*first, ["q181", "kn", "z", "Hampi temples"]])
+    translate.check()
+    sheet = list(csv.DictReader(open(files / "adequacy.csv", encoding="utf-8")))
+    assert [(r["qid"], r["adequate"], r["notes"]) for r in sheet] == [
+        ("q161", "no", "kept"),
+        ("q162", "no", "kept"),
+        ("q181", "", ""),
+    ]
+    changed = [first[0], ["q162", "hi", "y", "Mughal paintings"], ["q181", "kn", "z", "Hampi temples"]]
+    write_translations(files / "translations.tsv", changed)
+    with pytest.raises(SystemExit, match="q162"):
+        translate.check()
