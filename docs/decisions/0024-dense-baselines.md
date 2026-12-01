@@ -131,3 +131,6 @@ queued, the latter at position 177). The author chose to split the work:
   uses the project's locked library versions (transformers 5), not the notebook pins, and each report records
   its device and library versions, so the difference is visible. fp16 arithmetic on a different GPU can move
   scores in the last digits; rankings are compared through the metrics, not vector by vector.
+- On the laptop the search step crashed (segmentation fault) because FAISS and PyTorch each load their own
+  OpenMP library on macOS. `dense.py` now sets `OMP_NUM_THREADS=1` on macOS unless it is already set; the
+  MiniLM-L6 dev run is byte-identical whether the setting came from the shell or from `dense.py`.
