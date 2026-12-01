@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-29T14:51:32Z",
-  "commit": "2a340de89e88e2bc01ebc9839f3760522bc1d1f7",
+  "generated": "2026-12-01T13:43:34Z",
+  "commit": "2f97c8ccf85a297df9905743680b5f9bba5d502c",
   "alpha": 1.0,
   "bm25": {
     "k1": 0.9,
     "b": 0.4
   },
-  "queries": 40,
-  "queries_with_entities": 36,
+  "queries": 48,
+  "queries_with_entities": 41,
   "per_query": {
     "q002": {
       "entities": [
@@ -1585,6 +1585,124 @@
         "kn": {
           "names": [],
           "terms": 14
+        }
+      }
+    },
+    "t001": {
+      "entities": [
+        "Q104867029"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Kodandarama Temple, Gollala Mamidada"
+          ],
+          "terms": 14
+        }
+      }
+    },
+    "t002": {
+      "entities": [
+        "Q138500510",
+        "Q1185"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Suparshwanath Swamy Basadi, Balase",
+            "IN-KA",
+            "Karnatak",
+            "Karnataka"
+          ],
+          "terms": 15
+        },
+        "hi": {
+          "names": [
+            "कर्नाटक"
+          ],
+          "terms": 1
+        },
+        "kn": {
+          "names": [
+            "ಸುಪಾರ್ಶ್ವನಾಥ ಸ್ವಾಮಿ ಬಸದಿ, ಬಲಸೆ",
+            "ಕರುನಾಡು",
+            "ಕರ್ನಾಟಕ"
+          ],
+          "terms": 6
+        }
+      }
+    },
+    "t003": {
+      "entities": [
+        "Q31700668"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Payyakkal Bhagavathi Temple",
+            "Sree Payyakkal Bhagavathi Temple Koyonkara"
+          ],
+          "terms": 10
+        },
+        "kn": {
+          "names": [
+            "ಪಯ್ಯಕ್ಕಲ್ ಭಗವತಿ ದೇವಸ್ಥಾನ"
+          ],
+          "terms": 3
+        }
+      }
+    },
+    "t004": {
+      "entities": [],
+      "indexes": {
+        "en": {
+          "names": [],
+          "terms": 5
+        }
+      }
+    },
+    "t005": {
+      "entities": [
+        "Q24931711"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Our Lady of Lourdes Church, Kanajar"
+          ],
+          "terms": 12
+        }
+      }
+    },
+    "t006": {
+      "entities": [
+        "Q113634954"
+      ],
+      "indexes": {
+        "en": {
+          "names": [
+            "Chinta Kamodi",
+            "Chintakamodi"
+          ],
+          "terms": 16
+        }
+      }
+    },
+    "t007": {
+      "entities": [],
+      "indexes": {
+        "hi": {
+          "names": [],
+          "terms": 4
+        }
+      }
+    },
+    "t008": {
+      "entities": [],
+      "indexes": {
+        "kn": {
+          "names": [],
+          "terms": 4
         }
       }
     }
