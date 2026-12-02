@@ -17,10 +17,12 @@ Two sources (W4):
              all marks, entities only, region and period only.
 
 Usage:
-    uv run python -m src.graph_retrieval.oracle_seeds --split dev [--source cell|facets]
+    uv run python -m src.graph_retrieval.oracle_seeds --split dev [--source cell|facets|entity]
+    (entity, analysis plan S3, also runs on test: seeds from the curation target entity only)
 Output:
     data/queries/<split>_v1_oracle_seeds.tsv                 (cell)
     data/queries/<split>_v1_oracle_facets{,_ent,_rp}_seeds.tsv  (facets)
+    data/queries/<split>_v1_oracle_entity_seeds.tsv          (entity)
 """
 
 import argparse
@@ -80,6 +82,17 @@ def facet_oracle(split: str) -> dict[str, dict[str, dict[str, float]]]:
     return out
 
 
+def entity_oracle(split: str) -> dict[str, dict[str, float]]:
+    """Seeds from each query's curation target entity only (analysis plan S3); queries without one get none."""
+    nodes = {json.loads(line)["id"] for line in gzip.open(NODES, "rt", encoding="utf-8")}
+    out = {}
+    for line in (QUERIES / f"{split}_v1.jsonl").open(encoding="utf-8"):
+        q = json.loads(line)
+        target = q.get("target_entity") or ""
+        out[q["qid"]] = {target: 1.0} if target in nodes and target != region_period.INDIA else {}
+    return out
+
+
 def write(seeds: dict[str, dict[str, float]], out) -> None:
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -91,10 +104,14 @@ def write(seeds: dict[str, dict[str, float]], out) -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--split", default="dev")
-    p.add_argument("--source", choices=("cell", "facets"), default="cell")
+    p.add_argument("--source", choices=("cell", "facets", "entity"), default="cell")
     a = p.parse_args()
+    if a.source == "entity":
+        # Analysis plan S3, on dev and test: PageRank from the curation target entity alone.
+        write(entity_oracle(a.split), QUERIES / f"{a.split}_v1_oracle_entity_seeds.tsv")
+        return
     if a.split != "dev":
-        raise SystemExit("oracle seeds are a dev diagnostic")
+        raise SystemExit("cell and facet oracles are dev diagnostics")
     if a.source == "cell":
         write(oracle(a.split), QUERIES / f"{a.split}_v1_oracle_seeds.tsv")
         return
