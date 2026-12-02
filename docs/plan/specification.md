@@ -227,7 +227,7 @@ corpus (week 9) before the analysis plan is frozen. Owner: *author* (hand work, 
 
 *W2. Judge reliability* — gate: agreement reported in every form the literature uses.
 - [x] Blind second pilot pass; weighted, unweighted and binary kappa (0022 addenda) — author, build
-- [ ] Second person for the 15 test validation queries, or a recorded reason why none — author
+- [x] Second person for the 15 test validation queries: available (confirmed 2 Dec) — author
 - [ ] Agreement per coverage tier and per system on the validation set — build
 
 *W3. Complete pipeline on dev* — gate: every must-ship stage has a dev run and is pooled and judged.
@@ -256,7 +256,7 @@ constraints, so their retrieval effect can be measured fairly.
   another entity's main label; label collisions; impossible dates; located-in targets outside India) — build
 - [x] Build: violation report; automatic repairs for unambiguous violations; a ranked sheet of the most
   ambiguous ones within a fixed budget (50) for the author (`src/graph/constraints.py`, `--raw-graph`) — build
-- [ ] Author decides the budgeted items (`data/graph/repair_sheet_v1.csv`) — author
+- [x] Author decides the budgeted items (`data/graph/repair_sheet_v1.csv`): 34 keep, 9 repair, 7 drop (0043 addendum) — author
 - [~] Dev result: automatic repairs change 2 of 48 dev queries' links; large gains on those, small on average
   (`results/benchmark/dev_repair_v1/`); rerun with the author's sheet decisions — build
 - [x] Pre-registered as S9 (queries whose links the repairs change)
@@ -267,9 +267,10 @@ given to the dense model as text and to PageRank as structure, compared on the s
 - [x] Design: facet text for each document from its graph facts, prefixed to its passages
   (`src/retrieval/facet_text.py`; region found for about a quarter of documents: many places lack a located-in
   chain, which limits the graph's own region seeds equally) — build
-- [ ] Build: re-encode BGE-M3 with the prefixes (laptop, about 2-3 hours); runs — build
-- [ ] Dev result: text-metadata vs graph vs both, on NDCG@10 and Recall@100 — build
-- [ ] Pre-register (tests H3's "structure, not just facts" from a second side); test after the freeze
+- [x] Build: re-encode BGE-M3 with the prefixes; dev runs and fusions — build
+- [x] Dev result: text-metadata vs graph vs both, on NDCG@10 and Recall@100 (0044 result section): complementary
+  on dev — build
+- [x] Pre-registered as S10 in the frozen plan; test after the freeze
 
 *W8. Freeze* — gate: `docs/plan/analysis_plan.md` committed, dated, before any test run.
 - [x] Analysis plan revision 2 drafted (primary H1-H6, secondary S1-S11); revision 3 (H6 replaced by the

@@ -28,3 +28,20 @@ repairs them by fixed rules or by the author within a fixed budget, and measures
 Integrity constraints on graphs are long-standing database work (for example graph functional dependencies, Fan,
 Wu and Xu, SIGMOD 2016); budgeted, human-in-the-loop repair is prior work cited in the paper. What this study adds
 is the measured effect of such repairs on a downstream multilingual retrieval task.
+
+## Addendum, 2 December 2026: the author's budget sheet
+
+The author decided all 50 rows of `data/graph/repair_sheet_v1.csv` (2 Dec): 34 keep, 9 repair (C3: the name keeps
+linking only to the entity in `keep_for`), 7 drop (C5: the "located in" edge is wrong, mostly chains through a
+colonial polity or a self-loop). Rows the author marked "CHECK" were looked up in the saved Wikidata responses and
+each decision held: the second "Jaipur" is a town in Assam; the second "Hampi" is the present-day town, not the
+site; the three "Ranjit Vilas Palace" items lie in three different places (keep is right); the second
+"पुरानी दिल्ली" is the recent administrative district; both "Bhojshala" items are the same complex in Dhar. Row
+r048's reason was a copy of r047's and was corrected (different churches in Udupi district and Mangaluru); the
+decision is unchanged.
+
+Where the repairs apply: C3 repairs in the linker (`linker.sheet_label_drops`), C5 drops in the graph
+(`ppr.dropped_edges`, used by PageRank and the graph features); `--raw-graph` keeps both out for the raw
+comparison. On dev, no query's seeds change and the PageRank top 10s are the same (two queries reorder below rank
+60), so the dev effect of the budgeted repairs is nil; the automatic C2 repairs are the ones that changed dev
+seeds (2 queries). The sheet is frozen with the analysis plan; S9 is measured on test.
