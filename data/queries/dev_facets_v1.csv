@@ -1,0 +1,49 @@
+qid,language,query,region,period,subject,entity,notes
+q161,hi,मध्य भारत 1200-1550 मूर्तियाँ और कांस्य,central India,1200 to 1550 CE,"sculptures, bronzes",,
+q199,kn,"ಮಧ್ಯ ಭಾರತದ ಸಾಂಪ್ರದಾಯಿಕ ಚಿತ್ರಕಲೆ ಅಥವಾ ಹಸ್ತಪ್ರತಿ ಕಲೆಯ ಮೂಲಗಳು, ತಂತ್ರಗಳು ಮತ್ತು ಚಿಹ್ನೆಗಳು, 600 CE ಮೊದಲು",central India,before 600 CE,"traditional painting or manuscript art: origins, techniques, symbols",,"asks about origins, techniques and symbols; Kannada query"
+q075,en,Vijayanagara Empire inscriptions and coins,none,none,"inscriptions, coins",Vijayanagara Empire,"region and period only implied by the empire (south India, c. 1336-1646)"
+q022,en,Western India festivals and rituals 600-1200 CE,west India,600 to 1200 CE,"festivals, rituals",,
+q150,en,"Rulers, dynasties and patrons of East India 1200-1550 CE: Eastern Ganga dynasty and Bengal Sultanate",east India,1200 to 1550 CE,"rulers, dynasties, patrons",Eastern Ganga dynasty; Bengal Sultanate,
+t006,en,"What is the history and cultural significance of Chinta Kamodi, including its origins and role in the local community's heritage?",none,none,"history, cultural significance, origins, community role",Chinta Kamodi,no place or period stated
+q033,en,Odissi and Chhau dance origins and history,none,none,dance origins and history (classical and folk),Odissi; Chhau,region not stated; both forms are from eastern India
+q182,kn,ದಕ್ಷಿಣ ಭಾರತ ಶಾಸನಗಳು,south India,none,inscriptions,,
+q069,en,Chandela dynasty sculpture at Khajuraho,central India,none,sculpture,Khajuraho; Chandela dynasty,region from Khajuraho; period only implied by the dynasty
+q060,en,Traditional textiles and crafts of the Ahom Kingdom in Assam,north-east India,none,"traditional textiles, crafts",Ahom Kingdom,period only implied by the kingdom (1228-1826); Assam named
+q128,en,"South Indian inscriptions or coins before 600 CE, with dating methods, script analysis, and provenance records from primary sources like epigraphic databases or museum catalogs.",south India,before 600 CE,"inscriptions, coins; dating methods, script analysis, provenance records",,"asks for primary sources: epigraphic databases, museum catalogues"
+t007,hi,"सेंट मैरी चर्च, अंगमाली",none,none,church,"St. Mary's Church, Angamaly",only the locality Angamaly is named
+q037,en,North Indian forts palaces civic architecture 1550-1800,north India,1550 to 1800 CE,"forts, palaces, civic architecture",,
+q170,hi,मंदिर वास्तुकला,none,none,temple architecture,,generic; no region or period
+q151,en,"Primary sources on North-East Indian sculptures and bronzes from 1550 to 1800 CE, including museum records, epigraphic inscriptions, and archival documents.",north-east India,1550 to 1800 CE,"sculptures, bronzes; primary sources (museum records, inscriptions, archives)",,asks for primary sources
+q002,en,Pattachitra and palm-leaf manuscripts in East India museums,east India,none,"Pattachitra, palm-leaf manuscripts, museum holdings",Pattachitra,
+q085,en,Sculpture and bronze techniques in northeast India 1550-1800 CE,north-east India,1550 to 1800 CE,sculpture and bronze techniques,,
+q102,en,Patronage of art and architecture in North India 1800-1947,north India,1800 to 1947,patronage of art and architecture,,
+q130,en,"Western Indian sculpture or bronze 1550-1800 CE: style, iconography and inscriptions",west India,1550 to 1800 CE,"sculpture, bronze: style, iconography, inscriptions",,
+q129,en,"Traditional painting techniques and historical context in East India from 600 to 1200 CE, including influences, key artists, and cultural significance.",east India,600 to 1200 CE,"traditional painting: techniques, influences, key artists",,
+q110,en,Continuity of inscription and coinage traditions in North India from ancient to modern times,north India,ancient to modern (no dates),"inscription and coinage traditions, continuity",,"period is a span, not one of the bands"
+q003,en,North-East India inscriptions coins 1800-1947,north-east India,1800 to 1947,"inscriptions, coins",,
+q067,en,Pre-600 CE forts and palaces of Western India,west India,before 600 CE,"forts, palaces",,
+q098,en,traditional dance and theatre evolution in north India cultural significance and current practices,north India,living tradition,"dance, theatre: evolution, significance, current practice",,also asks for evolution over time
+q024,en,central India 1200-1550 art manuscripts,central India,1200 to 1550 CE,"art, manuscripts",,
+q082,en,Classical dance and theatre in India 600-1200 CE,pan-India,600 to 1200 CE,"classical dance, theatre",,
+q072,en,Odissi dance and Bengali theatre in the colonial era 1800-1947,east India,1800 to 1947,"Odissi dance, Bengali theatre",Odissi; Bengali theatre,colonial era; Odisha and Bengal
+q148,en,"Dance and theatre traditions of western India 1550-1800 CE, including folk styles",west India,1550 to 1800 CE,"dance, theatre, folk styles",,
+q193,kn,ಪಶ್ಚಿಮ ಭಾರತದ ದೇವಾಲಯಗಳ ವಾಸ್ತುಶಿಲ್ಪ ಶೈಲಿ ಮತ್ತು ಶಿಲಾಲೇಖನಗಳ ಇತಿಹಾಸ (600–1200 CE),west India,600 to 1200 CE,"temple architecture, inscriptions",,
+t004,en,Manibhadresvara Siva Temple history and architecture,none,none,"temple history, architecture",Manibhadresvara Siva Temple,no place or period stated
+q189,kn,ಯಕ್ಷಗಾನ,none,none,Yakshagana (dance-theatre),Yakshagana,single-word query; Kannada
+t003,en,Payyakkal Bhagavathi Temple history architecture,none,none,"temple history, architecture",Payyakkal Bhagavathi Temple,no place or period stated
+q178,hi,"पूर्वोत्तर भारत में वस्त्र, शिल्प और सजावटी कलाओं की जीवित परंपराओं का ऐतिहासिक-सांस्कृतिक संदर्भ, तकनीकें, और समकालीन प्रासंगिकता",north-east India,living tradition,"textiles, crafts, decorative arts: historical context, techniques, contemporary relevance",,Hindi query; also asks for historical context
+q050,en,Khajuraho temples and Chandela dynasty patronage,central India,none,"temples, dynastic patronage",Khajuraho temples; Chandela dynasty,region from Khajuraho
+q134,en,sculpture and bronze traditions in central India including specific artisan communities historical techniques and cultural rituals with mentions of local museums or archives,central India,none,"sculpture and bronze traditions, artisan communities, techniques, rituals, local museums or archives",,
+q133,en,"16th–18th century central Indian textiles, crafts, and decorative arts: heritage sites, museums, and preservation efforts in Madhya Pradesh and surrounding regions.",central India,16th-18th century,"textiles, crafts, decorative arts: heritage sites, museums, preservation",Madhya Pradesh,asks 16th-18th century; Madhya Pradesh and surrounding regions
+t001,en,"Kodandarama Temple, Gollala Mamidada: historical background, architectural features and cultural practices",none,none,"temple: history, architecture, cultural practices","Kodandarama Temple, Gollala Mamidada",only the locality is named
+t002,en,Suparshwanath Swamy Basadi Balase Karnataka temple architecture evolution,south India,none,Jain temple (basadi) architecture evolution,"Suparshwanath Swamy Basadi, Balase",Karnataka named
+t008,kn,ಗಜಾನನ ಮಹಾರಾಜ ದೇವಾಲಯ ಕನ್ಹೋರ್,none,none,temple,"Gajanan Maharaj Temple, Kanhor",Kannada query; only the locality is named
+q120,en,pre-600 CE central Indian forts palaces civic architecture historical records,central India,before 600 CE,"forts, palaces, civic architecture, historical records",,
+q175,hi,दक्षिण भारतीय संगीत परंपराएँ 600 ईस्वी से पहले,south India,before 600 CE,music traditions,,Hindi query
+q026,en,19th-20th century East Indian temples architecture and history,east India,19th-20th century,"temples: architecture, history",,asks 19th-20th century
+t005,en,Our Lady of Lourdes Church Kanajar architectural history,none,none,church: architectural history,"Our Lady of Lourdes Church, Kanajar",only the locality is named
+q083,en,North-East Indian art before 600 CE styles and historical context,north-east India,before 600 CE,"art: styles, historical context",,
+q095,en,pre-600 CE Indian textile techniques and regional styles,pan-India,before 600 CE,"textile techniques, regional styles",,
+q064,en,"Kathakali dance history, regional variations, and contemporary practices in Kerala",south India,living tradition,"Kathakali dance: history, regional variations, contemporary practice",Kathakali,Kerala named; also asks for history
+q019,en,Indian temple architecture historical evolution,pan-India,none,"temple architecture, historical evolution",,
+q041,en,Indian sculpture and bronzes 600-1200 CE styles and dynastic patronage,pan-India,600 to 1200 CE,"sculpture, bronzes: styles, dynastic patronage",,
