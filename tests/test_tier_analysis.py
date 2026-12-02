@@ -48,3 +48,14 @@ def test_unknown_system_is_refused():
     queries, per_query = queries_and_values()
     with pytest.raises(SystemExit):
         analyse(per_query, queries, "simrank", "bm25")
+
+
+def test_query_kind_contrast_uses_the_target_entity():
+    queries = [{"qid": f"e{i}", "target_entity": "Q1"} for i in range(3)] + [{"qid": f"n{i}"} for i in range(3)]
+    graph = {q["qid"]: (0.6 if q.get("target_entity") else 0.1) for q in queries}
+    text = dict.fromkeys(graph, 0.5)
+    r = analyse({"ppr": graph, "bm25": text}, queries, "ppr", "bm25")
+    kind = r["interaction_entity_vs_no_entity"]
+    assert kind["entity_queries"] == 3 and kind["no_entity_queries"] == 3
+    assert kind["entity_minus_no_entity"] == pytest.approx(0.5)
+    assert "Query kind" in markdown(r, "dev_v1")

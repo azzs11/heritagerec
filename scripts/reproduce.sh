@@ -48,12 +48,51 @@ if [ -f results/judging/dev_judgements_v1.jsonl ]; then
   # shellcheck disable=SC2086
   run src.benchmark.evaluate --name dev_v1 --split dev --qrels data/qrels/dev_v1.qrels --queries data/queries/dev_v1.tsv \
     --runs $runs --baseline bm25_dev_v1 --groups data/queries/dev_v1_groups.tsv
+  # Query kind (analysis plan H6): the graph's gap to BM25 on queries with and without a target entity.
+  run src.benchmark.tier_analysis --name dev_v1 --queries data/queries/dev_v1.jsonl \
+    --graph ppr_rp_hub0_dev_v1 --text bm25_dev_v1
   translated=$(ls results/retrieval/runs/*_translate_dev_v1.trec 2>/dev/null || true)
   if [ -n "$translated" ]; then
     originals=$(for f in $translated; do echo "${f/_translate_dev_v1/_dev_v1}"; done)
     # shellcheck disable=SC2086
     run src.benchmark.evaluate --name dev_translate_v1 --split dev --qrels data/qrels/dev_v1.qrels \
       --queries data/queries/translate_dev_v1.tsv --runs $translated $originals --baseline bm25_dev_v1
+  fi
+  # The primary family H1-H6 with one Holm correction (analysis plan Section 1.1).
+  if [ -f results/benchmark/dev_translate_v1/per_query.tsv ]; then
+    run src.benchmark.primary --split dev --evals dev_v1 dev_translate_v1 --queries data/queries/dev_v1.jsonl
+  fi
+  # Reach (analysis plan H2, H3, S1, S2, S11) and the power figures (Section 5).
+  R=results/retrieval/runs
+  if [ -f "$R/rrf_text_dev_v1.trec" ] && [ -f "$R/rrf_ent_dev_v1.trec" ]; then
+    run src.benchmark.evaluate --name dev_reach_v1 --split dev --qrels data/qrels/dev_v1.qrels \
+      --queries data/queries/dev_v1.tsv --runs "$R/rrf_text_dev_v1.trec" "$R/rrf_ent_dev_v1.trec" \
+      "$R/rrf_rp_hub0_dev_v1.trec" --baseline rrf_text_dev_v1 --test-measure "R(rel=2)@100"
+    run src.benchmark.tier_analysis --name dev_reach_v1 --queries data/queries/dev_v1.jsonl \
+      --graph rrf_rp_hub0_dev_v1 --text rrf_text_dev_v1 --measure "R(rel=2)@100"
+    run src.benchmark.reach --split dev --qrels data/qrels/dev_v1.qrels \
+      --runs "$R/rrf_text_dev_v1.trec" "$R/rrf_rp_hub0_dev_v1.trec"
+    run src.benchmark.power --name dev_v1 --pairs ppr_rp_hub0_dev_v1:bm25_dev_v1 \
+      bge_reranker_rp_dev_v1:bge_m3_all_dev_v1 ppr_rp_hub0_dev_v1:ppr_dev_v1
+    run src.benchmark.power --name dev_reach_v1 --pairs rrf_rp_hub0_dev_v1:rrf_text_dev_v1 \
+      rrf_rp_hub0_dev_v1:rrf_ent_dev_v1 --measure "R(rel=2)@100"
+  fi
+  # Linking loss (W4): the linker's PageRank runs against seeds from the author's facet marks.
+  if [ -f "$R/oracle_facets_ppr_hub0_dev_v1.trec" ]; then
+    run src.benchmark.evaluate --name dev_linking_v1 --split dev --qrels data/qrels/dev_v1.qrels \
+      --queries data/queries/dev_v1.tsv --runs "$R/ppr_hub0_dev_v1.trec" "$R/ppr_rp_hub0_dev_v1.trec" \
+      "$R/oracle_ppr_hub0_dev_v1.trec" "$R/oracle_facets_ent_ppr_hub0_dev_v1.trec" \
+      "$R/oracle_facets_rp_ppr_hub0_dev_v1.trec" "$R/oracle_facets_ppr_hub0_dev_v1.trec" "$R/bm25_dev_v1.trec" \
+      "$R/bge_m3_all_dev_v1.trec" --baseline ppr_rp_hub0_dev_v1
+    run src.benchmark.linking_loss --name dev_linking_v1 --pairs oracle_facets_ppr_hub0_dev_v1:ppr_rp_hub0_dev_v1 \
+      oracle_facets_ent_ppr_hub0_dev_v1:ppr_hub0_dev_v1
+  fi
+  if [ -f "$R/bge_reranker_text_dev_v1.trec" ] && [ -f "$R/bge_reranker_rp_dev_v1.trec" ]; then
+    run src.benchmark.evaluate --name dev_ce_reach_v1 --split dev --qrels data/qrels/dev_v1.qrels \
+      --queries data/queries/dev_v1.tsv --runs "$R/bge_reranker_text_dev_v1.trec" "$R/bge_reranker_rp_dev_v1.trec" \
+      --baseline bge_reranker_text_dev_v1
+    run src.benchmark.tier_analysis --name dev_ce_reach_v1 --queries data/queries/dev_v1.jsonl \
+      --graph bge_reranker_rp_dev_v1 --text bge_reranker_text_dev_v1
   fi
   # shellcheck disable=SC2086
   run src.benchmark.type_coverage --runs $runs

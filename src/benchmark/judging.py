@@ -392,6 +392,12 @@ def agreement(split: str, sheet_version: str = "v1") -> None:
             "weighted_kappa_linear": round(
                 float(cohen_kappa_score(author, judge, weights="linear", labels=list(LABELS))), 3
             ),
+            # Unweighted and binary ({0,1} against {2,3}) kappa as well, the forms published judge studies report
+            # (Farzi and Dietz, SIGIR 2025), so this judge can be compared with them.
+            "kappa_unweighted": round(float(cohen_kappa_score(author, judge, labels=list(LABELS))), 3),
+            "kappa_binary_2plus": round(
+                float(cohen_kappa_score([int(x >= 2) for x in author], [int(x >= 2) for x in judge], labels=[0, 1])), 3
+            ),
             "raw_agreement": round(sum(a == j for a, j in zip(author, judge, strict=True)) / len(group), 3),
             "confusion_author_by_judge": [
                 [sum(1 for a, j in zip(author, judge, strict=True) if a == x and j == y) for y in LABELS]
@@ -426,12 +432,15 @@ def agreement(split: str, sheet_version: str = "v1") -> None:
         f"(decision 0022). Judge: {report['judge']['model']} at `{report['judge']['revision']}`, prompt "
         f"{report['judge']['prompt_version']}. Weighted kappa uses linear weights over labels 0-3.",
         "",
-        "| Group | Pairs | Weighted kappa | Raw agreement |",
-        "| --- | --- | --- | --- |",
+        "| Group | Pairs | Weighted kappa | Unweighted kappa | Binary kappa (2+) | Raw agreement |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for name, s in [("overall", report["overall"]), *report["by_query_language"].items()]:
         if s["n"]:
-            lines.append(f"| {name} | {s['n']} | {s['weighted_kappa_linear']} | {s['raw_agreement']} |")
+            lines.append(
+                f"| {name} | {s['n']} | {s['weighted_kappa_linear']} | {s['kappa_unweighted']} | "
+                f"{s['kappa_binary_2plus']} | {s['raw_agreement']} |"
+            )
     lines += ["", "Confusion, overall (rows: author 0-3, columns: judge 0-3):", ""]
     lines += ["| | 0 | 1 | 2 | 3 |", "| --- | --- | --- | --- | --- |"]
     for x, counts in zip(LABELS, report["overall"].get("confusion_author_by_judge", []), strict=False):

@@ -102,6 +102,17 @@ def analyse(per_query: dict, queries: list[dict], graph: str, text: str) -> dict
             "sparse_minus_rich": round(float(sparse.mean() - rich.mean()), 4),
             "p": round(interaction(sparse, rich), 4),
         }
+    # Analysis plan H6 (revision 3): is the graph's gap to text smaller on queries with a target entity?
+    has = np.array([diff[q["qid"]] for q in scored if q.get("target_entity")])
+    lacks = np.array([diff[q["qid"]] for q in scored if not q.get("target_entity")])
+    kind = None
+    if len(has) >= 2 and len(lacks) >= 2:
+        kind = {
+            "entity_queries": len(has),
+            "no_entity_queries": len(lacks),
+            "entity_minus_no_entity": round(float(has.mean() - lacks.mean()), 4),
+            "p": round(interaction(has, lacks), 4),
+        }
     with_score = [q for q in scored if q.get("coverage_score") is not None]
     reg = None
     if len(with_score) >= 3:
@@ -114,6 +125,7 @@ def analyse(per_query: dict, queries: list[dict], graph: str, text: str) -> dict
         "text": text,
         "by_tier": by_tier,
         "interaction_sparse_vs_rich": test,
+        "interaction_entity_vs_no_entity": kind,
         "regression_on_coverage_score": reg,
         "settings": {"bootstrap_resamples": RESAMPLES, "seed": SEED, "family": "secondary (decision 0031)"},
     }
@@ -144,6 +156,14 @@ def markdown(r: dict, name: str) -> str:
         if test
         else "not computed (fewer than two queries in a tier)."
     )
+    kind = r.get("interaction_entity_vs_no_entity")
+    lines += ["", "Query kind (entity minus no-entity queries, in the per-query difference; analysis plan H6): "]
+    lines[-1] += (
+        f"{kind['entity_minus_no_entity']} ({kind['entity_queries']} and {kind['no_entity_queries']} queries), "
+        f"permutation p = {kind['p']}."
+        if kind
+        else "not computed (fewer than two queries in a group)."
+    )
     reg = r["regression_on_coverage_score"]
     lines += [""]
     lines.append(
@@ -161,12 +181,16 @@ def main() -> None:
     p.add_argument("--queries", type=Path, required=True, help="JSONL with qid, coverage_tier, coverage_score")
     p.add_argument("--graph", required=True)
     p.add_argument("--text", required=True)
+    # Reach (analysis plan S1) is compared on Recall@100; ranking on NDCG@10.
+    p.add_argument("--measure", default=str(PRIMARY), help="per-query measure, e.g. R(rel=2)@100")
     a = p.parse_args()
     folder = RESULTS / a.name
-    per_query = read_per_query(folder / "per_query.tsv")
+    per_query = read_per_query(folder / "per_query.tsv", a.measure)
     queries = [json.loads(line) for line in a.queries.open(encoding="utf-8")]
     report = analyse(per_query, queries, a.graph, a.text)
-    stem = folder / f"tiers_{a.graph}_vs_{a.text}"
+    tag = "" if a.measure == str(PRIMARY) else "_recall100" if a.measure == "R(rel=2)@100" else "_other"
+    report["measure"] = a.measure
+    stem = folder / f"tiers_{a.graph}_vs_{a.text}{tag}"
     stem.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
     stem.with_suffix(".md").write_text(markdown(report, a.name))
     print(f"wrote {stem.with_suffix('.md').relative_to(ROOT)}")
