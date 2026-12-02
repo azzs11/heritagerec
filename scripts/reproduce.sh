@@ -30,6 +30,7 @@ if filled results/coverage_audit/recheck_sheet_v1.csv; then
 else
   skip "second-pass agreement: the second pass is not done"
 fi
+run src.corpus.link_check
 run src.corpus.data_card
 
 # Queries and the dev runs (decisions 0021, 0023, 0026, 0027, 0033).

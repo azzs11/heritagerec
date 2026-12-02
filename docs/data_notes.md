@@ -167,7 +167,10 @@ Link precision per layer is measured on the author's check of
 
 ## 11. Checks waiting for the author
 
-- Link check: `results/linking/link_check_sample_v1.csv` (199 links, `correct` column): 121 done on 2 Dec 2026, 78 to go.
+- Link check: `results/linking/link_check_sample_v1.csv` (199 links, `correct` column): closed by the author on 2 Dec
+  2026 at 121 checked rows. Layers 2 and 3 are nearly all checked; layer 1 (links the museums give themselves) was not
+  checked and is reported as source-asserted, with no precision estimate. Precision with Wilson intervals over the
+  checked rows: `results/linking/link_check_v1.md` (`src/corpus/link_check.py`).
 - Coverage-audit lists: the rules in section 12, and a spot check of parsed rows against the PDFs.
 
 ## 11b. Scope samples and hand scans, checked 2 Dec 2026
