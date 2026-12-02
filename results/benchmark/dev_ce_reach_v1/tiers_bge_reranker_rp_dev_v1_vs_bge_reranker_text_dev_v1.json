@@ -1,0 +1,101 @@
+{
+  "measure": "nDCG@10",
+  "graph": "bge_reranker_rp_dev_v1",
+  "text": "bge_reranker_text_dev_v1",
+  "by_tier": {
+    "rich": {
+      "queries": 6,
+      "bge_reranker_rp_dev_v1": {
+        "mean": 0.7981,
+        "ci95": [
+          0.6075,
+          0.9399
+        ]
+      },
+      "bge_reranker_text_dev_v1": {
+        "mean": 0.782,
+        "ci95": [
+          0.5698,
+          0.9362
+        ]
+      },
+      "difference": {
+        "mean": 0.0161,
+        "ci95": [
+          0.0,
+          0.0377
+        ]
+      }
+    },
+    "middle": {
+      "queries": 0
+    },
+    "sparse": {
+      "queries": 7,
+      "bge_reranker_rp_dev_v1": {
+        "mean": 0.7877,
+        "ci95": [
+          0.697,
+          0.8823
+        ]
+      },
+      "bge_reranker_text_dev_v1": {
+        "mean": 0.6672,
+        "ci95": [
+          0.539,
+          0.7892
+        ]
+      },
+      "difference": {
+        "mean": 0.1205,
+        "ci95": [
+          0.0,
+          0.2976
+        ]
+      }
+    },
+    "no entity": {
+      "queries": 23,
+      "bge_reranker_rp_dev_v1": {
+        "mean": 0.6009,
+        "ci95": [
+          0.5067,
+          0.6879
+        ]
+      },
+      "bge_reranker_text_dev_v1": {
+        "mean": 0.6156,
+        "ci95": [
+          0.5361,
+          0.6906
+        ]
+      },
+      "difference": {
+        "mean": -0.0148,
+        "ci95": [
+          -0.0436,
+          0.0105
+        ]
+      }
+    }
+  },
+  "interaction_sparse_vs_rich": {
+    "sparse_minus_rich": 0.1044,
+    "p": 0.5385
+  },
+  "regression_on_coverage_score": {
+    "queries": 13,
+    "slope": -0.1253,
+    "slope_ci95": [
+      -0.4508,
+      0.2002
+    ],
+    "p": 0.4148,
+    "intercept": 0.1424
+  },
+  "settings": {
+    "bootstrap_resamples": 10000,
+    "seed": 20261122,
+    "family": "secondary (decision 0031)"
+  }
+}

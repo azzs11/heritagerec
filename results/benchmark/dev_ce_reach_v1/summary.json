@@ -1,0 +1,169 @@
+{
+  "name": "dev_ce_reach_v1",
+  "split": "dev",
+  "built": "2026-12-02",
+  "commit": "9e6f8afc983a129f45e8e51007ed9fad2fb5ea51",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "measure": "R(rel=2)@100",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/dev_v1.qrels",
+      "sha256": "76354bef7896e3e64a981d1fa8dd6cf4a6395463dc6259ec0f2c2117d9530863"
+    },
+    "queries": {
+      "file": "data/queries/dev_v1.tsv",
+      "sha256": "3600f472ba463c986aff6b4262cabf3600c0c9f50fe522c71ea6ef7e641f708f"
+    }
+  },
+  "queries_scored": 36,
+  "queries_without_relevant_judgement": [
+    "q003",
+    "q022",
+    "q072",
+    "q083",
+    "q085",
+    "q110",
+    "q129",
+    "q134",
+    "q151",
+    "q178",
+    "q199",
+    "t005"
+  ],
+  "systems": {
+    "bge_reranker_text_dev_v1": {
+      "file": "results/retrieval/runs/bge_reranker_text_dev_v1.trec",
+      "sha256": "9653a0c82187b04dee2e926f762320433363af33f1e4f2daae51e2e0b36040db",
+      "queries_answered": 36,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.6533807747668179,
+          "ci95": [
+            0.5850325795813698,
+            0.7164741311872019
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.3833333333333333,
+          "ci95": [
+            0.2833333333333333,
+            0.4833333333333334
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.39438558016682784,
+          "ci95": [
+            0.2880779644438668,
+            0.5013981662550875
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.653570907963947,
+          "ci95": [
+            0.5365372941763009,
+            0.7613066757803602
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.6050925925925925,
+          "ci95": [
+            0.4717592592592592,
+            0.7301157407407404
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "bge_reranker_rp_dev_v1": {
+      "file": "results/retrieval/runs/bge_reranker_rp_dev_v1.trec",
+      "sha256": "2190210d754ce202090d88c901311812a0e66bbffe5b3842a1e9af67dc6fd184",
+      "queries_answered": 36,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.6700524848237718,
+          "ci95": [
+            0.593684949048641,
+            0.7408787406422764
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.3722222222222222,
+          "ci95": [
+            0.2722222222222222,
+            0.47777777777777775
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.4452286879330523,
+          "ci95": [
+            0.3346503263409189,
+            0.5546958544179906
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.716086835830752,
+          "ci95": [
+            0.6168154050748136,
+            0.8065059877176106
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.6479497354497354,
+          "ci95": [
+            0.5134920634920636,
+            0.7759259259259258
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "bge_reranker_rp_dev_v1",
+      "baseline": "bge_reranker_text_dev_v1",
+      "measure": "R(rel=2)@100",
+      "difference": 0.06251592786680506,
+      "p": 0.1825817418258174,
+      "p_holm": 0.1825817418258174
+    }
+  ],
+  "groups": {}
+}

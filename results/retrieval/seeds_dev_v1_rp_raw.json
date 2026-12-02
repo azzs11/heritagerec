@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-02T04:49:11Z",
+  "commit": "9e6f8afc983a129f45e8e51007ed9fad2fb5ea51",
+  "queries": 48,
+  "with_seeds": 45,
+  "with_seeds_by_language": {
+    "en": "38 of 38",
+    "hi": "3 of 5",
+    "kn": "4 of 5"
+  },
+  "mentions_by_method": {
+    "exact": 40,
+    "fuzzy": 11
+  },
+  "regions_and_periods": {
+    "region named": 27,
+    "century seeds": 25
+  },
+  "seeds_file": "data/queries/dev_v1_rp_raw_seeds.tsv"
+}

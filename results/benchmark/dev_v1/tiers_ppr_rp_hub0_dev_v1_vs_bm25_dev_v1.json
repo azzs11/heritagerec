@@ -1,0 +1,107 @@
+{
+  "measure": "nDCG@10",
+  "graph": "ppr_rp_hub0_dev_v1",
+  "text": "bm25_dev_v1",
+  "by_tier": {
+    "rich": {
+      "queries": 6,
+      "ppr_rp_hub0_dev_v1": {
+        "mean": 0.6973,
+        "ci95": [
+          0.5917,
+          0.7769
+        ]
+      },
+      "bm25_dev_v1": {
+        "mean": 0.5942,
+        "ci95": [
+          0.3939,
+          0.7696
+        ]
+      },
+      "difference": {
+        "mean": 0.1031,
+        "ci95": [
+          -0.0136,
+          0.207
+        ]
+      }
+    },
+    "middle": {
+      "queries": 0
+    },
+    "sparse": {
+      "queries": 7,
+      "ppr_rp_hub0_dev_v1": {
+        "mean": 0.3918,
+        "ci95": [
+          0.1951,
+          0.5809
+        ]
+      },
+      "bm25_dev_v1": {
+        "mean": 0.4488,
+        "ci95": [
+          0.2183,
+          0.6531
+        ]
+      },
+      "difference": {
+        "mean": -0.057,
+        "ci95": [
+          -0.2308,
+          0.2267
+        ]
+      }
+    },
+    "no entity": {
+      "queries": 23,
+      "ppr_rp_hub0_dev_v1": {
+        "mean": 0.2755,
+        "ci95": [
+          0.1775,
+          0.3825
+        ]
+      },
+      "bm25_dev_v1": {
+        "mean": 0.502,
+        "ci95": [
+          0.4197,
+          0.5793
+        ]
+      },
+      "difference": {
+        "mean": -0.2265,
+        "ci95": [
+          -0.3447,
+          -0.1082
+        ]
+      }
+    }
+  },
+  "interaction_sparse_vs_rich": {
+    "sparse_minus_rich": -0.1601,
+    "p": 0.3741
+  },
+  "interaction_entity_vs_no_entity": {
+    "entity_queries": 13,
+    "no_entity_queries": 23,
+    "entity_minus_no_entity": 0.2433,
+    "p": 0.0232
+  },
+  "regression_on_coverage_score": {
+    "queries": 13,
+    "slope": 0.3071,
+    "slope_ci95": [
+      -0.2074,
+      0.8215
+    ],
+    "p": 0.2157,
+    "intercept": -0.1548
+  },
+  "settings": {
+    "bootstrap_resamples": 10000,
+    "seed": 20261122,
+    "family": "secondary (decision 0031)"
+  }
+}

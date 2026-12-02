@@ -1,0 +1,101 @@
+{
+  "measure": "R(rel=2)@100",
+  "graph": "rrf_rp_hub0_dev_v1",
+  "text": "rrf_text_dev_v1",
+  "by_tier": {
+    "rich": {
+      "queries": 6,
+      "rrf_rp_hub0_dev_v1": {
+        "mean": 0.925,
+        "ci95": [
+          0.8417,
+          1.0
+        ]
+      },
+      "rrf_text_dev_v1": {
+        "mean": 0.9491,
+        "ci95": [
+          0.8833,
+          0.9917
+        ]
+      },
+      "difference": {
+        "mean": -0.0241,
+        "ci95": [
+          -0.1167,
+          0.0361
+        ]
+      }
+    },
+    "middle": {
+      "queries": 0
+    },
+    "sparse": {
+      "queries": 7,
+      "rrf_rp_hub0_dev_v1": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "rrf_text_dev_v1": {
+        "mean": 0.7143,
+        "ci95": [
+          0.2857,
+          1.0
+        ]
+      },
+      "difference": {
+        "mean": 0.2857,
+        "ci95": [
+          0.0,
+          0.7143
+        ]
+      }
+    },
+    "no entity": {
+      "queries": 23,
+      "rrf_rp_hub0_dev_v1": {
+        "mean": 0.7721,
+        "ci95": [
+          0.6664,
+          0.8649
+        ]
+      },
+      "rrf_text_dev_v1": {
+        "mean": 0.6862,
+        "ci95": [
+          0.5667,
+          0.7942
+        ]
+      },
+      "difference": {
+        "mean": 0.0859,
+        "ci95": [
+          -0.0512,
+          0.2149
+        ]
+      }
+    }
+  },
+  "interaction_sparse_vs_rich": {
+    "sparse_minus_rich": 0.3098,
+    "p": 0.2937
+  },
+  "regression_on_coverage_score": {
+    "queries": 13,
+    "slope": -0.4391,
+    "slope_ci95": [
+      -1.1195,
+      0.2412
+    ],
+    "p": 0.1831,
+    "intercept": 0.3882
+  },
+  "settings": {
+    "bootstrap_resamples": 10000,
+    "seed": 20261122,
+    "family": "secondary (decision 0031)"
+  }
+}

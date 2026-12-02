@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-01T13:43:34Z",
-  "commit": "2f97c8ccf85a297df9905743680b5f9bba5d502c",
+  "generated": "2026-12-02T03:58:27Z",
+  "commit": "ac051d032553cd6b220ebb2f492b8583caec8a71",
   "alpha": 1.0,
   "bm25": {
     "k1": 0.9,
     "b": 0.4
   },
   "queries": 48,
-  "queries_with_entities": 41,
+  "queries_with_entities": 42,
   "per_query": {
     "q002": {
       "entities": [
@@ -393,7 +393,7 @@
     "q050": {
       "entities": [
         "Q167298",
-        "Q2301769"
+        "Q2039087"
       ],
       "indexes": {
         "en": {
@@ -403,10 +403,11 @@
             "Khajuraho Jain temples",
             "Khajuraho temples",
             "Kharjuravahaka",
-            "Chandel",
-            "Chandel district"
+            "Chandel Empire",
+            "Chandela Empire",
+            "Chandelas of Jejakabhukti"
           ],
-          "terms": 14
+          "terms": 16
         },
         "hi": {
           "names": [
@@ -415,17 +416,17 @@
             "खजुराहो स्मारकों का समूह",
             "खजुराहो हिंदू मंदिर",
             "खर्जुरावाहाका",
-            "चंडेल जिला",
-            "चन्डेल जिला"
+            "जेजाकभुक्ति के चन्देल"
           ],
           "terms": 9
         },
         "kn": {
           "names": [
             "ಖಜುರಾಹೊ ಸ್ಮಾರಕಗಳ ತಾಣ",
-            "ಖಜುರಾಹೊ ಸ್ಮಾರಕಗಳು"
+            "ಖಜುರಾಹೊ ಸ್ಮಾರಕಗಳು",
+            "ಚಂದೇಲರು"
           ],
-          "terms": 4
+          "terms": 5
         }
       }
     },
@@ -552,22 +553,22 @@
     },
     "q069": {
       "entities": [
-        "Q2301769",
+        "Q2039087",
         "Q178948"
       ],
       "indexes": {
         "en": {
           "names": [
-            "Chandel",
-            "Chandel district",
+            "Chandel Empire",
+            "Chandela Empire",
+            "Chandelas of Jejakabhukti",
             "Khajuraho"
           ],
-          "terms": 7
+          "terms": 9
         },
         "hi": {
           "names": [
-            "चंडेल जिला",
-            "चन्डेल जिला",
+            "जेजाकभुक्ति के चन्देल",
             "खजुराहा",
             "खजुराहो"
           ],
@@ -575,10 +576,11 @@
         },
         "kn": {
           "names": [
+            "ಚಂದೇಲರು",
             "ಖಜುರಾಹೊ",
             "ಖಜುರಾಹೋದ ದೇವಾಲಯ ಸಮೂಹ"
           ],
-          "terms": 4
+          "terms": 5
         }
       }
     },
@@ -1285,8 +1287,7 @@
     },
     "q150": {
       "entities": [
-        "Q668",
-        "Q2018662"
+        "Q668"
       ],
       "indexes": {
         "en": {
@@ -1301,11 +1302,9 @@
             "Indostan",
             "Republic of India",
             "Tenjiku",
-            "Tianzhu",
-            "Western Ganga",
-            "Western Ganga dynasty"
+            "Tianzhu"
           ],
-          "terms": 28
+          "terms": 25
         },
         "hi": {
           "names": [
@@ -1317,22 +1316,17 @@
             "भारतवर्ष",
             "हिंदुस्तान",
             "हिन्दुस्तान",
-            "हिन्दोस्तान",
-            "पश्चिम गंग वंश",
-            "पश्चिमी गंग वंश"
+            "हिन्दोस्तान"
           ],
-          "terms": 11
+          "terms": 8
         },
         "kn": {
           "names": [
             "ಭಾರತ",
             "ಭಾರತವರ್ಷ",
-            "ಹಿಂದುಸ್ತಾನ",
-            "ಗಂಗ",
-            "ಗಂಗ ವಂಶ",
-            "ಗಂಗರು"
+            "ಹಿಂದುಸ್ತಾನ"
           ],
-          "terms": 6
+          "terms": 3
         }
       }
     },
@@ -1465,29 +1459,11 @@
     },
     "q182": {
       "entities": [
-        "Q1800",
-        "Q321475",
-        "Q42941",
         "Q668"
       ],
       "indexes": {
         "en": {
           "names": [
-            "Cochin",
-            "Kochi",
-            "Kochi, India",
-            "Coylan",
-            "Coylang",
-            "Desinganadu",
-            "Kollam",
-            "Kollam, India",
-            "Kollam, Kerala",
-            "Land of Cashewnuts",
-            "Quilon",
-            "Tarshish",
-            "Agra",
-            "Agra, India",
-            "Agrah",
             "Al Hind",
             "Bharat Ganarajya",
             "Bharata",
@@ -1500,15 +1476,10 @@
             "Tenjiku",
             "Tianzhu"
           ],
-          "terms": 26
+          "terms": 13
         },
         "hi": {
           "names": [
-            "कोचीन",
-            "कोच्चि",
-            "कोल्लम",
-            "आगरा",
-            "ताज का शहर",
             "आर्यवर्त",
             "इंडिया",
             "इण्डिया",
@@ -1519,26 +1490,15 @@
             "हिन्दुस्तान",
             "हिन्दोस्तान"
           ],
-          "terms": 14
+          "terms": 8
         },
         "kn": {
           "names": [
-            "ಕೊಚ್ಚಿ",
-            "ಕೊಚ್ಚಿನ್",
             "ಭಾರತ",
-            "ಕೇರಳ",
-            "ಕೊಯ್ಲಾಂಗ್",
-            "ಕೊಯ್ಲಾನ್",
-            "ಕೊಲ್ಲಂ",
-            "ಕ್ವಿಲಾನ್",
-            "ಗೋಡಂಬಿ ಭೂಮಿ",
-            "ತಾರ್ಶಿಶ್",
-            "ದೇಸಿಂಗನಾಡು",
-            "ಆಗ್ರಾ",
             "ಭಾರತವರ್ಷ",
             "ಹಿಂದುಸ್ತಾನ"
           ],
-          "terms": 18
+          "terms": 6
         }
       }
     },
@@ -1653,11 +1613,15 @@
       }
     },
     "t004": {
-      "entities": [],
+      "entities": [
+        "Q6749458"
+      ],
       "indexes": {
         "en": {
-          "names": [],
-          "terms": 5
+          "names": [
+            "Manibhadresvara Siva Temple"
+          ],
+          "terms": 8
         }
       }
     },

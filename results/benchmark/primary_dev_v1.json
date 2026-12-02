@@ -1,0 +1,104 @@
+{
+  "generated": "2026-12-02T09:31:34Z",
+  "evals": [
+    "dev_v1",
+    "dev_translate_v1"
+  ],
+  "settings": {
+    "resamples": 10000,
+    "seed": 20261122,
+    "correction": "Holm across H1-H6"
+  },
+  "tests": [
+    {
+      "hypothesis": "H1",
+      "system": "ppr_rp_hub0_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "queries": 36,
+      "statistic": "mean per-query difference",
+      "difference": -0.13858666666666666,
+      "ci95": [
+        -0.23808960347222222,
+        -0.03680778958333336
+      ],
+      "p": 0.011398860113988602,
+      "p_holm": 0.05699430056994301
+    },
+    {
+      "hypothesis": "H2",
+      "system": "rrf_rp_hub0_dev_v1",
+      "baseline": "rrf_text_dev_v1",
+      "measure": "R(rel=2)@100",
+      "queries": 36,
+      "statistic": "mean per-query difference",
+      "difference": 0.10232477777777776,
+      "ci95": [
+        -0.009024315277777731,
+        0.2180199458333333
+      ],
+      "p": 0.07679232076792321,
+      "p_holm": 0.15358464153584642
+    },
+    {
+      "hypothesis": "H3",
+      "system": "rrf_rp_hub0_dev_v1",
+      "baseline": "rrf_ent_dev_v1",
+      "measure": "R(rel=2)@100",
+      "queries": 36,
+      "statistic": "mean per-query difference",
+      "difference": 0.09267122222222221,
+      "ci95": [
+        0.026560126388888897,
+        0.16975825902777777
+      ],
+      "p": 0.012198780121987801,
+      "p_holm": 0.05699430056994301
+    },
+    {
+      "hypothesis": "H4",
+      "system": "bge_reranker_rp_dev_v1",
+      "baseline": "bge_m3_all_dev_v1",
+      "measure": "nDCG@10",
+      "queries": 36,
+      "statistic": "mean per-query difference",
+      "difference": 0.15256105555555555,
+      "ci95": [
+        0.09263972500000002,
+        0.22656603124999994
+      ],
+      "p": 0.00019998000199980003,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "hypothesis": "H5",
+      "system": "bge_reranker_rp_dev_v1",
+      "baseline": "bge_m3_all_translate_dev_v1",
+      "measure": "nDCG@10",
+      "queries": 8,
+      "statistic": "mean per-query difference",
+      "difference": 0.0460375,
+      "ci95": [
+        -0.15962712499999998,
+        0.292549
+      ],
+      "p": 0.75,
+      "p_holm": 0.75
+    },
+    {
+      "hypothesis": "H6",
+      "system": "ppr_rp_hub0_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "queries": 36,
+      "statistic": "entity minus no-entity, in the per-query difference",
+      "difference": 0.2433276923076923,
+      "groups": [
+        13,
+        23
+      ],
+      "p": 0.0231976802319768,
+      "p_holm": 0.0695930406959304
+    }
+  ]
+}
