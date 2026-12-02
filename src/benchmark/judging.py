@@ -159,8 +159,7 @@ def unscored_queries(split: str) -> list[str]:
 
 
 def deep(split: str, depth: int) -> None:
-    if split != "dev":
-        raise SystemExit("the diagnostic deeper pool is for dev only")
+    # Also on test: analysis plan S8 reports corpus gaps to depth 20 from this diagnostic pool (never in the qrels).
     wanted = set(unscored_queries(split))
     queries = {q["qid"]: q for q in read_queries(split)}
     pooled = {r["pair_id"] for r in map(json.loads, (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8"))}
@@ -269,9 +268,11 @@ def pilot_pairs(split: str) -> list[tuple[str, str]]:
 
 
 def pool(split: str, depth: int, runs: list[Path]) -> None:
-    if split != "dev":
-        # Test pools come in phase 2, after the analysis plan is committed (src.benchmark.evaluate guards runs).
-        raise SystemExit("only the dev pool is built now")
+    if split == "test":
+        from src.benchmark.evaluate import plan_committed
+
+        if not plan_committed():
+            raise SystemExit("the test pool is built only after docs/plan/analysis_plan.md is committed")
     queries = {q["qid"]: q for q in read_queries(split)}
     runs = runs or sorted(RUNS.glob(f"*_{split}_v1.trec"))
     if not runs:

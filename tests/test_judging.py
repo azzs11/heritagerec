@@ -56,7 +56,7 @@ def read_jsonl(path):
     return [json.loads(line) for line in open(path, encoding="utf-8")]
 
 
-def test_pool_is_the_union_of_top_ten_with_best_ranks(workspace):
+def test_pool_is_the_union_of_top_ten_with_best_ranks(workspace, monkeypatch):
     judging.pool("dev", 10, [])
     rows = read_jsonl(workspace / "data/judging/dev_pool_v1.jsonl")
     # bm25 gives d1-d10, e5 gives d6-d15: 15 documents per query, 3 queries.
@@ -68,8 +68,9 @@ def test_pool_is_the_union_of_top_ten_with_best_ranks(workspace):
     assert report["pairs"] == 45 and report["new_pairs"] == 45 and set(report["runs"]) == {"bm25_dev_v1", "e5_dev_v1"}
     judging.pool("dev", 10, [])  # re-pooling keeps the ids, so nothing is new
     assert json.loads((workspace / "results/judging/dev_pool_v1.json").read_text())["new_pairs"] == 0
+    monkeypatch.setattr("src.benchmark.evaluate.plan_committed", lambda *a: False)
     with pytest.raises(SystemExit):
-        judging.pool("test", 10, [])  # test pools wait for phase 2
+        judging.pool("test", 10, [])  # test pools wait for the committed analysis plan
 
 
 def test_pilot_sheet_is_blind_and_never_rewritten(workspace, monkeypatch):

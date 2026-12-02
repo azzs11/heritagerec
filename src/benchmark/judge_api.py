@@ -113,8 +113,11 @@ def run(split: str, pilot_only: bool, max_usd: float, key: str, call_fn=call, pa
     for path in {main_out, out}:
         if path.exists():
             done |= {json.loads(line)["pair_id"] for line in path.open(encoding="utf-8")}
+    # Pilot pairs first, then by the best rank any run gave the pair, so a run stopped by --max-usd leaves the top
+    # ranks of every query judged rather than a random part of the pool.
     todo = sorted(
-        (p for p in pairs if p["pair_id"] not in done), key=lambda p: (p["pair_id"] not in pilot_ids, p["pair_id"])
+        (p for p in pairs if p["pair_id"] not in done),
+        key=lambda p: (p["pair_id"] not in pilot_ids, p.get("best_rank") or 99, p["pair_id"]),
     )
     if pilot_only:
         todo = [p for p in todo if p["pair_id"] in pilot_ids]
@@ -161,9 +164,11 @@ def main() -> None:
     parser.add_argument("--pairs", choices=["pool", "deep"], default="pool", help="deep: the diagnostic file")
     parser.add_argument("--max-usd", type=float, default=2.0, help="stop once this much has been spent in this run")
     args = parser.parse_args()
-    if args.split != "dev":
-        # Test pairs come in phase 2, after the analysis plan is committed.
-        raise SystemExit("only the dev split is judged now")
+    if args.split == "test":
+        from src.benchmark.evaluate import plan_committed
+
+        if not plan_committed():
+            raise SystemExit("test pairs are judged only after docs/plan/analysis_plan.md is committed")
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
