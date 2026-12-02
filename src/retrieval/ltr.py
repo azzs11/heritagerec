@@ -164,7 +164,9 @@ def load_graph_features(path: Path) -> dict[tuple[str, str], dict[str, float]]:
     out = {}
     with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
-            out[(row.pop("qid"), row.pop("doc_id"))] = {k: float(v) for k, v in row.items()}
+            # The key is taken out first: in `out[key] = value` Python builds the value before the key.
+            key = (row.pop("qid"), row.pop("doc_id"))
+            out[key] = {k: float(v) for k, v in row.items()}
     return out
 
 
@@ -177,6 +179,8 @@ def main() -> None:
     p.add_argument("--graph-features", type=Path)
     p.add_argument("--queries", type=Path, help="JSONL with qid and language (default data/queries/<split>_v1.jsonl)")
     p.add_argument("--drop", choices=["text", "graph", "query"])
+    # Variants on other candidates or feature sets (for example the region and period runs, decision 0039).
+    p.add_argument("--tag", default="", help="suffix for the run name, e.g. _rp")
     a = p.parse_args()
 
     candidates = {q: [d for d, _ in r] for q, r in read_run(a.candidates, DEPTH).items()}
@@ -193,7 +197,7 @@ def main() -> None:
     fold_of = folds_by_query(list(candidates))
     scores, shap = train_out_of_fold(columns, rows, labels, fold_of)
 
-    name = f"ltr{'_no' + a.drop if a.drop else ''}_{a.split}_v1"
+    name = f"ltr{a.tag}{'_no' + a.drop if a.drop else ''}_{a.split}_v1"
     by_query: dict[str, list[tuple[str, float]]] = defaultdict(list)
     for r, s in zip(rows, scores, strict=True):
         by_query[r["qid"]].append((r["doc_id"], float(s)))

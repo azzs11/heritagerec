@@ -216,9 +216,9 @@ def versions() -> dict:
     return out
 
 
-def encode(name: str, passages: Path, emb: Path, device: str) -> None:
+def encode(name: str, passages: Path, emb: Path, device: str, manifest: Path = MANIFEST) -> None:
     spec = MODELS[name]
-    passages_sha = check_passages(passages)
+    passages_sha = check_passages(passages, manifest)
     ids, langs, texts = read_passages(passages)
     model, tokenizer = load(name, device)
     out = emb / name
@@ -276,7 +276,9 @@ def encode(name: str, passages: Path, emb: Path, device: str) -> None:
     text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     (out / "report.json").write_text(text, encoding="utf-8")
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"dense_{name}_v1.json").write_text(text, encoding="utf-8")
+    # Another passage file keeps its own report (the facet-prefixed one is passages_facets_v1, decision 0044).
+    variant = passages.name.removesuffix(".jsonl.gz").removeprefix("passages").removesuffix("_v1")
+    (RESULTS / f"dense_{name}{variant}_v1.json").write_text(text, encoding="utf-8")
     print(text)
 
 
@@ -327,11 +329,20 @@ def bge_rescore(model, text: str, cand: list[int], dense: list[float], texts: li
     return sorted(scored, key=lambda x: -x[1])
 
 
-def search(name: str, passages: Path, emb: Path, queries: Path, device: str, bge_dense_row: bool) -> None:
+def search(
+    name: str,
+    passages: Path,
+    emb: Path,
+    queries: Path,
+    device: str,
+    bge_dense_row: bool,
+    manifest: Path = MANIFEST,
+    run_suffix: str = "",
+) -> None:
     import faiss
 
     spec = MODELS[name]
-    passages_sha = check_passages(passages)
+    passages_sha = check_passages(passages, manifest)
     ids, _, texts = read_passages(passages)
     vectors = load_vectors(name, emb, passages_sha)
     index = faiss.IndexFlatIP(vectors.shape[1])
@@ -346,7 +357,8 @@ def search(name: str, passages: Path, emb: Path, queries: Path, device: str, bge
     q = embed(name, model, [spec.query_prefix + text for _, _, text in rows])
     scores, idx = index.search(q, PASSAGE_DEPTH)
 
-    stem = queries.stem
+    # A run on another passage file (for example the facet-prefixed one, decision 0044) is named apart.
+    stem = f"{run_suffix.lstrip('_')}_{queries.stem}" if run_suffix else queries.stem
     runs: dict[str, dict] = {}
     dense_name = f"{'bge_m3_dense' if name == 'bge_m3' else name}_{stem}"
     if name != "bge_m3" or bge_dense_row:
@@ -376,14 +388,25 @@ def main() -> None:
     parser.add_argument("--queries", type=Path)
     parser.add_argument("--device", default="auto", help="auto: CUDA, else Apple GPU (MPS), else CPU")
     parser.add_argument("--bge-dense-row", action="store_true", help="also write BGE-M3's dense-only ranking")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="the manifest the passage file must match")
+    parser.add_argument("--run-suffix", default="", help="e.g. _facets: run names become <model>_facets_<queries>")
     args = parser.parse_args()
     args.device = pick_device(args.device)
     if args.command == "encode":
-        encode(args.model, args.passages, args.emb, args.device)
+        encode(args.model, args.passages, args.emb, args.device, args.manifest)
     else:
         if not args.queries:
             raise SystemExit("search needs --queries")
-        search(args.model, args.passages, args.emb, args.queries, args.device, args.bge_dense_row)
+        search(
+            args.model,
+            args.passages,
+            args.emb,
+            args.queries,
+            args.device,
+            args.bge_dense_row,
+            args.manifest,
+            args.run_suffix,
+        )
 
 
 if __name__ == "__main__":

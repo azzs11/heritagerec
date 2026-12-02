@@ -61,3 +61,11 @@ def test_training_is_out_of_fold_and_learns_a_planted_signal():
             labels[(f"q{q}", f"d{d}")] = 3 if signal > 0.85 else 0
     scores, shap = train_out_of_fold(["signal", "noise"], rows, labels, folds_by_query([r["qid"] for r in rows]))
     assert abs(shap[:, 0]).mean() > 3 * abs(shap[:, 1]).mean()  # SHAP finds the planted feature
+
+
+def test_graph_features_load_without_their_key_columns(tmp_path):
+    from src.retrieval.ltr import load_graph_features
+
+    path = tmp_path / "f.tsv"
+    path.write_text("qid\tdoc_id\toverlap\tsimrank\nq1\td1\t1.0\t0.5\n")
+    assert load_graph_features(path) == {("q1", "d1"): {"overlap": 1.0, "simrank": 0.5}}
