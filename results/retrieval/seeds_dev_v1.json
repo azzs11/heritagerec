@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-01T13:42:31Z",
-  "commit": "2f97c8ccf85a297df9905743680b5f9bba5d502c",
+  "generated": "2026-12-02T03:17:15Z",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
   "queries": 48,
   "with_seeds": 41,
   "with_seeds_by_language": {
@@ -12,5 +12,6 @@
     "exact": 37,
     "fuzzy": 14
   },
+  "regions_and_periods": null,
   "seeds_file": "data/queries/dev_v1_seeds.tsv"
 }
