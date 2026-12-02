@@ -119,3 +119,53 @@ def test_agreement_and_qrels_from_the_judgements(workspace, monkeypatch):
     judging.qrels("dev")
     lines = (workspace / "data/qrels/dev_v1.qrels").read_text().splitlines()
     assert len(lines) == len(pool_rows) - 1 and lines[0].split()[1] == "0"
+
+
+def write_labels(path, labels):
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    for r in rows:
+        r["label"] = str(labels(r))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
+def test_relabel_reorders_the_same_pairs_and_reports_both_passes(workspace, monkeypatch):
+    monkeypatch.setattr(judging, "PILOT", {"en": 6, "hi": 4, "kn": 4})
+    judging.pool("dev", 10, [])
+    judging.pilot("dev")
+    first = write_labels(workspace / "data/judging/dev_pilot_sheet_v1.csv", lambda r: 1)
+    judging.relabel("dev")
+    v2 = workspace / "data/judging/dev_pilot_sheet_v2.csv"
+    second = list(csv.DictReader(open(v2, encoding="utf-8")))
+    assert sorted(r["pair_id"] for r in second) == sorted(r["pair_id"] for r in first)
+    assert [r["pair_id"] for r in second] != [r["pair_id"] for r in first]  # a new order
+    assert all(r["label"] == "" for r in second) and list(second[0]) == judging.SHEET_FIELDS
+    write_labels(v2, lambda r: 1)
+    with pytest.raises(SystemExit):
+        judging.relabel("dev")  # a labelled second pass is never rewritten
+    with open(workspace / "results/judging/dev_judgements_v1.jsonl", "w", encoding="utf-8") as f:
+        for r in second:
+            f.write(json.dumps({"pair_id": r["pair_id"], "label": 1, "model": "m"}) + "\n")
+    judging.agreement("dev", "v2")
+    report = json.loads((workspace / "results/judging/dev_pilot_agreement_v2.json").read_text())
+    assert report["overall"]["raw_agreement"] == 1.0
+    assert report["author_first_pass_against_this_pass"]["raw_agreement"] == 1.0
+
+
+def test_agreement_refuses_a_sheet_whose_rows_moved(workspace, monkeypatch):
+    monkeypatch.setattr(judging, "PILOT", {"en": 4, "hi": 2, "kn": 2})
+    judging.pool("dev", 10, [])
+    judging.pilot("dev")
+    path = workspace / "data/judging/dev_pilot_sheet_v1.csv"
+    rows = write_labels(path, lambda r: 0)
+    # A sort that missed some columns: the row keeps its id but shows another pair's title.
+    rows[0]["title"] = next(r["title"] for r in rows if r["title"] != rows[0]["title"])
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(SystemExit, match="no longer match"):
+        judging.agreement("dev")
