@@ -122,3 +122,26 @@ any label existed, which keeps every label from one setup:
   (`results/judging/dev_pilot_agreement_v1.md`) is far below the 0.4 threshold of the benchmark rules. The full
   pool was not judged. The fallback of the rules applies: the next judge is chosen and checked on the same pilot
   pairs before any further pair is judged, and both runs are reported.
+
+## The author's second pilot pass (addendum, 2 Dec 2026)
+
+Before choosing another judge, the failed pilot was checked. The labels sit on the right pairs (the sheet's pair
+ids, queries and titles match the pool, and the restored labels match the author's downloaded copy row for row),
+and each row's text matches its title. The judge's label counts are close to the author's, yet agreement is at
+chance, and the judge's one-sentence reasons hold up on the pairs where the two differ most. Several of the
+first-pass labels do not fit the pair they sit on, for example the Kannada query "ಯಕ್ಷಗಾನ" against the
+*Yakshagana* article (0), or "Rulers, dynasties and patrons of East India 1200-1550 CE" against *Mehrauli
+Archaeological Park* (3). No shift of the label column fits better. The likeliest cause is that the labels were
+entered against another row order in the spreadsheet; this cannot be proved from the file.
+
+The author chose a blind second pass over the same 100 pairs before any other judge is paid for:
+
+- `judging relabel` writes `data/judging/dev_pilot_sheet_v2.csv`: the same pairs, taken fresh from the pool, in
+  a new random order (seed 20261202), with no labels. The first pass stays as it is and is never edited.
+- `judging agreement --sheet v2` reports the judge against the second pass and the author's first pass against
+  the second; both passes and both reports are kept and disclosed.
+- Every sheet is now checked on read: each row must still show its pair's query and title, so a sheet sorted
+  in only some columns is refused instead of scored.
+- If the second pass agrees with the judge at about 0.4 or above, Gemma 4 31B stays the judge and the full pool
+  is judged. If it does not, the paid fallback of the benchmark rules is chosen by an options comparison and run
+  on the same pilot pairs, as above.
