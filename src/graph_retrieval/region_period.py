@@ -110,8 +110,10 @@ def seeds(
     regions: dict[str, dict],
     nodes: set[str],
     periods: bool = True,
+    types: dict[str, set[str]] | None = None,
 ) -> dict[str, float]:
-    """Entity, region and period seeds, each group with the same total weight; India is never a seed."""
+    """Entity, region, period and (with a type index, decision 0042) type seeds, each group with the same total
+    weight; India is never a seed."""
     groups = []
     ents = {q: w for q, w in entity_seeds.items() if q != INDIA and q in nodes}
     if ents:
@@ -125,8 +127,76 @@ def seeds(
         cents = [f"century:{c}" for c in find_centuries(text, known)]
         if cents:
             groups.append(dict.fromkeys(cents, 1 / len(cents)))
+    if types is not None:
+        named = find_types(text, types)
+        if named:
+            groups.append(dict.fromkeys(named, 1 / len(named)))
     out: dict[str, float] = {}
     for g in groups:
         for q, w in g.items():
             out[q] = out.get(q, 0.0) + w / len(groups)
     return out
+
+
+TYPE_LAYER = ROOT / "data/graph/type_v1"
+MIN_MEMBERS = 5
+CORE_NODES = ROOT / "data/graph/core_v1/nodes.jsonl.gz"
+
+
+def load_types() -> dict[str, set[str]]:
+    """Class names (normalised, English singular and plural) -> class ids, from the type layer (decision 0042).
+
+    A class counts when at least MIN_MEMBERS graph nodes are directly its instances or objects, so abstract
+    concepts ("history", "time") that nothing is an instance of drop out. Names are labels in English, Hindi and
+    Kannada only: aliases reach the wrong sense ("temple" is an alias of synagogue, "techniques" of means). A class
+    already in the core graph takes the core node's labels.
+    """
+    import gzip
+    import json
+
+    members: dict[str, int] = {}
+    with gzip.open(TYPE_LAYER / "edges.tsv.gz", "rt", encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            _, r, t, *_ = line.rstrip("\n").split("\t")
+            if r in ("P31", "object_type"):
+                members[t] = members.get(t, 0) + 1
+    classes = {c for c, n in members.items() if n >= MIN_MEMBERS}
+    names: dict[str, list[str]] = {}
+    for line in gzip.open(TYPE_LAYER / "nodes.jsonl.gz", "rt", encoding="utf-8"):
+        n = json.loads(line)
+        names[n["id"]] = list(n.get("labels", {}).values())
+    for line in gzip.open(CORE_NODES, "rt", encoding="utf-8"):
+        n = json.loads(line)
+        if n["id"] in classes and n["id"] not in names:
+            names[n["id"]] = list(n.get("labels", {}).values())
+    index: dict[str, set[str]] = {}
+    for qid, ns in names.items():
+        if qid not in classes:
+            continue
+        for name in ns:
+            key = normalise(name)
+            if len(key) < 4:
+                continue
+            forms = {key}
+            if key.isascii():
+                forms |= {key + "s", key[:-1] + "ies"} if key.endswith("y") else {key + "s", key + "es"}
+            for k in forms:
+                index.setdefault(k, set()).add(qid)
+    return index
+
+
+def find_types(text: str, index: dict[str, set[str]], max_words: int = 3) -> list[str]:
+    """Classes named in the text, longest name first, each word used once."""
+    words = normalise(text).split()
+    taken = [False] * len(words)
+    found: set[str] = set()
+    for size in range(min(max_words, len(words)), 0, -1):
+        for i in range(len(words) - size + 1):
+            if any(taken[i : i + size]):
+                continue
+            key = " ".join(words[i : i + size])
+            if key in index:
+                found |= index[key]
+                taken[i : i + size] = [True] * size
+    return sorted(found)

@@ -44,11 +44,23 @@ def test_generic_and_short_words_do_not_link():
 
 
 def test_an_ambiguous_name_splits_its_weight():
-    r = link("taj mahal")
+    # Two places are each labelled "Badami" (the town and its taluk): the weight is split between them.
+    r = link("badami")
     (m,) = r["mentions"]
     assert len(m["candidates"]) == 2
     assert sum(r["seeds"].values()) == pytest.approx(1.0)
     assert all(w == pytest.approx(0.5) for w in r["seeds"].values())
+
+
+def test_a_main_label_wins_over_an_alias_of_another_entity():
+    # "Taj Mahal" is also an alias of the Taj Mahal Palace in Bhopal; the name is the Agra monument's own label.
+    (m,) = link("taj mahal")["mentions"]
+    assert m["candidates"] == ["Q9141"]
+
+
+def test_fuzzy_matching_keeps_directions_and_polity_heads_link_exactly():
+    assert [m["candidates"] for m in link("Chandela dynasty")["mentions"]] == [["Q2039087"]]  # "Chandela Empire"
+    assert all("Q2018662" not in m["candidates"] for m in link("Eastern Ganga dynasty")["mentions"])  # not Western
 
 
 def test_a_stricter_threshold_turns_the_fuzzy_match_off():

@@ -49,22 +49,36 @@ class Walk:
 
 
 def load_graph(
-    nodes_path: Path = NODES, edges_path: Path = EDGES
+    nodes_path: Path = NODES, edges_path: Path = EDGES, layers: tuple[str, ...] = ()
 ) -> tuple[list[str], list[bool], set[tuple[str, str]]]:
+    """The core graph, plus any added layers (data/graph/<layer>_v1/), whose new nodes are never documents."""
     ids, is_doc = [], []
     for line in gzip.open(nodes_path, "rt", encoding="utf-8"):
         n = json.loads(line)
         ids.append(n["id"])
         is_doc.append(n["kind"] == "document")
+    known = set(ids)
+    edge_files = [edges_path]
+    for layer in layers:
+        folder = ROOT / "data/graph" / f"{layer}_v1"
+        if (folder / "nodes.jsonl.gz").exists():
+            for line in gzip.open(folder / "nodes.jsonl.gz", "rt", encoding="utf-8"):
+                n = json.loads(line)
+                if n["id"] not in known:
+                    known.add(n["id"])
+                    ids.append(n["id"])
+                    is_doc.append(False)
+        edge_files.append(folder / "edges.tsv.gz")
     order = sorted(range(len(ids)), key=lambda i: ids[i])
     ids, is_doc = [ids[i] for i in order], [is_doc[i] for i in order]
     pairs = set()
-    with gzip.open(edges_path, "rt", encoding="utf-8") as f:
-        next(f)  # header
-        for line in f:
-            s, _, t, *_ = line.rstrip("\n").split("\t")
-            if s != t:
-                pairs.add((min(s, t), max(s, t)))
+    for path in edge_files:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            next(f)  # header
+            for line in f:
+                s, _, t, *_ = line.rstrip("\n").split("\t")
+                if s != t and s in known and t in known:
+                    pairs.add((min(s, t), max(s, t)))
     return ids, is_doc, pairs
 
 
@@ -131,8 +145,9 @@ def main() -> None:
     p.add_argument("--name", help="run name for --queries")
     p.add_argument("--restart", type=float, default=RESTART)
     p.add_argument("--hub-power", type=float, default=HUB_POWER)
+    p.add_argument("--layers", nargs="*", default=[], help="added edge layers, e.g. type (decision 0042)")
     a = p.parse_args()
-    walk = build(*load_graph(), hub_power=a.hub_power)
+    walk = build(*load_graph(layers=tuple(a.layers)), hub_power=a.hub_power)
     if a.seeds:
         for rank, (doc, s) in enumerate(
             rank_documents(walk, scores(walk, dict.fromkeys(a.seeds, 1.0), a.restart))[:20], 1
