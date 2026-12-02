@@ -254,6 +254,20 @@ def deep_report(split: str) -> None:
     print(json.dumps(report["readings"]))
 
 
+def pilot_pairs(split: str) -> list[tuple[str, str]]:
+    """(query, document) of every pair on the first pilot sheet, read from the judgements file."""
+    sheet = DATA / f"{split}_pilot_sheet_v1.csv"
+    judged = RESULTS / f"{split}_judgements_v1.jsonl"
+    if not sheet.exists() or not judged.exists():
+        return []
+    ids = {r["pair_id"] for r in csv.DictReader(sheet.open(encoding="utf-8-sig"))}
+    found = {r["pair_id"]: (r["qid"], r["doc_id"]) for r in map(json.loads, judged.open(encoding="utf-8"))}
+    missing = sorted(ids - set(found))
+    if missing:
+        raise SystemExit(f"{len(missing)} pilot pairs have no judgement, e.g. {missing[:3]}")
+    return sorted(found[i] for i in ids)
+
+
 def pool(split: str, depth: int, runs: list[Path]) -> None:
     if split != "dev":
         # Test pools come in phase 2, after the analysis plan is committed (src.benchmark.evaluate guards runs).
@@ -267,6 +281,10 @@ def pool(split: str, depth: int, runs: list[Path]) -> None:
         if unknown:
             raise SystemExit(f"{path.name}: query {sorted(unknown)[0]} is not a {split} query")
     best = ranked_pairs(runs, depth, lambda _: True)
+    # The pilot pairs are the judge's validation sample: they stay in the pool (and the qrels) even when no current
+    # run ranks them in its top 10 any more (a linker repair moved q182's, for example).
+    for qid, doc in pilot_pairs(split):
+        best.setdefault((qid, doc), {"best_rank": None, "runs": {"pilot": None}})
     docs = documents({d for _, d in best})
     missing = sorted({d for _, d in best} - set(docs))
     if missing:

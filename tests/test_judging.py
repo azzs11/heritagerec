@@ -203,3 +203,25 @@ def test_deep_pool_holds_only_unscored_queries_below_the_pool(workspace):
     report = json.loads((workspace / "results/judging/dev_deep_v1.json").read_text())
     assert report["queries"]["q2"]["reading"] == "retrieval miss"
     assert [x["doc_id"] for x in report["queries"]["q2"]["relevant_below"]] == ["d18"]
+
+
+def test_pilot_pairs_come_from_the_judgements(tmp_path, monkeypatch):
+    import json
+
+    from src.benchmark import judging
+
+    data, results = tmp_path / "data", tmp_path / "results"
+    data.mkdir()
+    results.mkdir()
+    (data / "dev_pilot_sheet_v1.csv").write_text("pair_id,query,title,text,label\np1,a,b,c,2\n", encoding="utf-8")
+    (results / "dev_judgements_v1.jsonl").write_text(
+        json.dumps({"pair_id": "p1", "qid": "q1", "doc_id": "d1", "label": 2}) + "\n"
+        + json.dumps({"pair_id": "p2", "qid": "q1", "doc_id": "d2", "label": 0}) + "\n",
+        encoding="utf-8",
+    )  # fmt: skip
+    monkeypatch.setattr(judging, "DATA", data)
+    monkeypatch.setattr(judging, "RESULTS", results)
+    assert judging.pilot_pairs("dev") == [("q1", "d1")]
+    (data / "dev_pilot_sheet_v1.csv").write_text("pair_id,query,title,text,label\np9,a,b,c,2\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        judging.pilot_pairs("dev")
