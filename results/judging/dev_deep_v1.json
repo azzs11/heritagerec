@@ -1,0 +1,327 @@
+{
+  "generated": "2026-12-02T03:14:27Z",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
+  "note": "diagnostic only; these labels are not in the qrels",
+  "queries": {
+    "q003": {
+      "text": "North-East India inscriptions coins 1800-1947",
+      "language": "en",
+      "query_type": "simple",
+      "top10_pairs": 90,
+      "top10_labels": {
+        "0": 77,
+        "1": 13
+      },
+      "below_pairs": 88,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 81,
+        "1": 7
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q022": {
+      "text": "Western India festivals and rituals 600-1200 CE",
+      "language": "en",
+      "query_type": "simple",
+      "top10_pairs": 102,
+      "top10_labels": {
+        "0": 86,
+        "1": 16
+      },
+      "below_pairs": 103,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 93,
+        "1": 10
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q072": {
+      "text": "Odissi dance and Bengali theatre in the colonial era 1800-1947",
+      "language": "en",
+      "query_type": "entity",
+      "top10_pairs": 51,
+      "top10_labels": {
+        "0": 31,
+        "1": 20
+      },
+      "below_pairs": 65,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 42,
+        "1": 23
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q083": {
+      "text": "North-East Indian art before 600 CE styles and historical context",
+      "language": "en",
+      "query_type": "concept",
+      "top10_pairs": 94,
+      "top10_labels": {
+        "0": 51,
+        "1": 43
+      },
+      "below_pairs": 99,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 73,
+        "1": 26
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q085": {
+      "text": "Sculpture and bronze techniques in northeast India 1550-1800 CE",
+      "language": "en",
+      "query_type": "concept",
+      "top10_pairs": 102,
+      "top10_labels": {
+        "0": 82,
+        "1": 20
+      },
+      "below_pairs": 100,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 91,
+        "1": 9
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q110": {
+      "text": "Continuity of inscription and coinage traditions in North India from ancient to modern times",
+      "language": "en",
+      "query_type": "concept",
+      "top10_pairs": 87,
+      "top10_labels": {
+        "0": 66,
+        "1": 21
+      },
+      "below_pairs": 90,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 75,
+        "1": 14,
+        "2": 1
+      },
+      "relevant_below": [
+        {
+          "doc_id": "wikipedia:en:36056565",
+          "title": "Allahabad Pillar",
+          "label": 2,
+          "best_rank": 19,
+          "runs": {
+            "bm25_rm3_dev_v1": 19
+          },
+          "rationale": "1. **Intent**: The user is looking for information regarding the continuity of inscription and coinage traditions in North India across different historical eras (ancient to modern).\n2. **Match (M)**: The document describes the Allahabad Pillar, which serves as a perfect physical example of continuity in inscription traditions, as it contains texts from the Maurya (ancient), Gupta (classical), and Mughal (medieval/early modern) periods. However, it does not mention coinage.\n3. **Trustworthiness (T)**: The document is highly trustworthy, providing detailed historical and archaeological accounts.\n4. **Overall (O)**: While the document is not a comprehensive treatise on the general \"traditions\" of North India (which would be a 3), it provides a very important, concrete example that illustrates the continuity of inscriptions across the requested timeline, though it contains extra descriptive details about the pillar's physical dimensions and location.\n\nThe document provides a prime example of the continuity of inscription traditions from the Maurya to the Mughal era, though it lacks information on coinage and includes specific site details."
+        }
+      ],
+      "reading": "retrieval miss"
+    },
+    "q129": {
+      "text": "Traditional painting techniques and historical context in East India from 600 to 1200 CE, including influences, key artists, and cultural significance.",
+      "language": "en",
+      "query_type": "complex",
+      "top10_pairs": 89,
+      "top10_labels": {
+        "0": 69,
+        "1": 20
+      },
+      "below_pairs": 118,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 79,
+        "1": 34,
+        "2": 5
+      },
+      "relevant_below": [
+        {
+          "doc_id": "met:74890",
+          "title": "The Bodhisattva Avalokiteshvara, Folio from a dispersed Ashtasahasrika Prajnapramita (Perfection of Wisdom) Manuscript",
+          "label": 2,
+          "best_rank": 16,
+          "runs": {
+            "ppr_rp_hub0_dev_v1": 16
+          },
+          "rationale": "**Step 1: Underlying Intent**\nThe user is seeking comprehensive information regarding traditional painting techniques, historical context, influences, and cultural significance specifically in East India (Bihar/West Bengal region) between 600 and 1200 CE.\n\n**Step 2: Content Match (M)**\nThe document describes a specific artifact (a folio) from the Pala period (12th century) from Bihar or West Bengal, which falls exactly within the requested geographical and temporal range. While it provides a concrete example of the art (medium: ink and color on palm leaf; subject: Buddhist), it does not provide a broad discussion on techniques, historical context, or a list of key artists.\n\n**Step 3: Trustworthiness (T)**\nThe document appears to be a museum or archival catalog entry, which is highly trustworthy for identifying the origin, period, and medium of an artwork.\n\n**Step 4: Final Score Decision (O)**\nThe document is clearly related as it provides a primary example of the exact period and region requested, but it is not a comprehensive guide or a direct answer to the broad historical and technical query. According to the instructions, it presents something very important related to the topic (a specific Pala period painting) but lacks the comprehensive scope of the query.\n\nThe document provides a specific, authentic example of East Indian painting from the requested era but does not cover the broader historical and technical context."
+        },
+        {
+          "doc_id": "met:37979",
+          "title": "Bodhisattva Manjushri, Leaf from a dispersed Ashtasahasrika Prajnaparamita (Perfection of Wisdom) Manuscript",
+          "label": 2,
+          "best_rank": 18,
+          "runs": {
+            "ppr_rp_hub0_dev_v1": 18
+          },
+          "rationale": "**Step 1: Underlying Intent**\nThe user is seeking comprehensive information regarding traditional painting techniques, historical context, influences, and cultural significance specifically in East India between 600 and 1200 CE.\n\n**Step 2: Content Match (M)**\nThe document describes a specific artifact (a palm leaf painting of Bodhisattva Manjushri) from the Pala period (12th century) in Bihar or West Bengal (East India). While it is a primary example of the art from that specific region and era, it is a catalog entry for a single object rather than a comprehensive discussion of techniques, influences, or general historical context.\n\n**Step 3: Trustworthiness (T)**\nThe document appears to be a museum or archival record, providing specific details on medium, period, and classification, making it highly trustworthy.\n\n**Step 4: Final Score (O)**\nThe document is clearly related to the query as it provides a concrete example of East Indian painting from the requested timeframe (Pala period), but it does not cover the broader theoretical and historical context requested.\n\nThe document provides a specific, authentic example of the art and region requested but lacks the comprehensive historical and technical analysis sought by the query."
+        },
+        {
+          "doc_id": "met:74891",
+          "title": "Bodhisattva Manjushri, Leaf from a dispersed Ashtasahasrika Prajnapramita (Perfection of Wisdom) Manuscript",
+          "label": 2,
+          "best_rank": 19,
+          "runs": {
+            "ppr_rp_hub0_dev_v1": 19
+          },
+          "rationale": "**Step 1: Underlying Intent**\nThe user is seeking comprehensive information regarding traditional painting techniques, historical context, influences, and cultural significance specifically in East India between 600 and 1200 CE.\n\n**Step 2: Content Match (M)**\nThe document describes a specific artifact (a palm leaf painting of Bodhisattva Manjushri) from the Pala period (12th century) in Bihar or West Bengal (East India). While it is a primary example of the art from that specific region and timeframe, it is a catalog entry for a single object rather than a comprehensive discussion of techniques, influences, or general historical context.\n\n**Step 3: Trustworthiness (T)**\nThe document appears to be a museum or archival record, providing specific provenance, medium, and classification, making it highly trustworthy as a factual record of an artifact.\n\n**Step 4: Final Score (O)**\nThe document is clearly related to the query as it provides a concrete example of East Indian painting from the requested era (Pala period), but it does not cover the broader theoretical and historical analysis requested.\n\nThe document provides a specific, authentic example of the art and region requested but lacks the comprehensive historical and technical analysis sought by the query."
+        },
+        {
+          "doc_id": "met:74888",
+          "title": "Stupa, Leaf from a dispersed Ashtasahasrika Prajnaparamita (Perfection of Wisdom) Manuscript",
+          "label": 2,
+          "best_rank": 20,
+          "runs": {
+            "ppr_rp_hub0_dev_v1": 20
+          },
+          "rationale": "1. **Intent**: The user is seeking detailed information on traditional painting techniques, historical context, influences, and cultural significance of art in East India between 600 and 1200 CE.\n2. **Match (M)**: The document describes a specific artifact (a palm leaf manuscript) from the Pala period (12th century) in Bihar/West Bengal (East India), which falls exactly within the requested time and geographic range and is classified as a painting.\n3. **Trustworthiness (T)**: The document appears to be a museum or archival catalog entry, which is highly reliable for dating and origin.\n4. **Overall (O)**: While the document is a perfect example of the topic, it is a description of a single object rather than a comprehensive overview of techniques, artists, and historical context. It is clearly related and provides a primary example, but contains specific object data rather than a general treatise.\n\nThe document provides a specific, authentic example of East Indian painting from the requested period and region, making it clearly related, though it is a catalog entry rather than a comprehensive historical analysis."
+        },
+        {
+          "doc_id": "met:74900",
+          "title": "Folio from a Manuscript of the Ashtasahasrika Prajnaparamita (Perfection of Wisdom)",
+          "label": 2,
+          "best_rank": 21,
+          "runs": {
+            "ppr_rp_hub0_dev_v1": 21
+          },
+          "rationale": "1. **Intent**: The user is seeking detailed information on traditional painting techniques, historical context, influences, and cultural significance of art in East India between 600 and 1200 CE.\n2. **Match (M)**: The document describes a specific artifact (a folio) from the Pala period (12th century) in Bihar/West Bengal, which falls exactly within the requested region and timeframe, though it provides metadata rather than a comprehensive historical analysis.\n3. **Trustworthiness (T)**: The document appears to be a museum or archival catalog entry, which is highly reliable for factual attribution.\n4. **Overall (O)**: While the document is a primary example of the topic (Pala period painting in East India), it is a specific object description rather than a comprehensive guide on techniques and context; however, it is clearly and directly related to the subject matter.\n\nThe document provides a specific, authentic example of East Indian painting from the requested period and region, making it clearly related, though it lacks the broad analytical detail of the full query."
+        }
+      ],
+      "reading": "retrieval miss"
+    },
+    "q134": {
+      "text": "sculpture and bronze traditions in central India including specific artisan communities historical techniques and cultural rituals with mentions of local museums or archives",
+      "language": "en",
+      "query_type": "complex",
+      "top10_pairs": 101,
+      "top10_labels": {
+        "0": 52,
+        "1": 49
+      },
+      "below_pairs": 111,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 64,
+        "1": 46,
+        "2": 1
+      },
+      "relevant_below": [
+        {
+          "doc_id": "wikipedia:en:55490255",
+          "title": "Sirpur Group of Monuments",
+          "label": 2,
+          "best_rank": 19,
+          "runs": {
+            "bge_m3_all_dev_v1": 20,
+            "e5_large_dev_v1": 19
+          },
+          "rationale": "1. **Intent**: The user is looking for detailed information on bronze and sculpture traditions in Central India, specifically focusing on artisan communities, techniques, rituals, and institutional records (museums/archives).\n2. **Match (M)**: The document is about the Sirpur Group of Monuments in Chhattisgarh (Central India). It mentions the site is a \"major archaeological site for bronze sculptures\" and a \"significant bronze workshop of ancient India,\" which directly addresses the location and the medium. However, it lacks details on specific artisan communities, technical processes, cultural rituals, or specific archives/museums.\n3. **Trustworthiness (T)**: The document provides detailed historical and archaeological data, citing specific dynasties and scholars (Geri Hockfield Malandra), making it highly trustworthy.\n4. **Overall (O)**: While the document is clearly related to the topic of sculpture and bronze in Central India and provides a key example (Sirpur), it does not cover the specific requirements regarding techniques, rituals, or artisan communities in depth. It is a strong supporting piece of information but not a comprehensive answer.\n\nThe document is clearly related as it identifies a major bronze workshop in Central India, but it lacks the specific details on techniques, rituals, and artisan communities requested."
+        }
+      ],
+      "reading": "retrieval miss"
+    },
+    "q151": {
+      "text": "Primary sources on North-East Indian sculptures and bronzes from 1550 to 1800 CE, including museum records, epigraphic inscriptions, and archival documents.",
+      "language": "en",
+      "query_type": "complex",
+      "top10_pairs": 103,
+      "top10_labels": {
+        "0": 84,
+        "1": 19
+      },
+      "below_pairs": 109,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 102,
+        "1": 7
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    },
+    "q178": {
+      "text": "पूर्वोत्तर भारत में वस्त्र, शिल्प और सजावटी कलाओं की जीवित परंपराओं का ऐतिहासिक-सांस्कृतिक संदर्भ, तकनीकें, और समकालीन प्रासंगिकता",
+      "language": "hi",
+      "query_type": "complex",
+      "top10_pairs": 143,
+      "top10_labels": {
+        "0": 107,
+        "1": 36
+      },
+      "below_pairs": 127,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 99,
+        "1": 27,
+        "2": 1
+      },
+      "relevant_below": [
+        {
+          "doc_id": "met:844249",
+          "title": "Temple Hanging with Scenes from the Bhagavata Purana and the Ramayana",
+          "label": 2,
+          "best_rank": 12,
+          "runs": {
+            "bm25_translate_dev_v1": 12
+          },
+          "rationale": "**Step 1: Underlying Intent**\nThe user is seeking a comprehensive historical and cultural analysis of textiles, crafts, and decorative arts in Northeast India, specifically focusing on their traditions, techniques, and modern relevance.\n\n**Step 2: Content Match (M)**\nThe document describes a specific 17th-century silk temple hanging from Assam (Northeast India) and mentions the \"lampas technique,\" which directly relates to the \"textiles\" and \"techniques\" mentioned in the query, but it is a specific object description rather than a broad historical-cultural study.\n\n**Step 3: Trustworthiness (T)**\nThe document appears to be a museum catalog entry or an archival record, providing specific details on medium, date, and classification, making it highly trustworthy for the specific object it describes.\n\n**Step 4: Final Score (O)**\nWhile the document provides a concrete example of a textile and a technique from Northeast India, it is a description of a single artifact rather than a comprehensive overview of the traditions and contemporary relevance requested.\n\nThe document provides a specific, highly relevant example of a textile and technique from the region, but it is a narrow object description rather than a broad cultural context."
+        }
+      ],
+      "reading": "retrieval miss"
+    },
+    "q199": {
+      "text": "ಮಧ್ಯ ಭಾರತದ ಸಾಂಪ್ರದಾಯಿಕ ಚಿತ್ರಕಲೆ ಅಥವಾ ಹಸ್ತಪ್ರತಿ ಕಲೆಯ ಮೂಲಗಳು, ತಂತ್ರಗಳು ಮತ್ತು ಚಿಹ್ನೆಗಳು, 600 CE ಮೊದಲು",
+      "language": "kn",
+      "query_type": "complex",
+      "top10_pairs": 101,
+      "top10_labels": {
+        "0": 68,
+        "1": 33
+      },
+      "below_pairs": 111,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 85,
+        "1": 25,
+        "2": 1
+      },
+      "relevant_below": [
+        {
+          "doc_id": "wikipedia:en:2642",
+          "title": "Ajanta Caves",
+          "label": 2,
+          "best_rank": 16,
+          "runs": {
+            "bm25_rm3_translate_dev_v1": 16
+          },
+          "rationale": "1. **Intent**: The user is searching for the origins, techniques, and symbols of traditional painting or manuscript art in Central India specifically before 600 CE.\n2. **Match (M)**: The document describes the Ajanta Caves, which are located in the Deccan/Central region of India and date from the 2nd century BCE to approximately 480 CE. It discusses the paintings (murals), their themes (Jataka tales), and the artistic influence of the Satavahana and Gupta periods, which directly aligns with the query's time frame and subject. However, it focuses more on the caves as monuments rather than providing a technical manual on \"techniques and symbols\" of manuscript art.\n3. **Trustworthiness (T)**: The document is highly trustworthy, providing detailed historical dates, archaeological references, and UNESCO status.\n4. **Overall (O)**: The document is clearly related and provides very important information regarding the specific region and time period requested, though it contains extra information about tourism and cave architecture.\n\nThe document provides significant information about ancient Central Indian painting within the requested timeframe, though it includes broader context about the cave sites."
+        }
+      ],
+      "reading": "retrieval miss"
+    },
+    "t005": {
+      "text": "Our Lady of Lourdes Church Kanajar architectural history",
+      "language": "en",
+      "query_type": "entity",
+      "top10_pairs": 47,
+      "top10_labels": {
+        "0": 46,
+        "1": 1
+      },
+      "below_pairs": 52,
+      "below_unjudged": 0,
+      "below_labels": {
+        "0": 52
+      },
+      "relevant_below": [],
+      "reading": "nothing relevant pooled"
+    }
+  },
+  "readings": {
+    "nothing relevant pooled": 7,
+    "retrieval miss": 5
+  }
+}
