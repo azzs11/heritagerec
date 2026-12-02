@@ -1,6 +1,6 @@
 {
-  "built": "2026-11-24",
-  "commit": "2208c1bf035176dd3339d853348c07a62de956cf",
+  "built": "2026-12-02",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
   "inputs_sha256": {
     "nodes": "e3d0fa1cda00bdb6410736343690694dc51cea824c07801c8ab3c38ad1d25af3",
     "edges": "8880566d7d96124fa0e49bc3338dffb74c386437fa81138594b033aef5fb5382"
@@ -27,16 +27,18 @@
       "connector": 623,
       "entity": 8858
     },
-    "placed": 4989,
-    "not_placed": 4492,
+    "placed": 4988,
+    "not_placed": 4493,
     "reasons": {
       "none": 4491,
       "not_earth": 1,
-      "ok": 4866,
+      "ok": 4863,
+      "override": 2,
+      "override_none": 1,
       "several": 123
     },
-    "placed_inside_india_box": 4979,
-    "placed_outside_india_box": 10
+    "placed_inside_india_box": 4981,
+    "placed_outside_india_box": 7
   },
   "hubs": {
     "degree_threshold": 33,
@@ -175,7 +177,7 @@
   "documents_about_an_entity": 21063,
   "entities_with_documents": 8858,
   "outputs_sha256": {
-    "nodes": "396997427b138805c47919a7771d7f4123e1cb045e90b6eb18f254acd6a7b1c8",
-    "communities": "c1a17d78edc88a82eaaf9e125467532095e367b9d892fe6515bf92d10e95ab62"
+    "nodes": "abba70481184e8542a67501c0c8d630ff03d0eb0224885c9c3f681b155eaad7d",
+    "communities": "78568ce78b482345899502f3cb2df2f245a6107839483d77071feef18c478c7b"
   }
 }
