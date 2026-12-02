@@ -132,9 +132,9 @@ Link precision per layer is measured on the author's check of
 | --- | --- | --- | --- | --- |
 | Some entities have more than one truthy coordinate (P625) | Rivers, regions, serial sites | The first truthy statement is the map point; the count is reported | `src/explorer/build.py`, `results/explorer/explorer_v1.json` (`several`) | Rule, during the build (22 Nov 2026), pending author review |
 | One coordinate is on another globe | A value with globe Q405 (the Moon) | Not placed | same files (`not_earth`) | Rule, during the build, pending author review |
-| Two corpus sites carry coordinates that look wrong on Wikidata | Kali Masjid (Q121843253) at longitude -77.5, likely a sign error; Jama Masjid, Kanchipuram (Q6127159) placed in Iran | Not changed: the map draws India only, so they do not show; to be corrected on Wikidata or by hand later | `results/explorer/explorer_v1.json` (outside the India box) | Pending author review |
-| A corpus site is placed in Liverpool | Sri Muthumariyamman Temple (Q19605756) | Not changed; possibly a different temple that passed the scope check, to be checked by hand | same file | Pending author review |
-| Wrong Kannada label on Wikidata | Konark Sun Temple (Q752091) has the Kannada label of the Kalka–Shimla Railway | None yet: pending author review (fix on Wikidata, or override the label in the gazetteer) | found while writing `src/graph/neo4j_export.py` examples, 2026-11-22 | pending author review |
+| Two corpus sites carry coordinates that look wrong on Wikidata | Kali Masjid (Q121843253) at longitude -77.5, likely a sign error; Jama Masjid, Kanchipuram (Q6127159) placed in Iran | Overridden locally, each value read from a saved source: Kali Masjid takes Wikidata's latitude with the English Wikipedia article's longitude (each source has one error; together they fall in Bidar, as Wikidata's description says); Jama Masjid takes the article's point. Wikidata is not edited during the study | `data/seeds/curated/entity_overrides_v1.csv`, `src/corpus/overrides.py`, `data/raw/overrides_v1/` | Author, 2 Dec 2026 |
+| A corpus site is placed in Liverpool | Sri Muthumariyamman Temple (Q19605756) | Checked: it is the temple in Pudukkottai, Tamil Nadu (Tamil label, English article); Wikidata and the article both carry the Liverpool point. Kept in the corpus, not drawn on the map | same files | Author, 2 Dec 2026 |
+| Wrong Kannada label on Wikidata | Konark Sun Temple (Q752091) has the Kannada label of the Kalka–Shimla Railway | The Kannada label (and the same name among the Kannada names) is dropped where the query linker loads the gazetteer; no Kannada Wikipedia article gives a right label. No dev query linked differently | same files, `src/graph_retrieval/linker.py` | Author, 2 Dec 2026 |
 
 ## 10b. Linking queries to entities
 
@@ -144,6 +144,17 @@ Link precision per layer is measured on the author's check of
 | Very short aliases are ordinary words or abbreviations | "up" (Uttar Pradesh), "boy", "sen", "una" | Latin-script names under four letters are matched only when they are a place's main label (Goa, Leh, Diu) | same file | Rule, during the build, pending author review |
 | One generic word is the whole name of four entities | "fort" | Never matched on its own ("Agra Fort" still matches) | same file | Rule, during the build, pending author review |
 
+## 10d. Region and period seeds (decision 0039)
+
+| Found | Example | Change | Recorded in | Decided by |
+| --- | --- | --- | --- | --- |
+| Region and period phrases link to nothing; "India" links to Q668, the largest hub | "North-East India inscriptions coins 1800-1947" seeded with Q668 only | Regions seed their Wikidata member states (P527), periods seed century nodes, Q668 is never a seed | `src/graph_retrieval/region_period.py` | Author, 2 Dec 2026 (approach); rules below during the build |
+| Wikidata has no Kannada label for West India (Q1151567) or Central India (Q29024970) | "ಪಶ್ಚಿಮ ಭಾರತ", "ಮಧ್ಯ ಭಾರತ" in dev queries | Both added as forms, built like the other Kannada region labels | same file (`EXTRA_FORMS`) | Rule, during the build (2 Dec 2026), pending author review |
+| Kannada joins case endings to the word | "ಮಧ್ಯ ಭಾರತದ" | A Kannada form may run on in Kannada letters | same file | Rule, during the build, pending author review |
+| "East India" is also the start of "East India Company" | "East India Company records" | Not matched as the region | same file | Rule, during the build, pending author review |
+| Wikidata's member lists have quirks | West India lists Karnataka; North India lists West Bengal, Maharashtra and Goa | Taken as Wikidata states them, not edited | `data/raw/regions_v1/` | Rule, during the build, pending author review |
+| "before 600 CE" has no lower bound | "pre-600 CE forts" | Every earlier century node in the graph is a seed | same file | Rule, during the build, pending author review |
+
 ## 10c. Text seen while building search
 
 | Found | Example | Change | Recorded in | Decided by |
@@ -152,12 +163,24 @@ Link precision per layer is measured on the author's check of
 
 ## 11. Checks waiting for the author
 
-- Scope of the neighbour sample: `results/probes/neighbour_select_v1.md` (50 entities).
-- Scope of the class-based list sample: `results/probes/class_list_sample_v1.md` (50 entities).
-- Link check: `results/linking/link_check_sample_v1.csv` (200 links, `correct` column).
-- Hand-scan rows marked "pending author review" in `data/seeds/curated/people_scan.csv` and `style_scan.csv`.
-- Explorer coordinates: the three sites listed in section 10 (two likely wrong coordinates, one possibly out of scope).
+- Link check: `results/linking/link_check_sample_v1.csv` (199 links, `correct` column): 121 done on 2 Dec 2026, 78 to go.
 - Coverage-audit lists: the rules in section 12, and a spot check of parsed rows against the PDFs.
+
+## 11b. Scope samples and hand scans, checked 2 Dec 2026
+
+The author checked the 50-entity drift sample of neighbours (`results/probes/neighbour_select_v1.md`) and the
+50-entity class-list sample (`results/probes/class_list_sample_v1.md`); the entities flagged were looked up on
+Wikidata (country, location, class, description) the same day.
+
+| Found | Example | Change | Recorded in | Decided by |
+| --- | --- | --- | --- | --- |
+| A shopping centre passed as a built structure | World Trade Park, Jaipur (Q24907234, class shopping center) | Class Q11315 "shopping center" added to the excluded classes; the entity leaves at the next corpus build (the v1 snapshot is not rebuilt for it) | `src/corpus/neighbour_select.py` | Author, 2 Dec 2026 |
+| An Indian manuscript held abroad, with no country statement | Victoria and Albert Akbarnama (Q105762623), V&A, London | Kept: the manuscript class was added for items like this | this note | Author, 2 Dec 2026 |
+| A dynasty with no country statement, partly outside present-day India | Karnat Dynasty (Q12418527), Mithila | Kept; its tie to India runs through Mithila (north Bihar) | this note | Author, 2 Dec 2026 |
+| A person with no country statement | Maham Begum (Q15391482) | Kept; her tie to India runs through the Mughal Empire | this note | Author, 2 Dec 2026 |
+| A modern temple | Birla Mandir, Jaipur (Q4916529); Agroha Dham (Q4694243) in the class-list sample | Kept as modern; the class list already includes modern temples. No modern tag exists in the records yet | this note | Author, 2 Dec 2026 |
+| Class-list sample | 8 names that looked uncertain (Julfa Mata Temple, Church of Our Lady of the Snows, and others) | None: every one has country India and a place in India on Wikidata | this note | Author, 2 Dec 2026 |
+| Hand-scan rows pending review | `people_scan.csv` (Goethe, Catherine of Valois removed), `style_scan.csv` (global styles removed, Buddhist, Greco-Buddhist and rock-cut kept) | Confirmed | the two files ("confirmed by author 2026-12-02") | Author, 2 Dec 2026 |
 
 ## 14. Where a community lies (decision 0035)
 
