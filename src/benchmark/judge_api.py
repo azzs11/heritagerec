@@ -55,9 +55,16 @@ def request_body(prompt: str) -> dict:
 
 
 def call(session: requests.Session, key: str, prompt: str) -> dict:
-    """One judgement; retries rate limits and server errors with a growing wait, fails on anything else."""
+    """One judgement; retries rate limits, server errors and dropped connections with a growing wait, fails on
+    anything else."""
     for attempt in range(RETRIES):
-        r = session.post(URL, headers={"Authorization": f"Bearer {key}"}, json=request_body(prompt), timeout=120)
+        try:
+            r = session.post(URL, headers={"Authorization": f"Bearer {key}"}, json=request_body(prompt), timeout=120)
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt == RETRIES - 1:
+                raise
+            time.sleep(2**attempt)
+            continue
         if r.status_code == 200:
             body = r.json()
             if "choices" in body:
