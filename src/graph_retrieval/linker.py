@@ -31,6 +31,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from src.corpus.overrides import dropped_labels
 from src.corpus.wikimedia import ROOT
 
 GAZETTEER = ROOT / "data/gazetteer/gazetteer_v1.jsonl.gz"
@@ -101,9 +102,13 @@ def allowed_latin(key: str, is_main_label: bool, etype: str) -> bool:
 @lru_cache(maxsize=1)
 def load(path=GAZETTEER) -> Gazetteer:
     g = Gazetteer()
+    dropped = dropped_labels()  # wrong Wikidata labels the author dropped (docs/data_notes.md section 10)
     for line in gzip.open(path, "rt", encoding="utf-8"):
         e = json.loads(line)
         qid, etype = e["qid"], e["type"]
+        for lang in dropped.get(qid, ()):
+            wrong = e.get("label", {}).pop(lang, None)
+            e["names"][lang] = [n for n in e["names"].get(lang, []) if n != wrong]
         g.labels[qid] = {"labels": e.get("label", {}), "type": etype}
         for lang in ("en", "hi", "kn"):
             main = normalise(e.get("label", {}).get(lang, ""))
