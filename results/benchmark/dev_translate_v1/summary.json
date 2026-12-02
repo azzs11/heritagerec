@@ -2,7 +2,7 @@
   "name": "dev_translate_v1",
   "split": "dev",
   "built": "2026-12-02",
-  "commit": "069570cba16fff77bc9c279bb211503b91b64ff2",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
   "ir_measures": "0.4.3",
   "settings": {
     "primary": "nDCG@10",
@@ -30,7 +30,7 @@
   "inputs": {
     "qrels": {
       "file": "data/qrels/dev_v1.qrels",
-      "sha256": "b7fa66a6c9274335e6232ea48d8fde1f20b1543574b8000613cca67407ad6b61"
+      "sha256": "4c4ad549f294b2617563cfaae4bac6d68ee36275c88c0bc92538616844a78e2f"
     },
     "queries": {
       "file": "data/queries/translate_dev_v1.tsv",
@@ -47,7 +47,7 @@
       "file": "results/retrieval/runs/bge_m3_all_translate_dev_v1.trec",
       "sha256": "854a0bcb0d1bf2cb7b4b710777b20570df10997d2447014d4e9957ab61872fcd",
       "queries_answered": 8,
-      "unjudged_in_top10": 1,
+      "unjudged_in_top10": 0,
       "measures": {
         "nDCG@10": {
           "mean": 0.5995849774223823,
@@ -297,7 +297,7 @@
       "file": "results/retrieval/runs/minilm_l6_translate_dev_v1.trec",
       "sha256": "6709ef4bb6f1bc89bd4f4ff8c834def690786088c95c008baf9731a2000f13cf",
       "queries_answered": 8,
-      "unjudged_in_top10": 1,
+      "unjudged_in_top10": 0,
       "measures": {
         "nDCG@10": {
           "mean": 0.40995751311062345,
@@ -347,7 +347,7 @@
       "file": "results/retrieval/runs/bge_m3_all_dev_v1.trec",
       "sha256": "bf61f7d3cb4ba1dcc9f4f0fb45c2b40b3ee2fae72c59979d4a404766326ed4e5",
       "queries_answered": 8,
-      "unjudged_in_top10": 5,
+      "unjudged_in_top10": 0,
       "measures": {
         "nDCG@10": {
           "mean": 0.507574285837003,
