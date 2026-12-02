@@ -77,6 +77,21 @@ if [ -f results/judging/dev_judgements_v1.jsonl ]; then
     run src.benchmark.power --name dev_reach_v1 --pairs rrf_rp_hub0_dev_v1:rrf_text_dev_v1 \
       rrf_rp_hub0_dev_v1:rrf_ent_dev_v1 --measure "R(rel=2)@100"
   fi
+  # Metadata as text or as graph (analysis plan S10, decision 0044): the same facts as a facet-prefixed dense run
+  # against PageRank, inside the same fusion, and both together.
+  if [ -f "$R/rrf_facets_dev_v1.trec" ] && [ -f "$R/rrf_facets_rp_hub0_dev_v1.trec" ]; then
+    for m in "nDCG@10" "R(rel=2)@100"; do
+      [ "$m" = "nDCG@10" ] && name=dev_facets_v1 || name=dev_facets_recall_v1
+      run src.benchmark.evaluate --name "$name" --split dev --qrels data/qrels/dev_v1.qrels \
+        --queries data/queries/dev_v1.tsv --runs "$R/bge_m3_all_dev_v1.trec" "$R/bge_m3_all_facets_dev_v1.trec" \
+        "$R/rrf_text_dev_v1.trec" "$R/rrf_facets_dev_v1.trec" "$R/rrf_rp_hub0_dev_v1.trec" \
+        "$R/rrf_facets_rp_hub0_dev_v1.trec" --baseline rrf_facets_dev_v1 --test-measure "$m"
+    done
+    # S10's "both together vs each": the same runs against the graph fusion.
+    run src.benchmark.evaluate --name dev_facets_vs_graph_v1 --split dev --qrels data/qrels/dev_v1.qrels \
+      --queries data/queries/dev_v1.tsv --runs "$R/rrf_rp_hub0_dev_v1.trec" "$R/rrf_facets_rp_hub0_dev_v1.trec" \
+      --baseline rrf_rp_hub0_dev_v1 --test-measure "R(rel=2)@100"
+  fi
   # Linking loss (W4): the linker's PageRank runs against seeds from the author's facet marks.
   if [ -f "$R/oracle_facets_ppr_hub0_dev_v1.trec" ]; then
     run src.benchmark.evaluate --name dev_linking_v1 --split dev --qrels data/qrels/dev_v1.qrels \

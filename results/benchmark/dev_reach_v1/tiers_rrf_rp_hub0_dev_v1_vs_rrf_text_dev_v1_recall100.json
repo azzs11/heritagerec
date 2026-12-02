@@ -6,24 +6,24 @@
     "rich": {
       "queries": 6,
       "rrf_rp_hub0_dev_v1": {
-        "mean": 0.925,
+        "mean": 0.9306,
         "ci95": [
-          0.8417,
+          0.8472,
           1.0
         ]
       },
       "rrf_text_dev_v1": {
-        "mean": 0.9491,
+        "mean": 0.9555,
         "ci95": [
-          0.8833,
-          0.9917
+          0.9008,
+          0.9921
         ]
       },
       "difference": {
-        "mean": -0.0241,
+        "mean": -0.025,
         "ci95": [
-          -0.1167,
-          0.0361
+          -0.1171,
+          0.0343
         ]
       }
     },
@@ -55,43 +55,49 @@
       }
     },
     "no entity": {
-      "queries": 23,
+      "queries": 24,
       "rrf_rp_hub0_dev_v1": {
-        "mean": 0.7721,
+        "mean": 0.7333,
         "ci95": [
-          0.6664,
-          0.8649
+          0.6121,
+          0.8398
         ]
       },
       "rrf_text_dev_v1": {
-        "mean": 0.6862,
+        "mean": 0.7106,
         "ci95": [
-          0.5667,
-          0.7942
+          0.5922,
+          0.8157
         ]
       },
       "difference": {
-        "mean": 0.0859,
+        "mean": 0.0227,
         "ci95": [
-          -0.0512,
-          0.2149
+          -0.1316,
+          0.1573
         ]
       }
     }
   },
   "interaction_sparse_vs_rich": {
-    "sparse_minus_rich": 0.3098,
+    "sparse_minus_rich": 0.3107,
     "p": 0.2937
+  },
+  "interaction_entity_vs_no_entity": {
+    "entity_queries": 13,
+    "no_entity_queries": 24,
+    "entity_minus_no_entity": 0.1196,
+    "p": 0.3762
   },
   "regression_on_coverage_score": {
     "queries": 13,
-    "slope": -0.4391,
+    "slope": -0.4405,
     "slope_ci95": [
-      -1.1195,
-      0.2412
+      -1.1206,
+      0.2397
     ],
-    "p": 0.1831,
-    "intercept": 0.3882
+    "p": 0.1818,
+    "intercept": 0.3885
   },
   "settings": {
     "bootstrap_resamples": 10000,

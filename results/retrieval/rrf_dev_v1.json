@@ -4,6 +4,6 @@
   "runs": {
     "results/retrieval/runs/bm25_dev_v1.trec": "9cdb368b46e29dc7e4457daecb4fb363c8e2c66882309790665b05a59ee52444",
     "results/retrieval/runs/bge_m3_all_dev_v1.trec": "bf61f7d3cb4ba1dcc9f4f0fb45c2b40b3ee2fae72c59979d4a404766326ed4e5",
-    "results/retrieval/runs/ppr_dev_v1.trec": "f5f935995d1d63506615432708ed772e223f9f1e81f4ad6afae3225916e944db"
+    "results/retrieval/runs/ppr_dev_v1.trec": "20342ec654d030e4468811aa678ad0a691cb60f1daf581a27393e0b09f42af1a"
   }
 }

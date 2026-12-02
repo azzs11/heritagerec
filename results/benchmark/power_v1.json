@@ -3,55 +3,55 @@
     "system": "ppr_rp_hub0_dev_v1",
     "baseline": "bm25_dev_v1",
     "measure": "nDCG@10",
-    "dev_mean_difference": -0.1386,
-    "dev_sd": 0.3141,
-    "dev_queries": 36,
-    "test_scorable_estimate": 142,
-    "detectable_alpha_0.05": 0.0738,
-    "detectable_holm_first_alpha_0.0083": 0.0917
+    "dev_mean_difference": -0.1429,
+    "dev_sd": 0.3068,
+    "dev_queries": 37,
+    "test_scorable_estimate": 146,
+    "detectable_alpha_0.05": 0.0711,
+    "detectable_holm_first_alpha_0.0083": 0.0884
   },
   {
     "system": "bge_reranker_rp_dev_v1",
     "baseline": "bge_m3_all_dev_v1",
     "measure": "nDCG@10",
-    "dev_mean_difference": 0.1526,
-    "dev_sd": 0.2086,
-    "dev_queries": 36,
-    "test_scorable_estimate": 142,
-    "detectable_alpha_0.05": 0.0491,
-    "detectable_holm_first_alpha_0.0083": 0.0609
+    "dev_mean_difference": 0.1479,
+    "dev_sd": 0.2055,
+    "dev_queries": 37,
+    "test_scorable_estimate": 146,
+    "detectable_alpha_0.05": 0.0476,
+    "detectable_holm_first_alpha_0.0083": 0.0592
   },
   {
     "system": "ppr_rp_hub0_dev_v1",
     "baseline": "ppr_dev_v1",
     "measure": "nDCG@10",
-    "dev_mean_difference": 0.1009,
-    "dev_sd": 0.2166,
-    "dev_queries": 36,
-    "test_scorable_estimate": 142,
-    "detectable_alpha_0.05": 0.0509,
-    "detectable_holm_first_alpha_0.0083": 0.0632
+    "dev_mean_difference": 0.0946,
+    "dev_sd": 0.1968,
+    "dev_queries": 37,
+    "test_scorable_estimate": 146,
+    "detectable_alpha_0.05": 0.0456,
+    "detectable_holm_first_alpha_0.0083": 0.0567
   },
   {
     "system": "rrf_rp_hub0_dev_v1",
     "baseline": "rrf_text_dev_v1",
     "measure": "R(rel=2)@100",
-    "dev_mean_difference": 0.1064,
-    "dev_sd": 0.352,
-    "dev_queries": 36,
-    "test_scorable_estimate": 142,
-    "detectable_alpha_0.05": 0.0827,
-    "detectable_holm_first_alpha_0.0083": 0.1028
+    "dev_mean_difference": 0.0647,
+    "dev_sd": 0.3757,
+    "dev_queries": 37,
+    "test_scorable_estimate": 146,
+    "detectable_alpha_0.05": 0.0871,
+    "detectable_holm_first_alpha_0.0083": 0.1082
   },
   {
     "system": "rrf_rp_hub0_dev_v1",
     "baseline": "rrf_ent_dev_v1",
     "measure": "R(rel=2)@100",
-    "dev_mean_difference": 0.0943,
-    "dev_sd": 0.2297,
-    "dev_queries": 36,
-    "test_scorable_estimate": 142,
-    "detectable_alpha_0.05": 0.054,
-    "detectable_holm_first_alpha_0.0083": 0.0671
+    "dev_mean_difference": 0.0554,
+    "dev_sd": 0.2671,
+    "dev_queries": 37,
+    "test_scorable_estimate": 146,
+    "detectable_alpha_0.05": 0.0619,
+    "detectable_holm_first_alpha_0.0083": 0.0769
   }
 ]

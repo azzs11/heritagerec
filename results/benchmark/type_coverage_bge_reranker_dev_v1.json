@@ -1,0 +1,14 @@
+{
+  "run": "results/retrieval/runs/bge_reranker_dev_v1.trec",
+  "k": 10,
+  "types": [
+    "site",
+    "object",
+    "manuscript_text",
+    "inscription",
+    "culture",
+    "person_dynasty_style"
+  ],
+  "mean": null,
+  "per_query": {}
+}

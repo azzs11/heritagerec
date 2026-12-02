@@ -6,17 +6,17 @@
     "rich": {
       "queries": 6,
       "bge_reranker_rp_dev_v1": {
-        "mean": 0.7981,
+        "mean": 0.7892,
         "ci95": [
-          0.6075,
-          0.9399
+          0.5987,
+          0.9322
         ]
       },
       "bge_reranker_text_dev_v1": {
-        "mean": 0.782,
+        "mean": 0.7731,
         "ci95": [
-          0.5698,
-          0.9362
+          0.561,
+          0.9322
         ]
       },
       "difference": {
@@ -55,26 +55,26 @@
       }
     },
     "no entity": {
-      "queries": 23,
+      "queries": 24,
       "bge_reranker_rp_dev_v1": {
-        "mean": 0.6009,
+        "mean": 0.589,
         "ci95": [
-          0.5067,
-          0.6879
+          0.4981,
+          0.6729
         ]
       },
       "bge_reranker_text_dev_v1": {
-        "mean": 0.6156,
+        "mean": 0.5977,
         "ci95": [
-          0.5361,
-          0.6906
+          0.5195,
+          0.6705
         ]
       },
       "difference": {
-        "mean": -0.0148,
+        "mean": -0.0086,
         "ci95": [
-          -0.0436,
-          0.0105
+          -0.0382,
+          0.0185
         ]
       }
     }
@@ -82,6 +82,12 @@
   "interaction_sparse_vs_rich": {
     "sparse_minus_rich": 0.1044,
     "p": 0.5385
+  },
+  "interaction_entity_vs_no_entity": {
+    "entity_queries": 13,
+    "no_entity_queries": 24,
+    "entity_minus_no_entity": 0.081,
+    "p": 0.056
   },
   "regression_on_coverage_score": {
     "queries": 13,
