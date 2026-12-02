@@ -1,0 +1,148 @@
+{"constraint": "C1", "entity": "Q121843253", "action": "no_point"}
+{"constraint": "C1", "entity": "Q19605756", "action": "no_point"}
+{"constraint": "C1", "entity": "Q55619850", "action": "no_point"}
+{"constraint": "C1", "entity": "Q6127159", "action": "no_point"}
+{"constraint": "C2", "entity": "Q24518074", "action": "unlink_alias", "language": "en", "name": "agnipureeswarar temple", "label_of": ["Q28176021"]}
+{"constraint": "C2", "entity": "Q4726845", "action": "unlink_alias", "language": "en", "name": "alipurduar", "label_of": ["Q548210"]}
+{"constraint": "C2", "entity": "Q955977", "action": "unlink_alias", "language": "en", "name": "arcot", "label_of": ["Q589185"]}
+{"constraint": "C2", "entity": "Q583568", "action": "unlink_alias", "language": "en", "name": "ashoknagar", "label_of": ["Q589108"]}
+{"constraint": "C2", "entity": "Q1797363", "action": "unlink_alias", "language": "en", "name": "baghpat", "label_of": ["Q624402"]}
+{"constraint": "C2", "entity": "Q1089897", "action": "unlink_alias", "language": "en", "name": "baidyanath dham", "label_of": ["Q104848853"]}
+{"constraint": "C2", "entity": "Q16056268", "action": "unlink_alias", "language": "en", "name": "balrampur district", "label_of": ["Q1948380"]}
+{"constraint": "C2", "entity": "Q584980", "action": "unlink_alias", "language": "en", "name": "baragaon", "label_of": ["Q627748"]}
+{"constraint": "C2", "entity": "Q808023", "action": "unlink_alias", "language": "en", "name": "bardhaman", "label_of": ["Q709267"]}
+{"constraint": "C2", "entity": "Q1797378", "action": "unlink_alias", "language": "en", "name": "bareilly", "label_of": ["Q213026"]}
+{"constraint": "C2", "entity": "Q2353293", "action": "unlink_alias", "language": "en", "name": "barnala", "label_of": ["Q711996"]}
+{"constraint": "C2", "entity": "Q2126754", "action": "unlink_alias", "language": "en", "name": "barwani", "label_of": ["Q809660"]}
+{"constraint": "C2", "entity": "Q33107225", "action": "unlink_alias", "language": "en", "name": "basirhat", "label_of": ["Q712515"]}
+{"constraint": "C2", "entity": "Q172488", "action": "unlink_alias", "language": "en", "name": "bathinda", "label_of": ["Q709319"]}
+{"constraint": "C2", "entity": "Q49157", "action": "unlink_alias", "language": "en", "name": "begusarai", "label_of": ["Q598985"]}
+{"constraint": "C2", "entity": "Q113383410", "action": "unlink_alias", "language": "en", "name": "berhampore", "label_of": ["Q633530"]}
+{"constraint": "C2", "entity": "Q17018000", "action": "unlink_alias", "language": "en", "name": "bhongir", "label_of": ["Q797132"]}
+{"constraint": "C2", "entity": "Q1790568", "action": "unlink_alias", "language": "en", "name": "bidar", "label_of": ["Q461922"]}
+{"constraint": "C2", "entity": "Q4916532", "action": "unlink_alias", "language": "en", "name": "birla mandir", "label_of": ["Q124302320", "Q4916529", "Q4916530"]}
+{"constraint": "C2", "entity": "Q113381850", "action": "unlink_alias", "language": "en", "name": "bishnupur", "label_of": ["Q533087"]}
+{"constraint": "C2", "entity": "Q4955506", "action": "unlink_alias", "language": "en", "name": "brahma temple", "label_of": ["Q12443091", "Q4955510"]}
+{"constraint": "C2", "entity": "Q1815262", "action": "unlink_alias", "language": "en", "name": "budaun", "label_of": ["Q798839"]}
+{"constraint": "C2", "entity": "Q5071071", "action": "unlink_alias", "language": "en", "name": "chandigarh", "label_of": ["Q120971341", "Q43433"]}
+{"constraint": "C2", "entity": "Q151148", "action": "unlink_alias", "language": "en", "name": "chola empire", "label_of": ["Q6806806"]}
+{"constraint": "C2", "entity": "Q1800", "action": "unlink_alias", "language": "en", "name": "cochin", "label_of": ["Q12685199"]}
+{"constraint": "C2", "entity": "Q2728658", "action": "unlink_alias", "language": "en", "name": "cooch behar", "label_of": ["Q313640"]}
+{"constraint": "C2", "entity": "Q1553185", "action": "unlink_alias", "language": "en", "name": "coorg", "label_of": ["Q13140225"]}
+{"constraint": "C2", "entity": "Q1134759", "action": "unlink_alias", "language": "en", "name": "darjeeling", "label_of": ["Q169997"]}
+{"constraint": "C2", "entity": "Q1647186", "action": "unlink_alias", "language": "en", "name": "dharashiv", "label_of": ["Q2462135"]}
+{"constraint": "C2", "entity": "Q1790904", "action": "unlink_alias", "language": "en", "name": "dharwad", "label_of": ["Q2761728"]}
+{"constraint": "C2", "entity": "Q22424", "action": "unlink_alias", "language": "en", "name": "east punjab", "label_of": ["Q2354639"]}
+{"constraint": "C2", "entity": "Q172494", "action": "unlink_alias", "language": "en", "name": "faridkot", "label_of": ["Q1780350"]}
+{"constraint": "C2", "entity": "Q1946950", "action": "unlink_alias", "language": "en", "name": "firozabad", "label_of": ["Q1452991"]}
+{"constraint": "C2", "entity": "Q1773444", "action": "unlink_alias", "language": "en", "name": "ghaziabad", "label_of": ["Q207098"]}
+{"constraint": "C2", "entity": "Q1287993", "action": "unlink_alias", "language": "en", "name": "ghazipur", "label_of": ["Q1006321"]}
+{"constraint": "C2", "entity": "Q19805959", "action": "unlink_alias", "language": "en", "name": "golconda", "label_of": ["Q4141623"]}
+{"constraint": "C2", "entity": "Q61719074", "action": "unlink_alias", "language": "en", "name": "harihar dham", "label_of": ["Q15223032"]}
+{"constraint": "C2", "entity": "Q6123214", "action": "unlink_alias", "language": "en", "name": "jahaz mahal", "label_of": ["Q6123216"]}
+{"constraint": "C2", "entity": "Q1351487", "action": "unlink_alias", "language": "en", "name": "jalpaiguri", "label_of": ["Q1949125"]}
+{"constraint": "C2", "entity": "Q16849397", "action": "unlink_alias", "language": "en", "name": "jama masjid", "label_of": ["Q6127147", "Q97945667"]}
+{"constraint": "C2", "entity": "Q30627407", "action": "unlink_alias", "language": "en", "name": "jama masjid", "label_of": ["Q6127147", "Q97945667"]}
+{"constraint": "C2", "entity": "Q6127153", "action": "unlink_alias", "language": "en", "name": "jama masjid", "label_of": ["Q6127147", "Q97945667"]}
+{"constraint": "C2", "entity": "Q6127154", "action": "unlink_alias", "language": "en", "name": "jama masjid", "label_of": ["Q6127147", "Q97945667"]}
+{"constraint": "C2", "entity": "Q6127153", "action": "unlink_alias", "language": "en", "name": "jama mosque", "label_of": ["Q30676427", "Q6127162", "Q6127166"]}
+{"constraint": "C2", "entity": "Q2980986", "action": "unlink_alias", "language": "en", "name": "jamtara", "label_of": ["Q2594860"]}
+{"constraint": "C2", "entity": "Q268605", "action": "unlink_alias", "language": "en", "name": "jind", "label_of": ["Q1807935"]}
+{"constraint": "C2", "entity": "Q6207845", "action": "unlink_alias", "language": "en", "name": "jodhpur", "label_of": ["Q200019"]}
+{"constraint": "C2", "entity": "Q614037", "action": "unlink_alias", "language": "en", "name": "kaithal", "label_of": ["Q1949385"]}
+{"constraint": "C2", "entity": "Q50413272", "action": "unlink_alias", "language": "en", "name": "kalika mata temple", "label_of": ["Q15233008"]}
+{"constraint": "C2", "entity": "Q28769140", "action": "unlink_alias", "language": "en", "name": "kalimpong", "label_of": ["Q500877"]}
+{"constraint": "C2", "entity": "Q56273847", "action": "unlink_alias", "language": "en", "name": "kalyan", "label_of": ["Q366754"]}
+{"constraint": "C2", "entity": "Q6355315", "action": "unlink_alias", "language": "en", "name": "kamakshi amman temple", "label_of": ["Q2738610"]}
+{"constraint": "C2", "entity": "Q2980652", "action": "unlink_alias", "language": "en", "name": "kannur", "label_of": ["Q4789666"]}
+{"constraint": "C2", "entity": "Q79980", "action": "unlink_alias", "language": "en", "name": "kashi", "label_of": ["Q12660335"]}
+{"constraint": "C2", "entity": "Q1356124", "action": "unlink_alias", "language": "en", "name": "kollam", "label_of": ["Q321475"]}
+{"constraint": "C2", "entity": "Q1945121", "action": "unlink_alias", "language": "en", "name": "ksheerarama", "label_of": ["Q6440783"]}
+{"constraint": "C2", "entity": "Q124302320", "action": "unlink_alias", "language": "en", "name": "laxminarayan temple", "label_of": ["Q2426584"]}
+{"constraint": "C2", "entity": "Q17351044", "action": "unlink_alias", "language": "en", "name": "madhava perumal temple", "label_of": ["Q24927947"]}
+{"constraint": "C2", "entity": "Q6733045", "action": "unlink_alias", "language": "en", "name": "mahamaya temple", "label_of": ["Q10956457"]}
+{"constraint": "C2", "entity": "Q2233469", "action": "unlink_alias", "language": "en", "name": "mahmudabad", "label_of": ["Q1925034"]}
+{"constraint": "C2", "entity": "Q1030918", "action": "unlink_alias", "language": "en", "name": "malappuram", "label_of": ["Q956893"]}
+{"constraint": "C2", "entity": "Q2049820", "action": "unlink_alias", "language": "en", "name": "malda", "label_of": ["Q1525057"]}
+{"constraint": "C2", "entity": "Q6744203", "action": "unlink_alias", "language": "en", "name": "mallikarjuna temple", "label_of": ["Q2767976"]}
+{"constraint": "C2", "entity": "Q2647790", "action": "unlink_alias", "language": "en", "name": "malvan", "label_of": ["Q2450888"]}
+{"constraint": "C2", "entity": "Q2450888", "action": "unlink_alias", "language": "en", "name": "malwan", "label_of": ["Q2647790"]}
+{"constraint": "C2", "entity": "Q720204", "action": "unlink_alias", "language": "en", "name": "manipur", "label_of": ["Q1193"]}
+{"constraint": "C2", "entity": "Q2218824", "action": "unlink_alias", "language": "en", "name": "medinipur", "label_of": ["Q12447537"]}
+{"constraint": "C2", "entity": "Q5117221", "action": "unlink_alias", "language": "en", "name": "monte mariano church", "label_of": ["Q6904819"]}
+{"constraint": "C2", "entity": "Q1345006", "action": "unlink_alias", "language": "en", "name": "moradabad", "label_of": ["Q330643"]}
+{"constraint": "C2", "entity": "Q2991448", "action": "unlink_alias", "language": "en", "name": "moti masjid", "label_of": ["Q41515358", "Q4179295"]}
+{"constraint": "C2", "entity": "Q266923", "action": "unlink_alias", "language": "en", "name": "mysore", "label_of": ["Q10086"]}
+{"constraint": "C2", "entity": "Q266923", "action": "unlink_alias", "language": "en", "name": "mysore state", "label_of": ["Q3374892"]}
+{"constraint": "C2", "entity": "Q25627418", "action": "unlink_alias", "language": "en", "name": "nageshvara temple", "label_of": ["Q6958784"]}
+{"constraint": "C2", "entity": "Q15187", "action": "unlink_alias", "language": "en", "name": "namakkal", "label_of": ["Q9923"]}
+{"constraint": "C2", "entity": "Q1531614", "action": "unlink_alias", "language": "en", "name": "nandi temple", "label_of": ["Q12062312"]}
+{"constraint": "C2", "entity": "Q620801", "action": "unlink_alias", "language": "en", "name": "narmadapuram", "label_of": ["Q620804"]}
+{"constraint": "C2", "entity": "Q140721912", "action": "unlink_alias", "language": "en", "name": "old delhi", "label_of": ["Q3242297"]}
+{"constraint": "C2", "entity": "Q110714862", "action": "unlink_alias", "language": "en", "name": "palnadu", "label_of": ["Q7128480"]}
+{"constraint": "C2", "entity": "Q2086163", "action": "unlink_alias", "language": "en", "name": "panipat", "label_of": ["Q139706"]}
+{"constraint": "C2", "entity": "Q80484", "action": "unlink_alias", "language": "en", "name": "pataliputra", "label_of": ["Q389755"]}
+{"constraint": "C2", "entity": "Q80484", "action": "unlink_alias", "language": "en", "name": "patan", "label_of": ["Q579702"]}
+{"constraint": "C2", "entity": "Q2980705", "action": "unlink_alias", "language": "en", "name": "pilibhit", "label_of": ["Q1197824"]}
+{"constraint": "C2", "entity": "Q66743", "action": "unlink_alias", "language": "en", "name": "pondicherry", "label_of": ["Q639421"]}
+{"constraint": "C2", "entity": "Q639421", "action": "unlink_alias", "language": "en", "name": "puducherry", "label_of": ["Q66743"]}
+{"constraint": "C2", "entity": "Q2354639", "action": "unlink_alias", "language": "en", "name": "punjab", "label_of": ["Q22424"]}
+{"constraint": "C2", "entity": "Q7286112", "action": "unlink_alias", "language": "en", "name": "rajgarh", "label_of": ["Q2231162", "Q2468221", "Q3813160", "Q3813162"]}
+{"constraint": "C2", "entity": "Q7288561", "action": "unlink_alias", "language": "en", "name": "rani mahal", "label_of": ["Q7292982"]}
+{"constraint": "C2", "entity": "Q117313512", "action": "unlink_alias", "language": "en", "name": "rath", "label_of": ["Q3930467"]}
+{"constraint": "C2", "entity": "Q2299164", "action": "unlink_alias", "language": "en", "name": "ratlam", "label_of": ["Q652376"]}
+{"constraint": "C2", "entity": "Q171857", "action": "unlink_alias", "language": "en", "name": "red fort", "label_of": ["Q45957"]}
+{"constraint": "C2", "entity": "Q12984083", "action": "unlink_alias", "language": "en", "name": "sayavaneswarar temple", "label_of": ["Q38250471"]}
+{"constraint": "C2", "entity": "Q19456628", "action": "unlink_alias", "language": "en", "name": "shahi masjid", "label_of": ["Q112316937"]}
+{"constraint": "C2", "entity": "Q100131", "action": "unlink_alias", "language": "en", "name": "siwan", "label_of": ["Q2234098"]}
+{"constraint": "C2", "entity": "Q20053751", "action": "unlink_alias", "language": "en", "name": "st. cajetan church", "label_of": ["Q60786447"]}
+{"constraint": "C2", "entity": "Q55633833", "action": "unlink_alias", "language": "en", "name": "st. ignatius orthodox syrian church, kanjiramattom", "label_of": ["Q107176485"]}
+{"constraint": "C2", "entity": "Q3595847", "action": "unlink_alias", "language": "en", "name": "st. thomas church", "label_of": ["Q3584578"]}
+{"constraint": "C2", "entity": "Q12433982", "action": "unlink_alias", "language": "en", "name": "sun temple", "label_of": ["Q2570737"]}
+{"constraint": "C2", "entity": "Q752091", "action": "unlink_alias", "language": "en", "name": "sun temple", "label_of": ["Q2570737"]}
+{"constraint": "C2", "entity": "Q16900896", "action": "unlink_alias", "language": "en", "name": "sunehri masjid", "label_of": ["Q16900897"]}
+{"constraint": "C2", "entity": "Q237535", "action": "unlink_alias", "language": "en", "name": "surendranagar", "label_of": ["Q304278"]}
+{"constraint": "C2", "entity": "Q7676724", "action": "unlink_alias", "language": "en", "name": "taj mahal", "label_of": ["Q9141"]}
+{"constraint": "C2", "entity": "Q162612", "action": "unlink_alias", "language": "en", "name": "thiruvananthapuram", "label_of": ["Q167715"]}
+{"constraint": "C2", "entity": "Q18752661", "action": "unlink_alias", "language": "en", "name": "tripolia gates", "label_of": ["Q28172877"]}
+{"constraint": "C2", "entity": "Q25247863", "action": "unlink_alias", "language": "en", "name": "udaipur", "label_of": ["Q200340", "Q2248438", "Q56936798"]}
+{"constraint": "C2", "entity": "Q24938746", "action": "unlink_alias", "language": "en", "name": "varadharaja perumal temple", "label_of": ["Q7915397"]}
+{"constraint": "C2", "entity": "Q48727106", "action": "unlink_alias", "language": "en", "name": "vijayanagara", "label_of": ["Q1611788"]}
+{"constraint": "C2", "entity": "Q15399", "action": "unlink_alias", "language": "en", "name": "warangal rural district", "label_of": ["Q113129340"]}
+{"constraint": "C2", "entity": "Q980608", "action": "unlink_alias", "language": "en", "name": "wardha", "label_of": ["Q1772819"]}
+{"constraint": "C2", "entity": "Q1804852", "action": "unlink_alias", "language": "en", "name": "yavatmal", "label_of": ["Q280709"]}
+{"constraint": "C2", "entity": "Q413037", "action": "unlink_alias", "language": "hi", "name": "अजमेर", "label_of": ["Q200049"]}
+{"constraint": "C2", "entity": "Q7876995", "action": "unlink_alias", "language": "hi", "name": "उदयगिरि", "label_of": ["Q3536413"]}
+{"constraint": "C2", "entity": "Q1553185", "action": "unlink_alias", "language": "hi", "name": "कूर्ग", "label_of": ["Q13140225"]}
+{"constraint": "C2", "entity": "Q888769", "action": "unlink_alias", "language": "hi", "name": "चेंगलपट्टु जिला", "label_of": ["Q65976177"]}
+{"constraint": "C2", "entity": "Q6127157", "action": "unlink_alias", "language": "hi", "name": "जामा मस्जिद", "label_of": ["Q233678", "Q6127147", "Q97945667"]}
+{"constraint": "C2", "entity": "Q1948389", "action": "unlink_alias", "language": "hi", "name": "ढेंकनाल", "label_of": ["Q1931717"]}
+{"constraint": "C2", "entity": "Q844427", "action": "unlink_alias", "language": "hi", "name": "पावा", "label_of": ["Q3511828"]}
+{"constraint": "C2", "entity": "Q2426584", "action": "unlink_alias", "language": "hi", "name": "बिरला मंदिर", "label_of": ["Q124302320"]}
+{"constraint": "C2", "entity": "Q83108", "action": "unlink_alias", "language": "hi", "name": "बीजापुर जिला", "label_of": ["Q100164"]}
+{"constraint": "C2", "entity": "Q760714", "action": "unlink_alias", "language": "hi", "name": "भागलपुर जिला", "label_of": ["Q49155"]}
+{"constraint": "C2", "entity": "Q36796", "action": "unlink_alias", "language": "hi", "name": "मुंगेर जिला", "label_of": ["Q77452"]}
+{"constraint": "C2", "entity": "Q1453196", "action": "unlink_alias", "language": "hi", "name": "मुजफ्फरपुर जिला", "label_of": ["Q77731"]}
+{"constraint": "C2", "entity": "Q10086", "action": "unlink_alias", "language": "hi", "name": "मैसुरु", "label_of": ["Q591781"]}
+{"constraint": "C2", "entity": "Q591781", "action": "unlink_alias", "language": "hi", "name": "मैसूर", "label_of": ["Q10086"]}
+{"constraint": "C2", "entity": "Q2577997", "action": "unlink_alias", "language": "hi", "name": "रायगढ जिला", "label_of": ["Q2286310"]}
+{"constraint": "C2", "entity": "Q3321537", "action": "unlink_alias", "language": "hi", "name": "सज्जनगढ़", "label_of": ["Q7402696"]}
+{"constraint": "C2", "entity": "Q1925191", "action": "unlink_alias", "language": "hi", "name": "समस्तीपुर जिला", "label_of": ["Q100117"]}
+{"constraint": "C2", "entity": "Q1949422", "action": "unlink_alias", "language": "hi", "name": "सहरसा जिला", "label_of": ["Q100120"]}
+{"constraint": "C2", "entity": "Q1812539", "action": "unlink_alias", "language": "hi", "name": "सीतापुर", "label_of": ["Q922701"]}
+{"constraint": "C2", "entity": "Q592942", "action": "unlink_alias", "language": "kn", "name": "ಔರಂಗಾಬಾದ್", "label_of": ["Q200713"]}
+{"constraint": "C2", "entity": "Q37112", "action": "unlink_alias", "language": "kn", "name": "ಕಲಬುರ್ಗಿ", "label_of": ["Q2641873"]}
+{"constraint": "C2", "entity": "Q579205", "action": "unlink_alias", "language": "kn", "name": "ಕಾರವಾರ", "label_of": ["Q2727978"]}
+{"constraint": "C2", "entity": "Q1356124", "action": "unlink_alias", "language": "kn", "name": "ಕೊಲ್ಲಂ", "label_of": ["Q321475"]}
+{"constraint": "C2", "entity": "Q2641873", "action": "unlink_alias", "language": "kn", "name": "ಗುಲ್ಬರ್ಗ", "label_of": ["Q37112"]}
+{"constraint": "C2", "entity": "Q3520635", "action": "unlink_alias", "language": "kn", "name": "ಚಂದ್ರಗಿರಿ ಕೋಟೆ", "label_of": ["Q15079234"]}
+{"constraint": "C2", "entity": "Q41496", "action": "unlink_alias", "language": "kn", "name": "ತಿರುವರೂರು", "label_of": ["Q1025399", "Q15197"]}
+{"constraint": "C2", "entity": "Q1791926", "action": "unlink_alias", "language": "kn", "name": "ಬಳ್ಳಾರಿ", "label_of": ["Q429063"]}
+{"constraint": "C2", "entity": "Q270176", "action": "unlink_alias", "language": "kn", "name": "ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ", "label_of": ["Q815464"]}
+{"constraint": "C2", "entity": "Q1800", "action": "unlink_alias", "language": "kn", "name": "ಭಾರತ", "label_of": ["Q668"]}
+{"constraint": "C2", "entity": "Q321475", "action": "unlink_alias", "language": "kn", "name": "ಭಾರತ", "label_of": ["Q668"]}
+{"constraint": "C2", "entity": "Q42941", "action": "unlink_alias", "language": "kn", "name": "ಭಾರತ", "label_of": ["Q668"]}
+{"constraint": "C2", "entity": "Q1006277", "action": "unlink_alias", "language": "kn", "name": "ಮಂಡ್ಯ ಜಿಲ್ಲೆ", "label_of": ["Q2768290"]}
+{"constraint": "C2", "entity": "Q1030918", "action": "unlink_alias", "language": "kn", "name": "ಮಲಪ್ಪುರಂ", "label_of": ["Q956893"]}
+{"constraint": "C2", "entity": "Q916838", "action": "unlink_alias", "language": "kn", "name": "ರಾಯಚೂರು", "label_of": ["Q1430830"]}
+{"constraint": "C2", "entity": "Q5589869", "action": "unlink_alias", "language": "kn", "name": "ರಾಷ್ಟ್ರಕೂಟ", "label_of": ["Q856691"]}

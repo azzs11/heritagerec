@@ -1,0 +1,2983 @@
+{
+  "generated": "2026-12-02T04:48:30Z",
+  "violations_by_constraint": {
+    "C1": 4,
+    "C2": 138,
+    "C3": 114,
+    "C4": 1,
+    "C5": 10
+  },
+  "automatic_repairs": {
+    "no_point": 4,
+    "unlink_alias": 144
+  },
+  "budget": 50,
+  "budgeted": 50,
+  "violations": [
+    {
+      "constraint": "C1",
+      "entities": [
+        "Q121843253"
+      ],
+      "detail": "17.9099132,-77.5121196",
+      "documents": 1
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q1240096",
+        "Q129286"
+      ],
+      "detail": "P131 Q129286: ['Q8680']",
+      "documents": 29
+    },
+    {
+      "constraint": "C1",
+      "entities": [
+        "Q19605756"
+      ],
+      "detail": "53.414375,-2.960861",
+      "documents": 1
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q200049",
+        "Q229411"
+      ],
+      "detail": "P131 Q229411: ['Q229411']",
+      "documents": 3
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q200119",
+        "Q1557792"
+      ],
+      "detail": "P131 Q1557792: ['Q129286']",
+      "documents": 3
+    },
+    {
+      "constraint": "C4",
+      "entities": [
+        "Q3826620"
+      ],
+      "detail": "born 1300, died 1245",
+      "documents": 1
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q4494730",
+        "Q1775277"
+      ],
+      "detail": "P131 Q1775277: ['Q145']",
+      "documents": 0
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q4629",
+        "Q891827"
+      ],
+      "detail": "P131 Q891827: ['Q129286']",
+      "documents": 19
+    },
+    {
+      "constraint": "C1",
+      "entities": [
+        "Q55619850"
+      ],
+      "detail": "46.468414,6.829336",
+      "documents": 3
+    },
+    {
+      "constraint": "C1",
+      "entities": [
+        "Q6127159"
+      ],
+      "detail": "33.82225,57.27403",
+      "documents": 1
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q617987",
+        "Q1207561"
+      ],
+      "detail": "P131 Q1207561: ['Q129286']",
+      "documents": 4
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q6419912",
+        "Q14552167"
+      ],
+      "detail": "P131 Q14552167: ['Q129286']",
+      "documents": 1
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q66616",
+        "Q716890"
+      ],
+      "detail": "P131 Q716890: ['Q129286']",
+      "documents": 12
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q781354",
+        "Q1728782"
+      ],
+      "detail": "P131 Q1728782: ['Q129286']",
+      "documents": 2
+    },
+    {
+      "constraint": "C5",
+      "entities": [
+        "Q798839",
+        "Q229411"
+      ],
+      "detail": "P131 Q229411: ['Q229411']",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q24518074"
+      ],
+      "label_of": [
+        "Q28176021"
+      ],
+      "language": "en",
+      "name": "agnipureeswarar temple",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q4726845"
+      ],
+      "label_of": [
+        "Q548210"
+      ],
+      "language": "en",
+      "name": "alipurduar",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q955977"
+      ],
+      "label_of": [
+        "Q589185"
+      ],
+      "language": "en",
+      "name": "arcot",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q583568"
+      ],
+      "label_of": [
+        "Q589108"
+      ],
+      "language": "en",
+      "name": "ashoknagar",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1797363"
+      ],
+      "label_of": [
+        "Q624402"
+      ],
+      "language": "en",
+      "name": "baghpat",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1089897"
+      ],
+      "label_of": [
+        "Q104848853"
+      ],
+      "language": "en",
+      "name": "baidyanath dham",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q16056268"
+      ],
+      "label_of": [
+        "Q1948380"
+      ],
+      "language": "en",
+      "name": "balrampur district",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q584980"
+      ],
+      "label_of": [
+        "Q627748"
+      ],
+      "language": "en",
+      "name": "baragaon",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q808023"
+      ],
+      "label_of": [
+        "Q709267"
+      ],
+      "language": "en",
+      "name": "bardhaman",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1797378"
+      ],
+      "label_of": [
+        "Q213026"
+      ],
+      "language": "en",
+      "name": "bareilly",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2353293"
+      ],
+      "label_of": [
+        "Q711996"
+      ],
+      "language": "en",
+      "name": "barnala",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2126754"
+      ],
+      "label_of": [
+        "Q809660"
+      ],
+      "language": "en",
+      "name": "barwani",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q33107225"
+      ],
+      "label_of": [
+        "Q712515"
+      ],
+      "language": "en",
+      "name": "basirhat",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q172488"
+      ],
+      "label_of": [
+        "Q709319"
+      ],
+      "language": "en",
+      "name": "bathinda",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q49157"
+      ],
+      "label_of": [
+        "Q598985"
+      ],
+      "language": "en",
+      "name": "begusarai",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q113383410"
+      ],
+      "label_of": [
+        "Q633530"
+      ],
+      "language": "en",
+      "name": "berhampore",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q17018000"
+      ],
+      "label_of": [
+        "Q797132"
+      ],
+      "language": "en",
+      "name": "bhongir",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1790568"
+      ],
+      "label_of": [
+        "Q461922"
+      ],
+      "language": "en",
+      "name": "bidar",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q4916532"
+      ],
+      "label_of": [
+        "Q124302320",
+        "Q4916529",
+        "Q4916530"
+      ],
+      "language": "en",
+      "name": "birla mandir",
+      "documents": 8
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q113381850"
+      ],
+      "label_of": [
+        "Q533087"
+      ],
+      "language": "en",
+      "name": "bishnupur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q4955506"
+      ],
+      "label_of": [
+        "Q12443091",
+        "Q4955510"
+      ],
+      "language": "en",
+      "name": "brahma temple",
+      "documents": 7
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1815262"
+      ],
+      "label_of": [
+        "Q798839"
+      ],
+      "language": "en",
+      "name": "budaun",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q5071071"
+      ],
+      "label_of": [
+        "Q120971341",
+        "Q43433"
+      ],
+      "language": "en",
+      "name": "chandigarh",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q151148"
+      ],
+      "label_of": [
+        "Q6806806"
+      ],
+      "language": "en",
+      "name": "chola empire",
+      "documents": 93
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1800"
+      ],
+      "label_of": [
+        "Q12685199"
+      ],
+      "language": "en",
+      "name": "cochin",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2728658"
+      ],
+      "label_of": [
+        "Q313640"
+      ],
+      "language": "en",
+      "name": "cooch behar",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1553185"
+      ],
+      "label_of": [
+        "Q13140225"
+      ],
+      "language": "en",
+      "name": "coorg",
+      "documents": 5
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1134759"
+      ],
+      "label_of": [
+        "Q169997"
+      ],
+      "language": "en",
+      "name": "darjeeling",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1647186"
+      ],
+      "label_of": [
+        "Q2462135"
+      ],
+      "language": "en",
+      "name": "dharashiv",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1790904"
+      ],
+      "label_of": [
+        "Q2761728"
+      ],
+      "language": "en",
+      "name": "dharwad",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q22424"
+      ],
+      "label_of": [
+        "Q2354639"
+      ],
+      "language": "en",
+      "name": "east punjab",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q172494"
+      ],
+      "label_of": [
+        "Q1780350"
+      ],
+      "language": "en",
+      "name": "faridkot",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1946950"
+      ],
+      "label_of": [
+        "Q1452991"
+      ],
+      "language": "en",
+      "name": "firozabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1773444"
+      ],
+      "label_of": [
+        "Q207098"
+      ],
+      "language": "en",
+      "name": "ghaziabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1287993"
+      ],
+      "label_of": [
+        "Q1006321"
+      ],
+      "language": "en",
+      "name": "ghazipur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q19805959"
+      ],
+      "label_of": [
+        "Q4141623"
+      ],
+      "language": "en",
+      "name": "golconda",
+      "documents": 29
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q61719074"
+      ],
+      "label_of": [
+        "Q15223032"
+      ],
+      "language": "en",
+      "name": "harihar dham",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6123214"
+      ],
+      "label_of": [
+        "Q6123216"
+      ],
+      "language": "en",
+      "name": "jahaz mahal",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1351487"
+      ],
+      "label_of": [
+        "Q1949125"
+      ],
+      "language": "en",
+      "name": "jalpaiguri",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q16849397",
+        "Q30627407",
+        "Q6127153",
+        "Q6127154"
+      ],
+      "label_of": [
+        "Q6127147",
+        "Q97945667"
+      ],
+      "language": "en",
+      "name": "jama masjid",
+      "documents": 11
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6127153"
+      ],
+      "label_of": [
+        "Q30676427",
+        "Q6127162",
+        "Q6127166"
+      ],
+      "language": "en",
+      "name": "jama mosque",
+      "documents": 6
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2980986"
+      ],
+      "label_of": [
+        "Q2594860"
+      ],
+      "language": "en",
+      "name": "jamtara",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q268605"
+      ],
+      "label_of": [
+        "Q1807935"
+      ],
+      "language": "en",
+      "name": "jind",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6207845"
+      ],
+      "label_of": [
+        "Q200019"
+      ],
+      "language": "en",
+      "name": "jodhpur",
+      "documents": 25
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q614037"
+      ],
+      "label_of": [
+        "Q1949385"
+      ],
+      "language": "en",
+      "name": "kaithal",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q50413272"
+      ],
+      "label_of": [
+        "Q15233008"
+      ],
+      "language": "en",
+      "name": "kalika mata temple",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q28769140"
+      ],
+      "label_of": [
+        "Q500877"
+      ],
+      "language": "en",
+      "name": "kalimpong",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q56273847"
+      ],
+      "label_of": [
+        "Q366754"
+      ],
+      "language": "en",
+      "name": "kalyan",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6355315"
+      ],
+      "label_of": [
+        "Q2738610"
+      ],
+      "language": "en",
+      "name": "kamakshi amman temple",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2980652"
+      ],
+      "label_of": [
+        "Q4789666"
+      ],
+      "language": "en",
+      "name": "kannur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q79980"
+      ],
+      "label_of": [
+        "Q12660335"
+      ],
+      "language": "en",
+      "name": "kashi",
+      "documents": 13
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1356124"
+      ],
+      "label_of": [
+        "Q321475"
+      ],
+      "language": "en",
+      "name": "kollam",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1945121"
+      ],
+      "label_of": [
+        "Q6440783"
+      ],
+      "language": "en",
+      "name": "ksheerarama",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q124302320"
+      ],
+      "label_of": [
+        "Q2426584"
+      ],
+      "language": "en",
+      "name": "laxminarayan temple",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q17351044"
+      ],
+      "label_of": [
+        "Q24927947"
+      ],
+      "language": "en",
+      "name": "madhava perumal temple",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6733045"
+      ],
+      "label_of": [
+        "Q10956457"
+      ],
+      "language": "en",
+      "name": "mahamaya temple",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2233469"
+      ],
+      "label_of": [
+        "Q1925034"
+      ],
+      "language": "en",
+      "name": "mahmudabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1030918"
+      ],
+      "label_of": [
+        "Q956893"
+      ],
+      "language": "en",
+      "name": "malappuram",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2049820"
+      ],
+      "label_of": [
+        "Q1525057"
+      ],
+      "language": "en",
+      "name": "malda",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6744203"
+      ],
+      "label_of": [
+        "Q2767976"
+      ],
+      "language": "en",
+      "name": "mallikarjuna temple",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2647790"
+      ],
+      "label_of": [
+        "Q2450888"
+      ],
+      "language": "en",
+      "name": "malvan",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2450888"
+      ],
+      "label_of": [
+        "Q2647790"
+      ],
+      "language": "en",
+      "name": "malwan",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q720204"
+      ],
+      "label_of": [
+        "Q1193"
+      ],
+      "language": "en",
+      "name": "manipur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2218824"
+      ],
+      "label_of": [
+        "Q12447537"
+      ],
+      "language": "en",
+      "name": "medinipur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q5117221"
+      ],
+      "label_of": [
+        "Q6904819"
+      ],
+      "language": "en",
+      "name": "monte mariano church",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1345006"
+      ],
+      "label_of": [
+        "Q330643"
+      ],
+      "language": "en",
+      "name": "moradabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2991448"
+      ],
+      "label_of": [
+        "Q41515358",
+        "Q4179295"
+      ],
+      "language": "en",
+      "name": "moti masjid",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q266923"
+      ],
+      "label_of": [
+        "Q10086"
+      ],
+      "language": "en",
+      "name": "mysore",
+      "documents": 13
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q266923"
+      ],
+      "label_of": [
+        "Q3374892"
+      ],
+      "language": "en",
+      "name": "mysore state",
+      "documents": 13
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q25627418"
+      ],
+      "label_of": [
+        "Q6958784"
+      ],
+      "language": "en",
+      "name": "nageshvara temple",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q15187"
+      ],
+      "label_of": [
+        "Q9923"
+      ],
+      "language": "en",
+      "name": "namakkal",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1531614"
+      ],
+      "label_of": [
+        "Q12062312"
+      ],
+      "language": "en",
+      "name": "nandi temple",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q620801"
+      ],
+      "label_of": [
+        "Q620804"
+      ],
+      "language": "en",
+      "name": "narmadapuram",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q140721912"
+      ],
+      "label_of": [
+        "Q3242297"
+      ],
+      "language": "en",
+      "name": "old delhi",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q110714862"
+      ],
+      "label_of": [
+        "Q7128480"
+      ],
+      "language": "en",
+      "name": "palnadu",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2086163"
+      ],
+      "label_of": [
+        "Q139706"
+      ],
+      "language": "en",
+      "name": "panipat",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q80484"
+      ],
+      "label_of": [
+        "Q389755"
+      ],
+      "language": "en",
+      "name": "pataliputra",
+      "documents": 6
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q80484"
+      ],
+      "label_of": [
+        "Q579702"
+      ],
+      "language": "en",
+      "name": "patan",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2980705"
+      ],
+      "label_of": [
+        "Q1197824"
+      ],
+      "language": "en",
+      "name": "pilibhit",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q66743"
+      ],
+      "label_of": [
+        "Q639421"
+      ],
+      "language": "en",
+      "name": "pondicherry",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q639421"
+      ],
+      "label_of": [
+        "Q66743"
+      ],
+      "language": "en",
+      "name": "puducherry",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2354639"
+      ],
+      "label_of": [
+        "Q22424"
+      ],
+      "language": "en",
+      "name": "punjab",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q7286112"
+      ],
+      "label_of": [
+        "Q2231162",
+        "Q2468221",
+        "Q3813160",
+        "Q3813162"
+      ],
+      "language": "en",
+      "name": "rajgarh",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q7288561"
+      ],
+      "label_of": [
+        "Q7292982"
+      ],
+      "language": "en",
+      "name": "rani mahal",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q117313512"
+      ],
+      "label_of": [
+        "Q3930467"
+      ],
+      "language": "en",
+      "name": "rath",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2299164"
+      ],
+      "label_of": [
+        "Q652376"
+      ],
+      "language": "en",
+      "name": "ratlam",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q171857"
+      ],
+      "label_of": [
+        "Q45957"
+      ],
+      "language": "en",
+      "name": "red fort",
+      "documents": 17
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q12984083"
+      ],
+      "label_of": [
+        "Q38250471"
+      ],
+      "language": "en",
+      "name": "sayavaneswarar temple",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q19456628"
+      ],
+      "label_of": [
+        "Q112316937"
+      ],
+      "language": "en",
+      "name": "shahi masjid",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q100131"
+      ],
+      "label_of": [
+        "Q2234098"
+      ],
+      "language": "en",
+      "name": "siwan",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q20053751"
+      ],
+      "label_of": [
+        "Q60786447"
+      ],
+      "language": "en",
+      "name": "st. cajetan church",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q55633833"
+      ],
+      "label_of": [
+        "Q107176485"
+      ],
+      "language": "en",
+      "name": "st. ignatius orthodox syrian church, kanjiramattom",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q3595847"
+      ],
+      "label_of": [
+        "Q3584578"
+      ],
+      "language": "en",
+      "name": "st. thomas church",
+      "documents": 2
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q12433982",
+        "Q752091"
+      ],
+      "label_of": [
+        "Q2570737"
+      ],
+      "language": "en",
+      "name": "sun temple",
+      "documents": 7
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q16900896"
+      ],
+      "label_of": [
+        "Q16900897"
+      ],
+      "language": "en",
+      "name": "sunehri masjid",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q237535"
+      ],
+      "label_of": [
+        "Q304278"
+      ],
+      "language": "en",
+      "name": "surendranagar",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q7676724"
+      ],
+      "label_of": [
+        "Q9141"
+      ],
+      "language": "en",
+      "name": "taj mahal",
+      "documents": 11
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q162612"
+      ],
+      "label_of": [
+        "Q167715"
+      ],
+      "language": "en",
+      "name": "thiruvananthapuram",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q18752661"
+      ],
+      "label_of": [
+        "Q28172877"
+      ],
+      "language": "en",
+      "name": "tripolia gates",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q25247863"
+      ],
+      "label_of": [
+        "Q200340",
+        "Q2248438",
+        "Q56936798"
+      ],
+      "language": "en",
+      "name": "udaipur",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q24938746"
+      ],
+      "label_of": [
+        "Q7915397"
+      ],
+      "language": "en",
+      "name": "varadharaja perumal temple",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q48727106"
+      ],
+      "label_of": [
+        "Q1611788"
+      ],
+      "language": "en",
+      "name": "vijayanagara",
+      "documents": 7
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q15399"
+      ],
+      "label_of": [
+        "Q113129340"
+      ],
+      "language": "en",
+      "name": "warangal rural district",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q980608"
+      ],
+      "label_of": [
+        "Q1772819"
+      ],
+      "language": "en",
+      "name": "wardha",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1804852"
+      ],
+      "label_of": [
+        "Q280709"
+      ],
+      "language": "en",
+      "name": "yavatmal",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q413037"
+      ],
+      "label_of": [
+        "Q200049"
+      ],
+      "language": "hi",
+      "name": "अजमेर",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q7876995"
+      ],
+      "label_of": [
+        "Q3536413"
+      ],
+      "language": "hi",
+      "name": "उदयगिरि",
+      "documents": 5
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1553185"
+      ],
+      "label_of": [
+        "Q13140225"
+      ],
+      "language": "hi",
+      "name": "कूर्ग",
+      "documents": 5
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q888769"
+      ],
+      "label_of": [
+        "Q65976177"
+      ],
+      "language": "hi",
+      "name": "चेंगलपट्टु जिला",
+      "documents": 1
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q6127157"
+      ],
+      "label_of": [
+        "Q233678",
+        "Q6127147",
+        "Q97945667"
+      ],
+      "language": "hi",
+      "name": "जामा मस्जिद",
+      "documents": 7
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1948389"
+      ],
+      "label_of": [
+        "Q1931717"
+      ],
+      "language": "hi",
+      "name": "ढेंकनाल",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q844427"
+      ],
+      "label_of": [
+        "Q3511828"
+      ],
+      "language": "hi",
+      "name": "पावा",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2426584"
+      ],
+      "label_of": [
+        "Q124302320"
+      ],
+      "language": "hi",
+      "name": "बिरला मंदिर",
+      "documents": 3
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q83108"
+      ],
+      "label_of": [
+        "Q100164"
+      ],
+      "language": "hi",
+      "name": "बीजापुर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q760714"
+      ],
+      "label_of": [
+        "Q49155"
+      ],
+      "language": "hi",
+      "name": "भागलपुर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q36796"
+      ],
+      "label_of": [
+        "Q77452"
+      ],
+      "language": "hi",
+      "name": "मुंगेर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1453196"
+      ],
+      "label_of": [
+        "Q77731"
+      ],
+      "language": "hi",
+      "name": "मुजफ्फरपुर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q10086"
+      ],
+      "label_of": [
+        "Q591781"
+      ],
+      "language": "hi",
+      "name": "मैसुरु",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q591781"
+      ],
+      "label_of": [
+        "Q10086"
+      ],
+      "language": "hi",
+      "name": "मैसूर",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2577997"
+      ],
+      "label_of": [
+        "Q2286310"
+      ],
+      "language": "hi",
+      "name": "रायगढ जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q3321537"
+      ],
+      "label_of": [
+        "Q7402696"
+      ],
+      "language": "hi",
+      "name": "सज्जनगढ़",
+      "documents": 4
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1925191"
+      ],
+      "label_of": [
+        "Q100117"
+      ],
+      "language": "hi",
+      "name": "समस्तीपुर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1949422"
+      ],
+      "label_of": [
+        "Q100120"
+      ],
+      "language": "hi",
+      "name": "सहरसा जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1812539"
+      ],
+      "label_of": [
+        "Q922701"
+      ],
+      "language": "hi",
+      "name": "सीतापुर",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q592942"
+      ],
+      "label_of": [
+        "Q200713"
+      ],
+      "language": "kn",
+      "name": "ಔರಂಗಾಬಾದ್",
+      "documents": 11
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q37112"
+      ],
+      "label_of": [
+        "Q2641873"
+      ],
+      "language": "kn",
+      "name": "ಕಲಬುರ್ಗಿ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q579205"
+      ],
+      "label_of": [
+        "Q2727978"
+      ],
+      "language": "kn",
+      "name": "ಕಾರವಾರ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1356124"
+      ],
+      "label_of": [
+        "Q321475"
+      ],
+      "language": "kn",
+      "name": "ಕೊಲ್ಲಂ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q2641873"
+      ],
+      "label_of": [
+        "Q37112"
+      ],
+      "language": "kn",
+      "name": "ಗುಲ್ಬರ್ಗ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q3520635"
+      ],
+      "label_of": [
+        "Q15079234"
+      ],
+      "language": "kn",
+      "name": "ಚಂದ್ರಗಿರಿ ಕೋಟೆ",
+      "documents": 5
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q41496"
+      ],
+      "label_of": [
+        "Q1025399",
+        "Q15197"
+      ],
+      "language": "kn",
+      "name": "ತಿರುವರೂರು",
+      "documents": 40
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1791926"
+      ],
+      "label_of": [
+        "Q429063"
+      ],
+      "language": "kn",
+      "name": "ಬಳ್ಳಾರಿ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q270176"
+      ],
+      "label_of": [
+        "Q815464"
+      ],
+      "language": "kn",
+      "name": "ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1800",
+        "Q321475",
+        "Q42941"
+      ],
+      "label_of": [
+        "Q668"
+      ],
+      "language": "kn",
+      "name": "ಭಾರತ",
+      "documents": 1216
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1006277"
+      ],
+      "label_of": [
+        "Q2768290"
+      ],
+      "language": "kn",
+      "name": "ಮಂಡ್ಯ ಜಿಲ್ಲೆ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q1030918"
+      ],
+      "label_of": [
+        "Q956893"
+      ],
+      "language": "kn",
+      "name": "ಮಲಪ್ಪುರಂ",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q916838"
+      ],
+      "label_of": [
+        "Q1430830"
+      ],
+      "language": "kn",
+      "name": "ರಾಯಚೂರು",
+      "documents": 0
+    },
+    {
+      "constraint": "C2",
+      "entities": [
+        "Q5589869"
+      ],
+      "label_of": [
+        "Q856691"
+      ],
+      "language": "kn",
+      "name": "ರಾಷ್ಟ್ರಕೂಟ",
+      "documents": 6
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15211",
+        "Q56293154"
+      ],
+      "language": "en",
+      "name": "adilabad district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1025468",
+        "Q200049"
+      ],
+      "language": "en",
+      "name": "ajmer",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q416835",
+        "Q583899"
+      ],
+      "language": "en",
+      "name": "akbarpur",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q11028771",
+        "Q4817051"
+      ],
+      "language": "en",
+      "name": "atmakuru",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q43086",
+        "Q592942"
+      ],
+      "language": "en",
+      "name": "aurangabad district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q25352172",
+        "Q4827709"
+      ],
+      "language": "en",
+      "name": "avanti varman",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q16342368",
+        "Q4900554"
+      ],
+      "language": "en",
+      "name": "bhadrakali temple",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q122899646",
+        "Q559834"
+      ],
+      "language": "en",
+      "name": "bharatpur",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q100157",
+        "Q1478939"
+      ],
+      "language": "en",
+      "name": "bilaspur district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q124302320",
+        "Q4916529",
+        "Q4916530"
+      ],
+      "language": "en",
+      "name": "birla mandir",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q113381850",
+        "Q938190"
+      ],
+      "language": "en",
+      "name": "bishnupur district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q12443091",
+        "Q4955510"
+      ],
+      "language": "en",
+      "name": "brahma temple",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q28196534",
+        "Q4955577"
+      ],
+      "language": "en",
+      "name": "brahmapureeswarar temple",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q134547707",
+        "Q862612"
+      ],
+      "language": "en",
+      "name": "bundi",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q120971341",
+        "Q43433"
+      ],
+      "language": "en",
+      "name": "chandigarh",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15079234",
+        "Q3520635"
+      ],
+      "language": "en",
+      "name": "chandragiri fort",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q12426498",
+        "Q12426499"
+      ],
+      "language": "en",
+      "name": "chitragupta temple",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q5253759",
+        "Q97459263",
+        "Q97481253"
+      ],
+      "language": "en",
+      "name": "delhi gate",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15648841",
+        "Q16829863"
+      ],
+      "language": "en",
+      "name": "diwan-i-am",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q29032413",
+        "Q56379243"
+      ],
+      "language": "en",
+      "name": "dutch cemetery",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q12995451",
+        "Q134984498"
+      ],
+      "language": "en",
+      "name": "gajularamaram",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q107573534",
+        "Q22330289"
+      ],
+      "language": "en",
+      "name": "gommateshwara statue",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2019757",
+        "Q2086180"
+      ],
+      "language": "en",
+      "name": "hamirpur district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q26732",
+        "Q48727106"
+      ],
+      "language": "en",
+      "name": "hampi",
+      "documents": 8
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1092289",
+        "Q110112392",
+        "Q1678260",
+        "Q4500786",
+        "Q6122158"
+      ],
+      "language": "en",
+      "name": "jagannath temple",
+      "documents": 9
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q104153325",
+        "Q66485"
+      ],
+      "language": "en",
+      "name": "jaipur",
+      "documents": 58
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2757538",
+        "Q58307216"
+      ],
+      "language": "en",
+      "name": "jal mahal",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1981902",
+        "Q1981913"
+      ],
+      "language": "en",
+      "name": "jalalabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q6127147",
+        "Q97945667"
+      ],
+      "language": "en",
+      "name": "jama masjid",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q30676427",
+        "Q6127162",
+        "Q6127166"
+      ],
+      "language": "en",
+      "name": "jama mosque",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1180",
+        "Q66278313"
+      ],
+      "language": "en",
+      "name": "jammu and kashmir",
+      "documents": 70
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2045115",
+        "Q508634"
+      ],
+      "language": "en",
+      "name": "jantar mantar",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2558704",
+        "Q2724740"
+      ],
+      "language": "en",
+      "name": "kalol",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q28178758",
+        "Q6354905"
+      ],
+      "language": "en",
+      "name": "kalyana varadharaja perumal temple",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q29025081",
+        "Q42558"
+      ],
+      "language": "en",
+      "name": "karbi anglong district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q26787497",
+        "Q30621429",
+        "Q3418055"
+      ],
+      "language": "en",
+      "name": "khanpur",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q129300661",
+        "Q1393339"
+      ],
+      "language": "en",
+      "name": "kulpahar",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q6479547",
+        "Q6479550"
+      ],
+      "language": "en",
+      "name": "lakhesvara siva temple",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q24906654",
+        "Q4500833",
+        "Q56154162",
+        "Q67600773"
+      ],
+      "language": "en",
+      "name": "madan mohan temple",
+      "documents": 6
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q26783813",
+        "Q96391778"
+      ],
+      "language": "en",
+      "name": "mandal",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q116046574",
+        "Q1922275"
+      ],
+      "language": "en",
+      "name": "mandsaur",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2570689",
+        "Q2768275"
+      ],
+      "language": "en",
+      "name": "mandvi",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q13119866",
+        "Q6749619"
+      ],
+      "language": "en",
+      "name": "manikgad",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2573916",
+        "Q720211"
+      ],
+      "language": "en",
+      "name": "mansa",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q6770549",
+        "Q6770550"
+      ],
+      "language": "en",
+      "name": "markandeshwar",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q123282532",
+        "Q536288"
+      ],
+      "language": "en",
+      "name": "mecca masjid",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2218824",
+        "Q4133982"
+      ],
+      "language": "en",
+      "name": "midnapore district",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15253371",
+        "Q6850412"
+      ],
+      "language": "en",
+      "name": "milagres church",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q28173754",
+        "Q88410073"
+      ],
+      "language": "en",
+      "name": "mitra dynasty",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q41515358",
+        "Q4179295"
+      ],
+      "language": "en",
+      "name": "moti masjid",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2763782",
+        "Q27644414"
+      ],
+      "language": "en",
+      "name": "palsana",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q106512884",
+        "Q12065367"
+      ],
+      "language": "en",
+      "name": "parvati temple",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1473962",
+        "Q1585433"
+      ],
+      "language": "en",
+      "name": "pratapgarh district",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1089504",
+        "Q1945739"
+      ],
+      "language": "en",
+      "name": "puttur",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q110614244",
+        "Q7283020"
+      ],
+      "language": "en",
+      "name": "raghunath temple",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2231162",
+        "Q2468221",
+        "Q3813160",
+        "Q3813162"
+      ],
+      "language": "en",
+      "name": "rajgarh",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q4984940",
+        "Q96401169"
+      ],
+      "language": "en",
+      "name": "ram mandir",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q12701702",
+        "Q721277"
+      ],
+      "language": "en",
+      "name": "ramachandrapuram",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1749044",
+        "Q2669058"
+      ],
+      "language": "en",
+      "name": "ramnagar",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q17085981",
+        "Q4492020"
+      ],
+      "language": "en",
+      "name": "ramnagar fort",
+      "documents": 6
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q114120722",
+        "Q114197325",
+        "Q114257959"
+      ],
+      "language": "en",
+      "name": "ranjit vilas palace",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1922257",
+        "Q3635704"
+      ],
+      "language": "en",
+      "name": "ratnagiri",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q113560234",
+        "Q38251357"
+      ],
+      "language": "en",
+      "name": "ratnagiri fort",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q106571399",
+        "Q58685549"
+      ],
+      "language": "en",
+      "name": "sacred heart church",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15275798",
+        "Q7444209"
+      ],
+      "language": "en",
+      "name": "secretariat building",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1748735",
+        "Q3958993"
+      ],
+      "language": "en",
+      "name": "shahabad",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q3763812",
+        "Q851242"
+      ],
+      "language": "en",
+      "name": "shalimar bagh",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q30602136",
+        "Q7496551"
+      ],
+      "language": "en",
+      "name": "shikarpur",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q170115",
+        "Q2548709"
+      ],
+      "language": "en",
+      "name": "srinagar",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q3051967",
+        "Q58685657"
+      ],
+      "language": "en",
+      "name": "st. john's church",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q10691071",
+        "Q2739151"
+      ],
+      "language": "en",
+      "name": "taragarh fort",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q117057589",
+        "Q2231030"
+      ],
+      "language": "en",
+      "name": "thangadh",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q7785439",
+        "Q96409764"
+      ],
+      "language": "en",
+      "name": "thiruppunavayil",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q16308516",
+        "Q7876739"
+      ],
+      "language": "en",
+      "name": "uchira vaneswarar temple",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q200340",
+        "Q2248438",
+        "Q56936798"
+      ],
+      "language": "en",
+      "name": "udaipur",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1534153",
+        "Q2772307"
+      ],
+      "language": "en",
+      "name": "vallabhi",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q18359186",
+        "Q2773142"
+      ],
+      "language": "en",
+      "name": "vijaynagar",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15212",
+        "Q760144"
+      ],
+      "language": "hi",
+      "name": "अनन्तपुर जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q25352172",
+        "Q4827709"
+      ],
+      "language": "hi",
+      "name": "अवन्तिवर्मन",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q10396595",
+        "Q8197166"
+      ],
+      "language": "hi",
+      "name": "आमेर",
+      "documents": 16
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q200340",
+        "Q2248438",
+        "Q25247863"
+      ],
+      "language": "hi",
+      "name": "उदयपुर",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15373",
+        "Q16039783"
+      ],
+      "language": "hi",
+      "name": "करीमनगर",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1707857",
+        "Q1917227"
+      ],
+      "language": "hi",
+      "name": "गोंदिया जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q46415",
+        "Q5102308"
+      ],
+      "language": "hi",
+      "name": "चित्रदुर्ग",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1180",
+        "Q66278313"
+      ],
+      "language": "hi",
+      "name": "जम्मू और कश्मीर",
+      "documents": 70
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q233678",
+        "Q6127147",
+        "Q97945667"
+      ],
+      "language": "hi",
+      "name": "जामा मस्जिद",
+      "documents": 6
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1389472",
+        "Q2577657"
+      ],
+      "language": "hi",
+      "name": "दुमका जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q10379804",
+        "Q817247"
+      ],
+      "language": "hi",
+      "name": "द्वारका",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q100190",
+        "Q1264075"
+      ],
+      "language": "hi",
+      "name": "धमतरी जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q11938328",
+        "Q42686"
+      ],
+      "language": "hi",
+      "name": "नगाँव",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15391",
+        "Q41473"
+      ],
+      "language": "hi",
+      "name": "निजामाबाद जिला",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q140721912",
+        "Q3242297"
+      ],
+      "language": "hi",
+      "name": "पुरानी दिल्ली",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q23808321",
+        "Q5437418"
+      ],
+      "language": "hi",
+      "name": "फतेहगंज",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q100157",
+        "Q1478939",
+        "Q860452"
+      ],
+      "language": "hi",
+      "name": "बिलासपुर",
+      "documents": 4
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q122699648",
+        "Q4901894"
+      ],
+      "language": "hi",
+      "name": "भोजशाला",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q116046574",
+        "Q1922275"
+      ],
+      "language": "hi",
+      "name": "मंदसौर",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1922257",
+        "Q3635704"
+      ],
+      "language": "hi",
+      "name": "रत्नागिरि",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q13371953",
+        "Q1749044",
+        "Q2669058"
+      ],
+      "language": "hi",
+      "name": "रामनगर",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1435144",
+        "Q14565670"
+      ],
+      "language": "hi",
+      "name": "रामेश्वरम तीर्थ",
+      "documents": 3
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1922254",
+        "Q3626515"
+      ],
+      "language": "hi",
+      "name": "रायगढ़",
+      "documents": 2
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q100085",
+        "Q19342632"
+      ],
+      "language": "hi",
+      "name": "रोहतास",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q170115",
+        "Q2548709"
+      ],
+      "language": "hi",
+      "name": "श्रीनगर",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q15342",
+        "Q30651"
+      ],
+      "language": "kn",
+      "name": "ಕಡಪ",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q7171560",
+        "Q752091"
+      ],
+      "language": "kn",
+      "name": "ಕಾಲ್ಕಾ-ಶಿಮ್ಲಾ ಪರ್ವತ ರೈಲುಮಾರ್ಗ",
+      "documents": 5
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q171857",
+        "Q45957"
+      ],
+      "language": "kn",
+      "name": "ಕೆಂಪು ಕೋಟೆ",
+      "documents": 17
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q2747508",
+        "Q862912"
+      ],
+      "language": "kn",
+      "name": "ಚಾಮರಾಜನಗರ",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1023689",
+        "Q1072629"
+      ],
+      "language": "kn",
+      "name": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಜಿಲ್ಲೆ",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1025399",
+        "Q15197"
+      ],
+      "language": "kn",
+      "name": "ತಿರುವರೂರು",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1790904",
+        "Q2761728"
+      ],
+      "language": "kn",
+      "name": "ಧಾರವಾಡ",
+      "documents": 1
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1089504",
+        "Q1945739"
+      ],
+      "language": "kn",
+      "name": "ಪುತ್ತೂರು",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q1910231",
+        "Q520858"
+      ],
+      "language": "kn",
+      "name": "ಬಾಗಲಕೋಟೆ",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q10086",
+        "Q591781"
+      ],
+      "language": "kn",
+      "name": "ಮೈಸೂರು",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q3636023",
+        "Q83108"
+      ],
+      "language": "kn",
+      "name": "ವಿಜಯಪುರ ಜಿಲ್ಲೆ",
+      "documents": 0
+    },
+    {
+      "constraint": "C3",
+      "entities": [
+        "Q47264",
+        "Q956732"
+      ],
+      "language": "kn",
+      "name": "ಹಾಸನ",
+      "documents": 0
+    }
+  ]
+}
