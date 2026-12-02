@@ -143,6 +143,10 @@ Link precision per layer is measured on the author's check of
 | The object linker's word pattern splits Hindi and Kannada words at their vowel signs | "जामा मस्जिद" became "ज म मस ज द" | The query linker uses its own normalisation that keeps letters and combining marks of every script; the object linker is left as is (it reads English museum fields) | `src/graph_retrieval/linker.py` | Rule, during the build (22 Nov 2026) |
 | Very short aliases are ordinary words or abbreviations | "up" (Uttar Pradesh), "boy", "sen", "una" | Latin-script names under four letters are matched only when they are a place's main label (Goa, Leh, Diu) | same file | Rule, during the build, pending author review |
 | One generic word is the whole name of four entities | "fort" | Never matched on its own ("Agra Fort" still matches) | same file | Rule, during the build, pending author review |
+| Wikidata aliases repeat a broader entity's label | "ಭಾರತ" (India) is an alias of Kochi, Kollam and Agra; Kollam also has "ಕೇರಳ" | A name that is some entity's main label links only to that entity | `src/graph_retrieval/linker.py` | Rule, during the build (2 Dec 2026), pending author review |
+| Fuzzy matching swapped a direction | "Eastern Ganga dynasty" matched the Western Ganga dynasty (not in the gazetteer itself) | A fuzzy match must name the same directions as the query | same file | Rule, during the build, pending author review |
+| One polity, several heads | "Chandela dynasty" fuzzy-matched Chandel district; Wikidata names it "Chandela Empire" | Names ending in dynasty, empire or kingdom are also known by the other two heads (exact matching only, never fuzzy) | same file | Rule, during the build, pending author review |
+| Numbered sites | "Manibhadresvara Siva Temple – I" never matched "Manibhadresvara Siva Temple" | A trailing "– I" to "– X" is dropped from the name | same file | Rule, during the build, pending author review |
 
 ## 10d. Region and period seeds (decision 0039)
 
