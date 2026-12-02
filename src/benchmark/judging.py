@@ -8,23 +8,30 @@ Steps:
                by language (50 English, 25 Hindi, 25 Kannada) and, inside each, half from ranks 1-3 and half
                from ranks 4-10 (a pair's best rank over the runs). Dev only; separate from the 15-query
                validation on test.
+    relabel    A second, blind pass by the author over the same pilot pairs (sheet v2): the pairs come fresh
+               from the pool in a new random order, with no labels. Added on 2 Dec 2026 after the first pass
+               held labels that do not fit their pairs (decision 0022, addendum); both passes are kept.
     agreement  The judge's labels against the author's pilot labels: weighted kappa (linear weights, scikit-
                learn) and raw agreement, overall and per language, with the confusion table. Below about 0.4
-               the paid-API fallback of the benchmark rules applies.
+               the paid-API fallback of the benchmark rules applies. With `--sheet v2`, the second pass is
+               used and its agreement with the first pass is reported too. Every sheet row must still show
+               the query and title of its pair in the pool, so a sheet sorted in part is caught.
     qrels      The judge's labels as TREC qrels. A pair whose output has no valid score line is listed and left
                out for a rerun; it is never filled in.
 
 Usage:
     uv run python -m src.benchmark.judging pool --split dev [--depth 10] [--runs <run files>]
     uv run python -m src.benchmark.judging pilot --split dev
-    uv run python -m src.benchmark.judging agreement --split dev
+    uv run python -m src.benchmark.judging relabel --split dev
+    uv run python -m src.benchmark.judging agreement --split dev [--sheet v2]
     uv run python -m src.benchmark.judging qrels --split dev
 Files:
     data/judging/<split>_pool_v1.jsonl             judge input, one pair per line
     data/judging/<split>_pilot_sheet_v1.csv        for the author: fill in `label` (0-3)
+    data/judging/<split>_pilot_sheet_v2.csv        the author's blind second pass over the same pairs
     results/judging/<split>_judgements_v1.jsonl    from notebooks/relevance_judge.ipynb
     data/qrels/<split>_v1.qrels                    TREC qrels from the judge
-    results/judging/<split>_pool_v1.json, <split>_pilot_agreement_v1.json and .md
+    results/judging/<split>_pool_v1.json, <split>_pilot_agreement_<sheet>.json and .md
 """
 
 import argparse
@@ -50,6 +57,8 @@ QUERIES = ROOT / "data/queries"
 DEPTH = 10
 PILOT = {"en": 50, "hi": 25, "kn": 25}
 PILOT_SEED = 20261123
+RELABEL_SEED = 20261202
+SHEET_FIELDS = ["pair_id", "query", "title", "text", "label", "notes"]
 LABELS = (0, 1, 2, 3)
 
 
@@ -169,24 +178,51 @@ def pilot(split: str) -> None:
         take_rest = min(len(rest), n - take_top)
         picked += rng.sample(top, take_top) + rng.sample(rest, take_rest)
     rng.shuffle(picked)  # no order by system, rank or language
-    out = DATA / f"{split}_pilot_sheet_v1.csv"
+    write_sheet(DATA / f"{split}_pilot_sheet_v1.csv", picked)
+
+
+def write_sheet(out: Path, rows: list[dict]) -> None:
     if out.exists() and any(r.get("label", "").strip() for r in csv.DictReader(out.open(encoding="utf-8-sig"))):
         raise SystemExit(f"{out.name} already has the author's labels; it is never rewritten")
     with open(out, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["pair_id", "query", "title", "text", "label", "notes"])
+        writer = csv.DictWriter(f, fieldnames=SHEET_FIELDS)
         writer.writeheader()
-        for r in picked:
-            writer.writerow(
-                {
-                    "pair_id": r["pair_id"],
-                    "query": r["query"],
-                    "title": r["title"],
-                    "text": r["text"],
-                    "label": "",
-                    "notes": "",
-                }
-            )
-    print(f"{out.relative_to(ROOT)}: {len(picked)} pairs ({Counter(r['query_language'] for r in picked)})")
+        for r in rows:
+            writer.writerow({k: r[k] for k in ("pair_id", "query", "title", "text")} | {"label": "", "notes": ""})
+    print(f"{out.relative_to(ROOT)}: {len(rows)} pairs ({Counter(r['query_language'] for r in rows)})")
+
+
+def relabel(split: str) -> None:
+    pool_rows = {r["pair_id"]: r for r in map(json.loads, (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8"))}
+    first = DATA / f"{split}_pilot_sheet_v1.csv"
+    ids = [r["pair_id"] for r in csv.DictReader(first.open(encoding="utf-8-sig"))]
+    missing = [i for i in ids if i not in pool_rows]
+    if missing:
+        raise SystemExit(f"{len(missing)} pilot pairs are not in the pool, e.g. {missing[:3]}")
+    # A new order, so the second pass cannot follow the first one's sequence.
+    rows = [pool_rows[i] for i in sorted(ids)]
+    random.Random(RELABEL_SEED).shuffle(rows)
+    write_sheet(DATA / f"{split}_pilot_sheet_v2.csv", rows)
+
+
+def read_sheet(path: Path, pool_rows: dict[str, dict]) -> dict[str, int]:
+    """The author's labels by pair id, after checking every row still belongs to its pair."""
+    sheet = list(csv.DictReader(path.open(encoding="utf-8-sig")))
+    bad = [r["pair_id"] for r in sheet if r["label"].strip() not in {"0", "1", "2", "3"}]
+    if bad:
+        raise SystemExit(f"label must be 0, 1, 2 or 3; missing or wrong for {len(bad)} pairs, e.g. {bad[:3]}")
+    moved = [
+        r["pair_id"]
+        for r in sheet
+        if r["pair_id"] not in pool_rows
+        or (r["query"].strip(), r["title"].strip())
+        != (pool_rows[r["pair_id"]]["query"].strip(), pool_rows[r["pair_id"]]["title"].strip())
+    ]
+    if moved:
+        raise SystemExit(
+            f"{path.name}: {len(moved)} rows no longer match their pair (sorted in part?), e.g. {moved[:3]}"
+        )
+    return {r["pair_id"]: int(r["label"]) for r in sheet}
 
 
 def judgements(split: str) -> dict[str, dict]:
@@ -198,16 +234,13 @@ def judgements(split: str) -> dict[str, dict]:
     return out
 
 
-def agreement(split: str) -> None:
+def agreement(split: str, sheet_version: str = "v1") -> None:
     from sklearn.metrics import cohen_kappa_score
 
     pool_rows = {r["pair_id"]: r for r in map(json.loads, (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8"))}
-    sheet = list(csv.DictReader((DATA / f"{split}_pilot_sheet_v1.csv").open(encoding="utf-8-sig")))
-    bad = [r["pair_id"] for r in sheet if r["label"].strip() not in {"0", "1", "2", "3"}]
-    if bad:
-        raise SystemExit(f"label must be 0, 1, 2 or 3; missing or wrong for {len(bad)} pairs, e.g. {bad[:3]}")
+    labels = read_sheet(DATA / f"{split}_pilot_sheet_{sheet_version}.csv", pool_rows)
     judged = judgements(split)
-    pairs = [(r["pair_id"], int(r["label"]), judged.get(r["pair_id"], {}).get("label")) for r in sheet]
+    pairs = [(p, a, judged.get(p, {}).get("label")) for p, a in labels.items()]
     unjudged = [p for p, _, j in pairs if j is None]
     pairs = [(p, a, j) for p, a, j in pairs if j is not None]
 
@@ -236,18 +269,23 @@ def agreement(split: str) -> None:
     report = {
         "generated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commit": commit(),
+        "sheet": f"{split}_pilot_sheet_{sheet_version}.csv",
         "judge": {k: sample.get(k) for k in ("model", "revision", "prompt_version", "prompt_sha256")},
         "overall": stats(pairs),
         "by_query_language": {lang: stats(g) for lang, g in sorted(by_lang.items())},
         "pairs_without_a_judge_label": unjudged,
         "fallback_rule": "below about 0.4 weighted kappa, the paid-API judge runs too and both are reported",
     }
-    out = RESULTS / f"{split}_pilot_agreement_v1"
+    if sheet_version != "v1":
+        # The author against the author: the same pairs, first pass (rows) against this pass (columns).
+        first = read_sheet(DATA / f"{split}_pilot_sheet_v1.csv", pool_rows)
+        report["author_first_pass_against_this_pass"] = stats([(p, first[p], a) for p, a in labels.items()])
+    out = RESULTS / f"{split}_pilot_agreement_{sheet_version}"
     out.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
     lines = [
         "# Relevance judge: pilot agreement with the author",
         "",
-        f"Generated by `src/benchmark/judging.py` on {report['generated'][:10]} at commit `{report['commit']}` "
+        f"Sheet: `data/judging/{report['sheet']}`. Generated by `src/benchmark/judging.py` on {report['generated'][:10]} at commit `{report['commit']}` "
         f"(decision 0022). Judge: {report['judge']['model']} at `{report['judge']['revision']}`, prompt "
         f"{report['judge']['prompt_version']}. Weighted kappa uses linear weights over labels 0-3.",
         "",
@@ -261,6 +299,19 @@ def agreement(split: str) -> None:
     lines += ["| | 0 | 1 | 2 | 3 |", "| --- | --- | --- | --- | --- |"]
     for x, counts in zip(LABELS, report["overall"].get("confusion_author_by_judge", []), strict=False):
         lines.append(f"| {x} | " + " | ".join(map(str, counts)) + " |")
+    retest = report.get("author_first_pass_against_this_pass")
+    if retest:
+        lines += [
+            "",
+            "The author's first pass (v1) against this pass, same pairs: "
+            f"weighted kappa {retest['weighted_kappa_linear']}, raw agreement {retest['raw_agreement']} "
+            f"({retest['n']} pairs). Confusion (rows: first pass 0-3, columns: this pass 0-3):",
+            "",
+            "| | 0 | 1 | 2 | 3 |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        for x, counts in zip(LABELS, retest["confusion_author_by_judge"], strict=True):
+            lines.append(f"| {x} | " + " | ".join(map(str, counts)) + " |")
     if unjudged:
         lines += ["", f"{len(unjudged)} pilot pairs have no judge label yet."]
     out.with_suffix(".md").write_text("\n".join(lines) + "\n")
@@ -296,15 +347,18 @@ def qrels(split: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["pool", "pilot", "agreement", "qrels"])
+    parser.add_argument("step", choices=["pool", "pilot", "relabel", "agreement", "qrels"])
     parser.add_argument("--split", default="dev")
     parser.add_argument("--depth", type=int, default=DEPTH)
     parser.add_argument("--runs", type=Path, nargs="*", default=[])
+    parser.add_argument("--sheet", default="v1", choices=["v1", "v2"], help="agreement: which pilot sheet")
     args = parser.parse_args()
     if args.step == "pool":
         pool(args.split, args.depth, args.runs)
+    elif args.step == "agreement":
+        agreement(args.split, args.sheet)
     else:
-        {"pilot": pilot, "agreement": agreement, "qrels": qrels}[args.step](args.split)
+        {"pilot": pilot, "relabel": relabel, "qrels": qrels}[args.step](args.split)
 
 
 if __name__ == "__main__":
