@@ -74,3 +74,24 @@ def test_a_node_without_edges_sends_the_walk_back_to_the_seeds():
 def test_seed_strings():
     assert parse_seeds("Q1;Q2") == {"Q1": 1.0, "Q2": 1.0}
     assert parse_seeds("Q1:0.25; Q2:0.75;") == {"Q1": 0.25, "Q2": 0.75}
+
+
+def test_dropped_located_in_edges_are_left_out(tmp_path, monkeypatch):
+    import gzip
+
+    from src.graph_retrieval import ppr
+
+    nodes, edges, sheet = tmp_path / "n.jsonl.gz", tmp_path / "e.tsv.gz", tmp_path / "sheet.csv"
+    with gzip.open(nodes, "wt") as f:
+        for n in ("Q1", "Q2", "Q3"):
+            f.write(f'{{"id": "{n}", "kind": "entity"}}\n')
+    with gzip.open(edges, "wt") as f:
+        f.write("source\trelation\ttarget\n" "Q1\tP131\tQ2\n" "Q1\tP131\tQ3\n")  # fmt: skip
+    sheet.write_text("id,constraint,language,name,entities,english_labels,documents,detail,decision,keep_for,reason\n"
+                     "r1,C5,,,Q1 Q2,,1,,drop,,wrong edge\nr2,C5,,,Q1 Q3,,1,,keep,,fine\n")  # fmt: skip
+    monkeypatch.setattr(ppr, "REPAIR_SHEET", sheet)
+    assert ppr.dropped_edges(sheet) == {("Q1", "Q2")}
+    _, _, pairs = ppr.load_graph(nodes, edges)
+    assert pairs == {("Q1", "Q3")}
+    _, _, raw = ppr.load_graph(nodes, edges, repairs=False)
+    assert raw == {("Q1", "Q2"), ("Q1", "Q3")}

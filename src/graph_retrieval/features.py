@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 
 from src.corpus.wikimedia import ROOT
-from src.graph_retrieval.ppr import parse_seeds
+from src.graph_retrieval.ppr import dropped_edges, parse_seeds
 
 EDGES = ROOT / "data/graph/core_v1/edges.tsv.gz"
 NODES = ROOT / "data/graph/core_v1/nodes.jsonl.gz"
@@ -71,6 +71,9 @@ class GraphIndex:
         with gzip.open(EDGES, "rt", encoding="utf-8") as f:
             next(f)
             edges = [tuple(line.split("\t")[:3]) for line in f]
+        # The "located in" edges the author dropped (decision 0043) are left out, as in PageRank.
+        drops = dropped_edges()
+        edges = [e for e in edges if not (e[1] == "P131" and (e[0], e[2]) in drops)]
         docs = {json.loads(line)["id"] for line in gzip.open(NODES, "rt", encoding="utf-8") if '"document"' in line}
         hubs = {m["id"] for m in map(json.loads, gzip.open(EXPLORER, "rt", encoding="utf-8")) if m.get("hub")}
         return cls(edges, docs, hubs)
