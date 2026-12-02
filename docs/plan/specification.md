@@ -282,12 +282,14 @@ given to the dense model as text and to PageRank as structure, compared on the s
   with one Holm correction by `src/benchmark/primary.py` — author, build
 
 *W9. Test, release, writing* — gate: every number in the paper regenerates from a tagged commit.
+- [x] Test query files, test runs and evaluation scripts (`scripts/run_test_runs.sh`, `scripts/evaluate_test.sh`;
+  validation queries drawn: `data/judging/validation_queries_v1.json`) — build
 - [ ] Test pools judged; validation (author and second person); full grid; deviations logged — author, build
 - [ ] Release (Zenodo DOI, Hugging Face, loader, Docker image); preprint — author, build
 - [ ] Paper: resource track (SIGIR 2027 abstract 4 Feb, paper 11 Feb) — author
 
 *W10. Generality (optional, H-X)* — gate: one public entity-linked benchmark chosen before the freeze, or dropped.
-- [ ] Reach analysis (H2, H3, S2) on that benchmark — build
+- [x] Dropped at the freeze (analysis plan Section 1.3); any later rerun is post hoc exploratory — author
 
 **Phase 2: evaluation and release (after the corpus freeze, lighter scope)**
 
