@@ -1,0 +1,191 @@
+qid	query_type	language	coverage_tier
+q001	simple	en	no entity
+q004	simple	en	no entity
+q005	simple	en	no entity
+q006	simple	en	no entity
+q007	simple	en	no entity
+q008	simple	en	no entity
+q009	simple	en	no entity
+q010	simple	en	no entity
+q011	simple	en	no entity
+q012	simple	en	no entity
+q013	simple	en	no entity
+q014	simple	en	no entity
+q015	simple	en	no entity
+q016	simple	en	no entity
+q017	simple	en	no entity
+q018	simple	en	no entity
+q020	simple	en	no entity
+q021	simple	en	no entity
+q023	simple	en	no entity
+q025	simple	en	no entity
+q027	simple	en	no entity
+q028	simple	en	no entity
+q029	simple	en	no entity
+q030	simple	en	no entity
+q031	simple	en	no entity
+q032	simple	en	no entity
+q034	simple	en	no entity
+q035	simple	en	no entity
+q036	simple	en	no entity
+q038	simple	en	no entity
+q039	simple	en	no entity
+q040	simple	en	no entity
+q042	entity	en	rich
+q043	entity	en	rich
+q044	entity	en	no entity
+q045	entity	en	rich
+q046	entity	en	middle
+q047	entity	en	no entity
+q048	entity	en	rich
+q049	entity	en	rich
+q051	entity	en	no entity
+q052	entity	en	rich
+q053	entity	en	rich
+q054	entity	en	rich
+q055	entity	en	no entity
+q056	entity	en	no entity
+q057	entity	en	rich
+q058	entity	en	rich
+q059	entity	en	no entity
+q061	entity	en	no entity
+q062	entity	en	rich
+q063	entity	en	rich
+q065	entity	en	no entity
+q066	entity	en	no entity
+q068	entity	en	rich
+q070	entity	en	rich
+q071	entity	en	no entity
+q073	entity	en	rich
+q074	entity	en	rich
+q076	entity	en	rich
+q077	entity	en	no entity
+q078	entity	en	rich
+q079	entity	en	rich
+q080	entity	en	rich
+q081	concept	en	no entity
+q084	concept	en	no entity
+q086	concept	en	no entity
+q087	concept	en	no entity
+q088	concept	en	no entity
+q089	concept	en	no entity
+q090	concept	en	no entity
+q091	concept	en	no entity
+q092	concept	en	no entity
+q093	concept	en	no entity
+q094	concept	en	no entity
+q096	concept	en	no entity
+q097	concept	en	no entity
+q099	concept	en	no entity
+q100	concept	en	no entity
+q101	concept	en	no entity
+q103	concept	en	no entity
+q104	concept	en	no entity
+q105	concept	en	no entity
+q106	concept	en	no entity
+q107	concept	en	no entity
+q108	concept	en	no entity
+q109	concept	en	no entity
+q111	concept	en	no entity
+q112	concept	en	no entity
+q113	concept	en	no entity
+q114	concept	en	no entity
+q115	concept	en	no entity
+q116	concept	en	no entity
+q117	concept	en	no entity
+q118	concept	en	no entity
+q119	concept	en	no entity
+q121	complex	en	no entity
+q122	complex	en	no entity
+q123	complex	en	no entity
+q124	complex	en	no entity
+q125	complex	en	no entity
+q126	complex	en	no entity
+q127	complex	en	no entity
+q131	complex	en	no entity
+q132	complex	en	no entity
+q135	complex	en	no entity
+q136	complex	en	no entity
+q137	complex	en	no entity
+q138	complex	en	no entity
+q139	complex	en	no entity
+q140	complex	en	no entity
+q141	complex	en	no entity
+q142	complex	en	no entity
+q143	complex	en	no entity
+q144	complex	en	no entity
+q145	complex	en	no entity
+q146	complex	en	no entity
+q147	complex	en	no entity
+q149	complex	en	rich
+q152	complex	en	no entity
+q153	complex	en	no entity
+q154	complex	en	no entity
+q155	complex	en	no entity
+q156	complex	en	no entity
+q157	complex	en	no entity
+q158	complex	en	no entity
+q159	complex	en	no entity
+q160	complex	en	no entity
+q162	simple	hi	no entity
+q163	simple	hi	no entity
+q164	simple	hi	no entity
+q165	simple	hi	no entity
+q166	entity	hi	no entity
+q167	entity	hi	rich
+q168	entity	hi	no entity
+q169	entity	hi	no entity
+q171	concept	hi	no entity
+q172	concept	hi	no entity
+q173	concept	hi	no entity
+q174	concept	hi	no entity
+q176	complex	hi	no entity
+q177	complex	hi	no entity
+q179	complex	hi	no entity
+q180	complex	hi	no entity
+q181	simple	kn	no entity
+q183	simple	kn	no entity
+q184	simple	kn	no entity
+q185	simple	kn	no entity
+q186	entity	kn	rich
+q187	entity	kn	no entity
+q188	entity	kn	rich
+q190	entity	kn	rich
+q191	concept	kn	no entity
+q192	concept	kn	no entity
+q194	concept	kn	no entity
+q195	concept	kn	no entity
+q196	complex	kn	no entity
+q197	complex	kn	no entity
+q198	complex	kn	no entity
+q200	complex	kn	no entity
+t009	entity	en	sparse
+t010	simple	en	sparse
+t011	complex	en	sparse
+t012	entity	en	sparse
+t013	complex	en	sparse
+t014	simple	en	sparse
+t015	complex	en	sparse
+t016	entity	en	sparse
+t017	simple	en	sparse
+t018	entity	en	sparse
+t019	complex	en	sparse
+t020	simple	en	sparse
+t021	complex	en	sparse
+t022	entity	en	sparse
+t023	simple	en	sparse
+t024	entity	en	sparse
+t025	simple	en	sparse
+t026	complex	en	sparse
+t027	simple	en	sparse
+t028	entity	en	sparse
+t029	complex	en	sparse
+t030	entity	en	sparse
+t031	simple	en	sparse
+t032	complex	en	sparse
+t033	entity	hi	sparse
+t034	simple	hi	sparse
+t035	complex	hi	sparse
+t036	complex	kn	sparse
+t037	entity	kn	sparse
+t038	simple	kn	sparse

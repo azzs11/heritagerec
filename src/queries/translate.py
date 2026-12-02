@@ -6,7 +6,8 @@ Steps:
     check      After notebooks/query_translation.ipynb: every input query has exactly one translation. Writes the
                author's adequacy sheet (meaning kept, entity names right: yes or no), a separate file, so the
                machine output is never edited.
-    runs       data/queries/translate_dev_v1.tsv for the runners: query id, "en", English text, dev queries only.
+    runs       data/queries/translate_<split>_v1.tsv for the runners: query id, "en", English text (`--split`; test
+               only once the analysis plan is committed).
                BM25 then searches the English index, the dense models the whole corpus; the runs are named
                `<system>_translate_dev_v1` so pooling picks them up with the other dev runs.
     adequacy   The share of translations the author marked adequate, per language, with Wilson 95% intervals.
@@ -93,11 +94,17 @@ def check() -> None:
     print(f"translations complete: {len(wanted)}; {ADEQUACY.relative_to(ROOT)}: {added} rows added for the author")
 
 
-def runs() -> None:
-    dev = {q["qid"] for q in queries() if q["split"] == "dev"}
-    rows = [[qid, "en", " ".join(english.split())] for qid, _, _, english in read_tsv(TRANSLATIONS) if qid in dev]
-    write_tsv(RUN_INPUT, rows)
-    print(f"{RUN_INPUT.relative_to(ROOT)}: {len(rows)} dev queries")
+def runs(split: str = "dev") -> None:
+    if split == "test":
+        from src.benchmark.evaluate import plan_committed
+
+        if not plan_committed():
+            raise SystemExit("test runs wait for the committed analysis plan")
+    wanted = {q["qid"] for q in queries() if q["split"] == split}
+    rows = [[qid, "en", " ".join(english.split())] for qid, _, _, english in read_tsv(TRANSLATIONS) if qid in wanted]
+    out = RUN_INPUT.with_name(f"translate_{split}_v1.tsv")
+    write_tsv(out, rows)
+    print(f"{out.relative_to(ROOT)}: {len(rows)} {split} queries")
 
 
 def adequacy() -> None:
@@ -124,7 +131,12 @@ def adequacy() -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["input", "check", "runs", "adequacy"])
-    {"input": make_input, "check": check, "runs": runs, "adequacy": adequacy}[p.parse_args().step]()
+    p.add_argument("--split", default="dev", choices=["dev", "test"], help="runs: which split's queries")
+    a = p.parse_args()
+    if a.step == "runs":
+        runs(a.split)
+    else:
+        {"input": make_input, "check": check, "adequacy": adequacy}[a.step]()
 
 
 if __name__ == "__main__":

@@ -36,12 +36,14 @@ SHEET = ROOT / "data/queries/curation_v1.csv"
 REQUESTS = ROOT / "data/queries/reserve_requests_v1.json"
 QUERIES = ROOT / "data/queries/queries_v1.jsonl"
 DEV = ROOT / "data/queries/dev_v1.jsonl"
-# The runners (src/retrieval/bm25.py, dense.py) read a TSV: query id, language, text. Only dev gets one now; the test
-# queries are written as JSONL and get their TSV in phase 2, after the analysis plan is committed.
+# The runners (src/retrieval/bm25.py, dense.py) read a TSV: query id, language, text. The test queries get theirs in
+# phase 2 (`test-tsv`), after the analysis plan is committed.
 DEV_TSV = ROOT / "data/queries/dev_v1.tsv"
 # Groups for results by type, language and tier (src.benchmark.evaluate --groups).
 DEV_GROUPS = ROOT / "data/queries/dev_v1_groups.tsv"
 TEST = ROOT / "data/queries/test_v1.jsonl"
+TEST_TSV = ROOT / "data/queries/test_v1.tsv"
+TEST_GROUPS = ROOT / "data/queries/test_v1_groups.tsv"
 REPORT = ROOT / "results/queries/split_v1"
 SPLIT_SEED = 20261123
 MAX_RANK = 2
@@ -253,6 +255,26 @@ def finalize() -> None:
     print(f"{len(queries)} queries; split {report['by_split']}; test SHA-256 {report['test_sha256'][:16]}")
 
 
+def write_groups(path, queries: list[dict]) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+        writer.writerow(["qid", "query_type", "language", "coverage_tier"])
+        for q in queries:
+            writer.writerow([q["qid"], q["query_type"], q["language"], q["coverage_tier"] or "no entity"])
+
+
+def test_tsv() -> None:
+    """Phase 2: the test queries' runner TSV and groups, from the fixed split, once the analysis plan is committed."""
+    from src.benchmark.evaluate import plan_committed
+
+    if not plan_committed():
+        raise SystemExit("the test queries get their TSV only after docs/plan/analysis_plan.md is committed")
+    queries = [json.loads(line) for line in TEST.open(encoding="utf-8")]
+    write_tsv(TEST_TSV, queries)
+    write_groups(TEST_GROUPS, queries)
+    print(f"{TEST_TSV.relative_to(ROOT)}: {len(queries)} queries; groups in {TEST_GROUPS.relative_to(ROOT)}")
+
+
 def write_tsv(path, queries: list[dict]) -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -305,9 +327,9 @@ def markdown(report: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["sheet", "reserves", "finalize"])
+    parser.add_argument("step", choices=["sheet", "reserves", "finalize", "test-tsv"])
     args = parser.parse_args()
-    {"sheet": sheet, "reserves": reserves, "finalize": finalize}[args.step]()
+    {"sheet": sheet, "reserves": reserves, "finalize": finalize, "test-tsv": test_tsv}[args.step]()
 
 
 if __name__ == "__main__":
