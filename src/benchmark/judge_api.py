@@ -96,16 +96,23 @@ def record(pair: dict, body: dict, pilot: bool) -> dict:
     }
 
 
-def run(split: str, pilot_only: bool, max_usd: float, key: str, call_fn=call) -> None:
-    pairs = [json.loads(line) for line in (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8")]
+def run(split: str, pilot_only: bool, max_usd: float, key: str, call_fn=call, pairs_set: str = "pool") -> None:
+    # "deep" is the diagnostic file below the pool (`judging deep`); its labels go to their own output, never the
+    # qrels, and a pair the main run already judged is not paid for twice.
+    source = {"pool": f"{split}_pool_v1.jsonl", "deep": f"{split}_deep_v1.jsonl"}[pairs_set]
+    pairs = [json.loads(line) for line in (DATA / source).open(encoding="utf-8")]
     pilot_path = DATA / f"{split}_pilot_sheet_v1.csv"
     # Only the pair ids are read from the pilot sheet; the judge never sees the author's labels.
     pilot_ids = (
         {r["pair_id"] for r in csv.DictReader(pilot_path.open(encoding="utf-8-sig"))} if pilot_path.exists() else set()
     )
-    out = RESULTS / f"{split}_judgements_v1.jsonl"
+    main_out = RESULTS / f"{split}_judgements_v1.jsonl"
+    out = main_out if pairs_set == "pool" else RESULTS / f"{split}_deep_judgements_v1.jsonl"
     RESULTS.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(line)["pair_id"] for line in out.open(encoding="utf-8")} if out.exists() else set()
+    done = set()
+    for path in {main_out, out}:
+        if path.exists():
+            done |= {json.loads(line)["pair_id"] for line in path.open(encoding="utf-8")}
     todo = sorted(
         (p for p in pairs if p["pair_id"] not in done), key=lambda p: (p["pair_id"] not in pilot_ids, p["pair_id"])
     )
@@ -151,6 +158,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", default="dev")
     parser.add_argument("--pilot-only", action="store_true", help="judge only the author's pilot pairs")
+    parser.add_argument("--pairs", choices=["pool", "deep"], default="pool", help="deep: the diagnostic file")
     parser.add_argument("--max-usd", type=float, default=2.0, help="stop once this much has been spent in this run")
     args = parser.parse_args()
     if args.split != "dev":
@@ -162,7 +170,7 @@ def main() -> None:
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key:
         raise SystemExit("put OPENROUTER_API_KEY in .env (see .env.example)")
-    run(args.split, args.pilot_only, args.max_usd, key)
+    run(args.split, args.pilot_only, args.max_usd, key, pairs_set=args.pairs)
 
 
 if __name__ == "__main__":

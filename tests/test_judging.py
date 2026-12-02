@@ -169,3 +169,37 @@ def test_agreement_refuses_a_sheet_whose_rows_moved(workspace, monkeypatch):
         writer.writerows(rows)
     with pytest.raises(SystemExit, match="no longer match"):
         judging.agreement("dev")
+
+
+def test_pool_adds_trec_eval_top_documents_to_the_rank_top(tmp_path):
+    run = tmp_path / "r_dev_v1.trec"
+    # The rank column disagrees with trec_eval's order (score, then document id, both highest first).
+    run.write_text("q1 Q0 d1 1 0.5 r\nq1 Q0 d2 2 0.9 r\nq1 Q0 d3 3 0.5 r\nq1 Q0 d4 4 0.5 r\nq1 Q0 d5 5 0.1 r\n")
+    assert judging.read_run(run, 2) == {"q1": ["d1", "d2", "d4"]}
+    assert judging.read_run(run, 10) == {"q1": ["d1", "d2", "d3", "d4", "d5"]}
+
+
+def test_deep_pool_holds_only_unscored_queries_below_the_pool(workspace):
+    judging.pool("dev", 10, [])
+    summary = workspace / "results/benchmark/dev_v1/summary.json"
+    summary.parent.mkdir(parents=True)
+    summary.write_text(json.dumps({"queries_without_relevant_judgement": ["q2"]}))
+    judging.deep("dev", 15)
+    rows = read_jsonl(workspace / "data/judging/dev_deep_v1.jsonl")
+    pooled = {r["pair_id"] for r in read_jsonl(workspace / "data/judging/dev_pool_v1.jsonl")}
+    # bm25 ranks d11-d15 and e5 ranks d16-d20 below their top 10; d11-d15 are already pooled from e5.
+    assert {r["qid"] for r in rows} == {"q2"} and not {r["pair_id"] for r in rows} & pooled
+    assert sorted(r["doc_id"] for r in rows) == [f"d{i}" for i in range(16, 21)]
+    with open(workspace / "results/judging/dev_judgements_v1.jsonl", "w", encoding="utf-8") as f:
+        for r in read_jsonl(workspace / "data/judging/dev_pool_v1.jsonl"):
+            f.write(json.dumps({"pair_id": r["pair_id"], "label": 0, "rationale": ""}) + "\n")
+    with open(workspace / "results/judging/dev_deep_judgements_v1.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(
+                json.dumps({"pair_id": r["pair_id"], "label": 2 if r["doc_id"] == "d18" else 0, "rationale": "x"})
+                + "\n"
+            )
+    judging.deep_report("dev")
+    report = json.loads((workspace / "results/judging/dev_deep_v1.json").read_text())
+    assert report["queries"]["q2"]["reading"] == "retrieval miss"
+    assert [x["doc_id"] for x in report["queries"]["q2"]["relevant_below"]] == ["d18"]
