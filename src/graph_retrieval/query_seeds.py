@@ -6,15 +6,20 @@ gazetteer linker, and writes the seeds TSV `src.graph_retrieval.ppr --queries` t
 it and the evaluation scores it zero (src.benchmark.evaluate counts it, it is not dropped). The report gives the
 linked share overall and per language, and how the mentions were matched.
 
+With --regions (decision 0039), the grid's regions add their member states, India is never a seed, and with
+--periods too the named periods add the graph's century nodes (`region_period.py`); the files then carry `_r` or
+`_rp` in their names, beside the plain ones.
+
 Usage:
-    uv run python -m src.graph_retrieval.query_seeds --queries data/queries/dev_v1.tsv
+    uv run python -m src.graph_retrieval.query_seeds --queries data/queries/dev_v1.tsv [--regions [--periods]]
 Outputs:
-    data/queries/<stem>_seeds.tsv
-    results/retrieval/seeds_<stem>.json
+    data/queries/<stem>_seeds.tsv (or <stem>_r_seeds.tsv, <stem>_rp_seeds.tsv)
+    results/retrieval/seeds_<stem>.json (or seeds_<stem>_r.json, seeds_<stem>_rp.json)
 """
 
 import argparse
 import csv
+import gzip
 import json
 import subprocess
 from collections import Counter
@@ -22,9 +27,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from src.corpus.wikimedia import ROOT
+from src.graph_retrieval import region_period
 from src.graph_retrieval.linker import link, load
 
 REPORTS = ROOT / "results/retrieval"
+NODES = ROOT / "data/graph/core_v1/nodes.jsonl.gz"
 
 
 def seeds_cell(seeds: dict[str, float]) -> str:
@@ -34,17 +41,31 @@ def seeds_cell(seeds: dict[str, float]) -> str:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--queries", type=Path, required=True)
+    p.add_argument("--regions", action="store_true", help="add region seeds and never seed India (decision 0039)")
+    p.add_argument("--periods", action="store_true", help="with --regions: add century seeds too")
     a = p.parse_args()
+    if a.periods and not a.regions:
+        raise SystemExit("--periods goes with --regions")
     rows = list(csv.reader(open(a.queries, encoding="utf-8"), delimiter="\t"))
     gaz = load()
+    tag = "_rp" if a.periods else ("_r" if a.regions else "")
+    if a.regions:
+        regions = region_period.fetch_regions()
+        nodes = {json.loads(line)["id"] for line in gzip.open(NODES, "rt", encoding="utf-8")}
     # Resolved, so the report can name the file relative to the repository when the path was given relative.
-    out = a.queries.resolve().with_name(f"{a.queries.stem}_seeds.tsv")
+    out = a.queries.resolve().with_name(f"{a.queries.stem}{tag}_seeds.tsv")
     linked, methods, by_lang = 0, Counter(), Counter()
+    kinds = Counter()
     total_lang = Counter(lang for _, lang, _ in rows)
     with open(out, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         for qid, lang, text in rows:
             result = link(text, gaz)
+            if a.regions:
+                found = region_period.find_regions(text, regions)
+                result["seeds"] = region_period.seeds(result["seeds"], text, regions, nodes, a.periods)
+                kinds["region named"] += bool(found)
+                kinds["century seeds"] += any(q.startswith("century:") for q in result["seeds"])
             writer.writerow([qid, seeds_cell(result["seeds"])])
             if result["seeds"]:
                 linked += 1
@@ -57,10 +78,11 @@ def main() -> None:
         "with_seeds": linked,
         "with_seeds_by_language": {lang: f"{by_lang[lang]} of {n}" for lang, n in sorted(total_lang.items())},
         "mentions_by_method": dict(methods),
+        "regions_and_periods": dict(kinds) if a.regions else None,
         "seeds_file": str(out.relative_to(ROOT)),
     }
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / f"seeds_{a.queries.stem}.json").write_text(json.dumps(report, indent=2) + "\n")
+    (REPORTS / f"seeds_{a.queries.stem}{tag}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"{out.relative_to(ROOT)}: {linked} of {len(rows)} queries have seeds")
 
 
