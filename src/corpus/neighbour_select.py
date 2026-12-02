@@ -94,6 +94,8 @@ EXCLUDED = {
     "Q3520135": "deemed university",
     "Q3351682": "central university",
     "Q1248784": "airport",
+    # Added 2 Dec 2026 by the author after the drift sample's hand check found World Trade Park, Jaipur (Q24907234).
+    "Q11315": "shopping center",
     "Q220505": "film festival",
     "Q23902005": "literary festival",
     "Q11424": "film",

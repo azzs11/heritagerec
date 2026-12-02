@@ -16,6 +16,10 @@ Steps:
                the paid-API fallback of the benchmark rules applies. With `--sheet v2`, the second pass is
                used and its agreement with the first pass is reported too. Every sheet row must still show
                the query and title of its pair in the pool, so a sheet sorted in part is caught.
+    deep       Diagnostic only (2 Dec 2026): for the dev queries the evaluation left out (no pair judged 2 or
+               higher), the pairs at ranks 11 to --depth that the pool does not hold, in their own file. Judged into
+               their own output (`judge_api --pairs deep`) and never put in the qrels, so pool depth stays the same
+               for every query. `deep-report` then says, per query, whether anything relevant lies below rank 10.
     qrels      The judge's labels as TREC qrels. A pair whose output has no valid score line is listed and left
                out for a rerun; it is never filled in.
 
@@ -25,6 +29,8 @@ Usage:
     uv run python -m src.benchmark.judging relabel --split dev
     uv run python -m src.benchmark.judging agreement --split dev [--sheet v2]
     uv run python -m src.benchmark.judging qrels --split dev
+    uv run python -m src.benchmark.judging deep --split dev --depth 20
+    uv run python -m src.benchmark.judging deep-report --split dev
 Files:
     data/judging/<split>_pool_v1.jsonl             judge input, one pair per line
     data/judging/<split>_pilot_sheet_v1.csv        for the author: fill in `label` (0-3)
@@ -32,6 +38,7 @@ Files:
     results/judging/<split>_judgements_v1.jsonl    from notebooks/relevance_judge.ipynb
     data/qrels/<split>_v1.qrels                    TREC qrels from the judge
     results/judging/<split>_pool_v1.json, <split>_pilot_agreement_<sheet>.json and .md
+    data/judging/<split>_deep_v1.jsonl, results/judging/<split>_deep_judgements_v1.jsonl, <split>_deep_v1.json/.md
 """
 
 import argparse
@@ -75,11 +82,24 @@ def pair_id(qid: str, doc: str) -> str:
 
 
 def read_run(path: Path, depth: int) -> dict[str, list[str]]:
-    ranked: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    """Each query's top `depth` documents by the rank column, then any more in trec_eval's own top `depth`.
+
+    trec_eval (and so ir-measures) ignores the rank column: it sorts by score, highest first, and breaks ties by
+    document id, highest first. Where scores tie at the cut the two orders differ, and pooling by rank alone left
+    documents in a scored top 10 without a judgement (found 2 Dec 2026: BGE-M3, six documents). The union keeps
+    every pair pooled by rank (already judged) and covers exactly what the evaluator scores. Pooling every
+    document tied at the cut instead was tried and dropped: PPR ties dozens of documents at the cut.
+    """
+    ranked: dict[str, list[tuple[int, float, str]]] = defaultdict(list)
     for line in path.open(encoding="utf-8"):
-        qid, _, doc, rank, *_ = line.split()
-        ranked[qid].append((int(rank), doc))
-    return {q: [d for _, d in sorted(hits)[:depth]] for q, hits in ranked.items()}
+        qid, _, doc, rank, score, *_ = line.split()
+        ranked[qid].append((int(rank), float(score), doc))
+    out = {}
+    for q, hits in ranked.items():
+        by_rank = [d for _, _, d in sorted(hits)[:depth]]
+        by_score = [d for _, d in sorted(((s, d) for _, s, d in hits), reverse=True)[:depth]]
+        out[q] = by_rank + [d for d in by_score if d not in by_rank]
+    return out
 
 
 def read_queries(split: str) -> list[dict]:
@@ -97,31 +117,7 @@ def documents(ids: set[str]) -> dict[str, dict]:
     return out
 
 
-def pool(split: str, depth: int, runs: list[Path]) -> None:
-    if split != "dev":
-        # Test pools come in phase 2, after the analysis plan is committed (src.benchmark.evaluate guards runs).
-        raise SystemExit("only the dev pool is built now")
-    queries = {q["qid"]: q for q in read_queries(split)}
-    runs = runs or sorted(RUNS.glob(f"*_{split}_v1.trec"))
-    if not runs:
-        raise SystemExit(f"no run files for {split} in {RUNS}")
-    best: dict[tuple[str, str], dict] = {}
-    for path in runs:
-        for qid, docs in read_run(path, depth).items():
-            if qid not in queries:
-                raise SystemExit(f"{path.name}: query {qid} is not a {split} query")
-            for rank, doc in enumerate(docs, 1):
-                entry = best.setdefault((qid, doc), {"best_rank": rank, "runs": {}})
-                entry["best_rank"] = min(entry["best_rank"], rank)
-                entry["runs"][path.stem] = rank
-    docs = documents({d for _, d in best})
-    missing = sorted({d for _, d in best} - set(docs))
-    if missing:
-        raise SystemExit(f"{len(missing)} pooled documents are not in the snapshot, e.g. {missing[:3]}")
-    out = DATA / f"{split}_pool_v1.jsonl"
-    old = {}
-    if out.exists():
-        old = {r["pair_id"]: r for r in map(json.loads, out.open(encoding="utf-8"))}
+def pair_rows(best: dict, queries: dict, docs: dict) -> list[dict]:
     rows = []
     for (qid, doc), entry in sorted(best.items()):
         q, d = queries[qid], docs[doc]
@@ -139,6 +135,147 @@ def pool(split: str, depth: int, runs: list[Path]) -> None:
                 "runs": entry["runs"],
             }
         )
+    return rows
+
+
+def ranked_pairs(runs: list[Path], depth: int, keep) -> dict[tuple[str, str], dict]:
+    best: dict[tuple[str, str], dict] = {}
+    for path in runs:
+        for qid, docs in read_run(path, depth).items():
+            if not keep(qid):
+                continue
+            for rank, doc in enumerate(docs, 1):
+                entry = best.setdefault((qid, doc), {"best_rank": rank, "runs": {}})
+                entry["best_rank"] = min(entry["best_rank"], rank)
+                entry["runs"][path.stem] = rank
+    return best
+
+
+def unscored_queries(split: str) -> list[str]:
+    summary = ROOT / f"results/benchmark/{split}_v1/summary.json"
+    if not summary.exists():
+        raise SystemExit(f"{summary.relative_to(ROOT)} is missing: run src.benchmark.evaluate first")
+    return sorted(json.loads(summary.read_text(encoding="utf-8"))["queries_without_relevant_judgement"])
+
+
+def deep(split: str, depth: int) -> None:
+    if split != "dev":
+        raise SystemExit("the diagnostic deeper pool is for dev only")
+    wanted = set(unscored_queries(split))
+    queries = {q["qid"]: q for q in read_queries(split)}
+    pooled = {r["pair_id"] for r in map(json.loads, (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8"))}
+    # Translated runs carry the same query ids, so they are read too, as in the pool.
+    runs = sorted(RUNS.glob(f"*_{split}_v1.trec"))
+    best = {k: v for k, v in ranked_pairs(runs, depth, wanted.__contains__).items() if pair_id(*k) not in pooled}
+    rows = pair_rows(best, queries, documents({d for _, d in best}))
+    out = DATA / f"{split}_deep_v1.jsonl"
+    with open(out, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"{out.relative_to(ROOT)}: {len(rows)} pairs below the pool for {len(wanted)} queries, depth {depth}")
+
+
+def deep_report(split: str) -> None:
+    pool_rows = [json.loads(line) for line in (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8")]
+    deep_rows = [json.loads(line) for line in (DATA / f"{split}_deep_v1.jsonl").open(encoding="utf-8")]
+    labels = {}
+    for path in (RESULTS / f"{split}_judgements_v1.jsonl", RESULTS / f"{split}_deep_judgements_v1.jsonl"):
+        if path.exists():
+            for line in path.open(encoding="utf-8"):
+                r = json.loads(line)
+                labels[r["pair_id"]] = r
+    queries = {q["qid"]: q for q in read_queries(split)}
+    per_query = {}
+    for qid in unscored_queries(split):
+        top = [r for r in pool_rows if r["qid"] == qid]
+        below = [r for r in deep_rows if r["qid"] == qid]
+        unjudged = [r["pair_id"] for r in below if labels.get(r["pair_id"], {}).get("label") is None]
+        found = sorted(
+            (
+                {
+                    "doc_id": r["doc_id"],
+                    "title": r["title"],
+                    "label": labels[r["pair_id"]]["label"],
+                    "best_rank": r["best_rank"],
+                    "runs": r["runs"],
+                    "rationale": labels[r["pair_id"]]["rationale"],
+                }
+                for r in below
+                if (labels.get(r["pair_id"], {}).get("label") or 0) >= 2
+            ),
+            key=lambda x: (-x["label"], x["best_rank"]),
+        )
+        per_query[qid] = {
+            "text": queries[qid]["text"],
+            "language": queries[qid]["language"],
+            "query_type": queries[qid].get("query_type", ""),
+            "top10_pairs": len(top),
+            "top10_labels": dict(sorted(Counter(labels[r["pair_id"]]["label"] for r in top).items())),
+            "below_pairs": len(below),
+            "below_unjudged": len(unjudged),
+            "below_labels": dict(
+                sorted(Counter(labels[r["pair_id"]]["label"] for r in below if r["pair_id"] not in unjudged).items())
+            ),
+            "relevant_below": found,
+            "reading": "retrieval miss" if found else ("not judged yet" if unjudged else "nothing relevant pooled"),
+        }
+    report = {
+        "generated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "commit": commit(),
+        "note": "diagnostic only; these labels are not in the qrels",
+        "queries": per_query,
+        "readings": dict(Counter(v["reading"] for v in per_query.values())),
+    }
+    out = RESULTS / f"{split}_deep_v1"
+    out.with_suffix(".json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    lines = [
+        "# Dev queries with nothing judged 2 or higher: below the pool",
+        "",
+        f"Generated by `src/benchmark/judging.py` on {report['generated'][:10]} at commit `{report['commit']}`. "
+        "Diagnostic only: the pairs below rank 10 are judged by the same judge and prompt but are not in the qrels. "
+        "A retrieval miss means some run ranks a document judged 2 or 3 below its top 10; nothing relevant pooled "
+        "means none of the runs ranks one in its top 20 either (a likely corpus gap, not a proof of one).",
+        "",
+        "| Query | Type | Language | Top-10 labels | Below-10 pairs | Below-10 labels | Reading |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for qid, v in per_query.items():
+        lines.append(
+            f"| {qid}: {v['text'][:70]} | {v['query_type']} | {v['language']} | {v['top10_labels']} | "
+            f"{v['below_pairs']} | {v['below_labels']} | {v['reading']} |"
+        )
+    lines += ["", "Documents judged 2 or higher below rank 10:", ""]
+    for qid, v in per_query.items():
+        for x in v["relevant_below"]:
+            lines.append(
+                f"- {qid}: {x['title']} (label {x['label']}, best rank {x['best_rank']}): {x['rationale'][-200:]}"
+            )
+    out.with_suffix(".md").write_text("\n".join(lines) + "\n")
+    print(json.dumps(report["readings"]))
+
+
+def pool(split: str, depth: int, runs: list[Path]) -> None:
+    if split != "dev":
+        # Test pools come in phase 2, after the analysis plan is committed (src.benchmark.evaluate guards runs).
+        raise SystemExit("only the dev pool is built now")
+    queries = {q["qid"]: q for q in read_queries(split)}
+    runs = runs or sorted(RUNS.glob(f"*_{split}_v1.trec"))
+    if not runs:
+        raise SystemExit(f"no run files for {split} in {RUNS}")
+    for path in runs:
+        unknown = set(read_run(path, depth)) - set(queries)
+        if unknown:
+            raise SystemExit(f"{path.name}: query {sorted(unknown)[0]} is not a {split} query")
+    best = ranked_pairs(runs, depth, lambda _: True)
+    docs = documents({d for _, d in best})
+    missing = sorted({d for _, d in best} - set(docs))
+    if missing:
+        raise SystemExit(f"{len(missing)} pooled documents are not in the snapshot, e.g. {missing[:3]}")
+    out = DATA / f"{split}_pool_v1.jsonl"
+    old = {}
+    if out.exists():
+        old = {r["pair_id"]: r for r in map(json.loads, out.open(encoding="utf-8"))}
+    rows = pair_rows(best, queries, docs)
     DATA.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for r in rows:
@@ -347,7 +484,7 @@ def qrels(split: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["pool", "pilot", "relabel", "agreement", "qrels"])
+    parser.add_argument("step", choices=["pool", "pilot", "relabel", "agreement", "qrels", "deep", "deep-report"])
     parser.add_argument("--split", default="dev")
     parser.add_argument("--depth", type=int, default=DEPTH)
     parser.add_argument("--runs", type=Path, nargs="*", default=[])
@@ -357,6 +494,10 @@ def main() -> None:
         pool(args.split, args.depth, args.runs)
     elif args.step == "agreement":
         agreement(args.split, args.sheet)
+    elif args.step == "deep":
+        deep(args.split, args.depth)
+    elif args.step == "deep-report":
+        deep_report(args.split)
     else:
         {"pilot": pilot, "relabel": relabel, "qrels": qrels}[args.step](args.split)
 

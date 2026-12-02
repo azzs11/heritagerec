@@ -214,3 +214,9 @@ background sky is India drawn from the corpus's placed entities.
   controls, and stays decoration (`aria-hidden`): the same places are available as information in the Atlas.
 - The server compresses its answers (`GZipMiddleware`): the places list behind every page drops from about 907 KB
   to about 190 KB.
+
+## Interface languages (addendum, 2 Dec 2026)
+
+The author decided the interface's own words (menus, labels, explanations) stay in English only; no Hindi or
+Kannada translation is built. Documents and queries keep their own languages, and Devanagari and Kannada text is
+still set as above.

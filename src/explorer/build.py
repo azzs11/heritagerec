@@ -31,6 +31,7 @@ import subprocess
 from collections import Counter
 from datetime import UTC, datetime
 
+from src.corpus import overrides
 from src.corpus.wikimedia import ROOT
 from src.graph.core_graph import truthy
 
@@ -188,11 +189,15 @@ def main() -> None:
     revisions = {n: d["revision"] for n, d in nodes.items() if d.get("revision") is not None}
     raw = raw_entities(revisions)
     points, why = {}, Counter()
+    fixed = overrides.coordinates()
     for qid in sorted(revisions):
         if qid not in raw:
             why["raw_missing"] += 1
             continue
         point, reason = coordinate(raw[qid].get("claims") or {})
+        if qid in fixed:
+            # A hand override with its source (src/corpus/overrides.py, docs/data_notes.md section 10).
+            point, reason = fixed[qid], ("override" if fixed[qid] else "override_none")
         why[reason] += 1
         if point:
             points[qid] = point
@@ -318,7 +323,8 @@ def markdown(r: dict) -> str:
         f"| Placed, outside it | {c['placed_outside_india_box']} |",
         "",
         "Reasons: `ok` one coordinate; `several` more than one, the first taken; `none` no usable coordinate;",
-        "`not_earth` a coordinate on another globe; `raw_missing` no raw response with the graph's revision.",
+        "`not_earth` a coordinate on another globe; `raw_missing` no raw response with the graph's revision;",
+        "`override` / `override_none` a hand override from `data/seeds/curated/entity_overrides_v1.csv`.",
         "",
         "## Display hubs",
         "",

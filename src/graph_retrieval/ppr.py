@@ -19,6 +19,7 @@ Usage:
 import argparse
 import gzip
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -116,8 +117,10 @@ def parse_seeds(text: str) -> dict[str, float]:
     """`Q1;Q2` or `Q1:0.5;Q2:0.5` (weights split equally when absent)."""
     out: dict[str, float] = {}
     for part in filter(None, (p.strip() for p in text.split(";"))):
-        node, _, w = part.partition(":")
-        out[node] = out.get(node, 0.0) + (float(w) if w else 1.0)
+        # Node ids such as "century:16" carry a colon of their own, so a weight is read only after a whole id.
+        m = re.fullmatch(r"(Q\d+|century:-?\d+)(?::([0-9.eE+-]+))?", part)
+        node, weight = (m.group(1), float(m.group(2) or 1.0)) if m else (part, 1.0)
+        out[node] = out.get(node, 0.0) + weight
     return out
 
 

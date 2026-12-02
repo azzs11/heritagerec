@@ -1,0 +1,170 @@
+{
+  "generated": "2026-12-02T02:02:02Z",
+  "commit": "069570cba16fff77bc9c279bb211503b91b64ff2",
+  "sheet": "dev_pilot_sheet_v2.csv",
+  "judge": {
+    "model": "google/gemma-4-31b-it",
+    "revision": null,
+    "prompt_version": "v1",
+    "prompt_sha256": "adff380c33905c7c953eb4a78265595d603805b1595548dd04f961a458c29858"
+  },
+  "overall": {
+    "n": 100,
+    "weighted_kappa_linear": 0.624,
+    "raw_agreement": 0.73,
+    "confusion_author_by_judge": [
+      [
+        51,
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        14,
+        4,
+        0
+      ],
+      [
+        0,
+        3,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "by_query_language": {
+    "en": {
+      "n": 50,
+      "weighted_kappa_linear": 0.41,
+      "raw_agreement": 0.72,
+      "confusion_author_by_judge": [
+        [
+          28,
+          6,
+          0,
+          0
+        ],
+        [
+          6,
+          8,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "hi": {
+      "n": 25,
+      "weighted_kappa_linear": 0.792,
+      "raw_agreement": 0.84,
+      "confusion_author_by_judge": [
+        [
+          15,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "kn": {
+      "n": 25,
+      "weighted_kappa_linear": 0.645,
+      "raw_agreement": 0.64,
+      "confusion_author_by_judge": [
+        [
+          8,
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "pairs_without_a_judge_label": [],
+  "fallback_rule": "below about 0.4 weighted kappa, the paid-API judge runs too and both are reported",
+  "author_first_pass_against_this_pass": {
+    "n": 100,
+    "weighted_kappa_linear": 0.173,
+    "raw_agreement": 0.58,
+    "confusion_author_by_judge": [
+      [
+        41,
+        13,
+        5,
+        1
+      ],
+      [
+        13,
+        14,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

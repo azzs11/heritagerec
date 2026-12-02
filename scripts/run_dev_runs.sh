@@ -19,6 +19,13 @@ run src.graph_retrieval.query_seeds --queries "$QUERIES"
 run src.graph_retrieval.ppr --queries data/queries/dev_v1_seeds.tsv --name ppr_dev_v1 --hub-power 1
 run src.graph_retrieval.ppr --queries data/queries/dev_v1_seeds.tsv --name ppr_hub05_dev_v1 --hub-power 0.5
 run src.graph_retrieval.ppr --queries data/queries/dev_v1_seeds.tsv --name ppr_hub0_dev_v1 --hub-power 0
+# Region and period seeds, India never a seed (decision 0039): regions only, then regions and periods.
+run src.graph_retrieval.query_seeds --queries "$QUERIES" --regions
+run src.graph_retrieval.query_seeds --queries "$QUERIES" --regions --periods
+for v in r rp; do
+  run src.graph_retrieval.ppr --queries "data/queries/dev_v1_${v}_seeds.tsv" --name "ppr_${v}_dev_v1" --hub-power 1
+  run src.graph_retrieval.ppr --queries "data/queries/dev_v1_${v}_seeds.tsv" --name "ppr_${v}_hub0_dev_v1" --hub-power 0
+done
 # The entity-expanded BM25 control (decision 0033), at the three weights chosen among on dev.
 for alpha in 0.25 0.5 1.0; do
   run src.retrieval.entity_bm25 --queries "$QUERIES" --alpha "$alpha"
@@ -39,6 +46,9 @@ fi
 RUNS=results/retrieval/runs
 if [ -f "$RUNS/bge_m3_all_dev_v1.trec" ]; then
   run src.retrieval.fusion --name rrf_dev_v1 --runs "$RUNS/bm25_dev_v1.trec" "$RUNS/bge_m3_all_dev_v1.trec" "$RUNS/ppr_dev_v1.trec"
+  run src.retrieval.fusion --name rrf_rp_dev_v1 --runs "$RUNS/bm25_dev_v1.trec" "$RUNS/bge_m3_all_dev_v1.trec" "$RUNS/ppr_rp_dev_v1.trec"
+  run src.retrieval.fusion --name rrf_rp_hub0_dev_v1 --runs "$RUNS/bm25_dev_v1.trec" "$RUNS/bge_m3_all_dev_v1.trec" \
+    "$RUNS/ppr_rp_hub0_dev_v1.trec"
   run src.graph_retrieval.features --seeds data/queries/dev_v1_seeds.tsv --candidates "$RUNS/rrf_dev_v1.trec" --name dev
   run src.retrieval.rerank prepare --candidates "$RUNS/rrf_dev_v1.trec" --split dev
 else

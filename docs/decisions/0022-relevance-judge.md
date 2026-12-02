@@ -145,3 +145,21 @@ The author chose a blind second pass over the same 100 pairs before any other ju
 - If the second pass agrees with the judge at about 0.4 or above, Gemma 4 31B stays the judge and the full pool
   is judged. If it does not, the paid fallback of the benchmark rules is chosen by an options comparison and run
   on the same pilot pairs, as above.
+- Result (`results/judging/dev_pilot_agreement_v2.md`): the judge agrees with the second pass above the 0.4
+  threshold, and the author's two passes agree poorly with each other, which supports the misplaced-label
+  reading of the first pass. Gemma 4 31B stays the judge; the full dev pool is judged with it. Both pilot
+  reports stay in the repository and both are disclosed.
+- The spreadsheet export turned one pair id (`793398608e41`, *Jaoli State*) into `7.93E+49` in both passes. In
+  the second pass it was put back by matching the row's query and title to the pool, where exactly one pair
+  fits; the label was not touched. The row check now refuses any id that is not in the pool.
+
+## Pooling and ties (addendum, 2 Dec 2026)
+
+trec_eval, and so ir-measures, orders a run by score and breaks ties by document id, highest first; it ignores
+the rank column. The pool had used the rank column, and the evaluator's own count of unjudged documents broke ties
+by id lowest first, so documents tied at the cut could sit in a scored top 10 without a judgement while the count
+said otherwise. Both now follow trec_eval's order (checked against pytrec_eval): the pool takes each run's top 10
+by rank and adds any document in trec_eval's own top 10; already judged pairs are never dropped. One attempt pooled
+every document tied with the tenth instead; PPR ties dozens of documents at the cut, so it was dropped after 877
+of its pairs had been judged. Those judgements stay in `results/judging/dev_judgements_v1.jsonl` but are outside
+the pool and the qrels.

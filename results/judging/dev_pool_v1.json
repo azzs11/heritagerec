@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-02T01:59:16Z",
-  "commit": "86d67054da5908a04ba5033f0075c3709c656636",
+  "generated": "2026-12-02T03:05:55Z",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
   "split": "dev",
   "depth": 10,
   "runs": {
@@ -22,19 +22,25 @@
     "ppr_dev_v1": "23aa1bd783d0a7abf6ca8d33523c6b2a415825d96a8d22ceb1484e72d1021540",
     "ppr_hub05_dev_v1": "53aca40c5e000e79fae388c2924886364b60368c45d4a6a1f6ed31c62b7a5bb6",
     "ppr_hub0_dev_v1": "8d6237684e0ec09e82fe4bc965cfa040cf1dbbdbb48a0878a2550b9d06b90003",
-    "rrf_dev_v1": "637959cc9303da31f7f5dd8f7e35c8b768be4bf512687d5f2e5956bb47a1c6fe"
+    "ppr_r_dev_v1": "254f8d800ee34f56c7a9620990577803e6a8be8cb78e0bdcebe71be67ec6348a",
+    "ppr_r_hub0_dev_v1": "e2a70636376d8ffa71a2d3c6d55a3563988ff0d103f580d06c00138c8ead202f",
+    "ppr_rp_dev_v1": "6620cf7f8ae388643a7cfa6b2aaf437022308e666a4fd7b4dd522503b9167132",
+    "ppr_rp_hub0_dev_v1": "2bfadd1653d38b79380e664b4365fba83cbc26b441bc06b7181800a9714b6376",
+    "rrf_dev_v1": "637959cc9303da31f7f5dd8f7e35c8b768be4bf512687d5f2e5956bb47a1c6fe",
+    "rrf_rp_dev_v1": "d464f39be21de6594d6dc385348c2aeb05322ef7018cf991951c1bc0a7c314e5",
+    "rrf_rp_hub0_dev_v1": "a52dd2f576ebcfc1c1296b1bc6e1e5afbbabd8a51fe0403e102ff27ab6743008"
   },
-  "pairs": 3152,
-  "new_pairs": 122,
+  "pairs": 3888,
+  "new_pairs": 475,
   "queries": 48,
   "pairs_per_query": {
     "min": 25,
-    "max": 115
+    "max": 143
   },
   "pairs_by_query_language": {
-    "en": 2335,
-    "hi": 412,
-    "kn": 405
+    "en": 2963,
+    "hi": 478,
+    "kn": 447
   },
-  "pool_sha256": "443bdccbd40939769c0044f64407741ad2ae7b51d617e26850602c32e117d691"
+  "pool_sha256": "afe9044dbd0dd9ed419b38e33c21ddbf4ab483988b0ff7dbb8b0e36fdfc77a81"
 }

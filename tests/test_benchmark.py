@@ -90,3 +90,16 @@ def test_type_coverage_counts_distinct_known_types_in_the_top_ten():
     assert coverage(["a", "b"], types) == 1 / 6
     assert coverage(["a", "c", "d", "e"], types) == 3 / 6  # an unknown type does not count
     assert coverage(["x"] * 3 + ["a"], types, k=3) == 0.0  # only the first k
+
+
+def test_unjudged_count_uses_the_tie_order_trec_eval_scores():
+    import ir_measures
+    from ir_measures import P, Qrel, ScoredDoc
+
+    from src.benchmark.evaluate import unjudged_in_top10
+
+    # Eleven documents tie; trec_eval keeps the ten with the highest ids, so d00 is the one left out.
+    run = [ScoredDoc("q", f"d{i:02d}", 1.0) for i in range(11)]
+    qrels = [Qrel("q", f"d{i:02d}", 1) for i in range(1, 11)]
+    assert ir_measures.calc_aggregate([P @ 10], qrels, run)[P @ 10] == 1.0
+    assert unjudged_in_top10(qrels, run, ["q"]) == 0

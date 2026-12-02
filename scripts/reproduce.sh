@@ -41,10 +41,20 @@ if [ -f results/judging/dev_judgements_v1.jsonl ]; then
   run src.benchmark.judging qrels --split dev
   labelled() { [ -f "$1" ] && uv run python -c "import csv,sys; sys.exit(0 if all(r['label'].strip() for r in csv.DictReader(open('$1', encoding='utf-8-sig'))) else 1)"; }
   if labelled data/judging/dev_pilot_sheet_v1.csv; then run src.benchmark.judging agreement --split dev; else skip "pilot agreement: the pilot sheet is not fully labelled"; fi
-  runs=$(ls results/retrieval/runs/*_dev_v1.trec)
+  if labelled data/judging/dev_pilot_sheet_v2.csv; then run src.benchmark.judging agreement --split dev --sheet v2; else skip "pilot agreement: the second pass is not fully labelled"; fi
+  # Translated runs cover only the Hindi and Kannada dev queries, so they are scored on those queries alone,
+  # beside the same systems on the original queries; every other run is scored on all dev queries.
+  runs=$(ls results/retrieval/runs/*_dev_v1.trec | grep -v _translate_)
   # shellcheck disable=SC2086
   run src.benchmark.evaluate --name dev_v1 --split dev --qrels data/qrels/dev_v1.qrels --queries data/queries/dev_v1.tsv \
     --runs $runs --baseline bm25_dev_v1 --groups data/queries/dev_v1_groups.tsv
+  translated=$(ls results/retrieval/runs/*_translate_dev_v1.trec 2>/dev/null || true)
+  if [ -n "$translated" ]; then
+    originals=$(for f in $translated; do echo "${f/_translate_dev_v1/_dev_v1}"; done)
+    # shellcheck disable=SC2086
+    run src.benchmark.evaluate --name dev_translate_v1 --split dev --qrels data/qrels/dev_v1.qrels \
+      --queries data/queries/translate_dev_v1.tsv --runs $translated $originals --baseline bm25_dev_v1
+  fi
   # shellcheck disable=SC2086
   run src.benchmark.type_coverage --runs $runs
 else

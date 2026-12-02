@@ -1,0 +1,5 @@
+qid,field,source,reason,decided_by
+Q121843253,coordinate,wikidata_latitude+enwiki_longitude,"Kali Masjid, Bidar: Wikidata's longitude has its sign flipped (-77.5) and English Wikipedia's latitude lacks its first digit (7.9); together they fall in Bidar, as Wikidata's description says",author 2026-12-02
+Q6127159,coordinate,enwiki,"Jama Masjid, Kanchipuram: Wikidata's point is in Iran; the English Wikipedia article's point is in Kanchipuram",author 2026-12-02
+Q19605756,coordinate,none,"Sri Muthumariamman Temple, Pudukkottai: Wikidata and English Wikipedia both place it in Liverpool; no source has the right point, so it stays in the corpus and is not drawn",author 2026-12-02
+Q752091,label_kn,none,"Konark Sun Temple: the Kannada label on Wikidata is the Kalka-Shimla Railway's; no Kannada Wikipedia article gives a right one, so the label is dropped",author 2026-12-02

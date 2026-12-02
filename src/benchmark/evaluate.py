@@ -103,7 +103,9 @@ def unjudged_in_top10(qrels: list, run: list, query_ids: list[str]) -> int:
         ranked[d.query_id].append(d)
     total = 0
     for q in query_ids:
-        top = sorted(ranked[q], key=lambda d: (-d.score, d.doc_id))[:10]  # trec_eval's order: score, then id
+        # trec_eval's order: score, then document id, both highest first (checked against pytrec_eval 2 Dec 2026;
+        # the earlier ascending id order miscounted runs with ties at the cut).
+        top = sorted(ranked[q], key=lambda d: (d.score, d.doc_id), reverse=True)[:10]
         total += sum(1 for d in top if (q, d.doc_id) not in judged)
     return total
 

@@ -2,7 +2,7 @@
 
 Gathers what the checkpoint asks for from the files that produce it, and writes nothing by hand: the snapshot and
 its checksum, the data card, the graph statistics, the benchmark queries and split, the judge's pilot agreement,
-the baselines on the 40 dev queries, and the coverage audit's progress. A part whose file does not exist yet is
+the baselines on the dev queries, and the coverage audit's progress. A part whose file does not exist yet is
 listed as not available, with the file it waits for; no number is filled in. The test split stays sealed.
 
 Usage:
@@ -23,8 +23,12 @@ SOURCES = {
     "graph": ROOT / "results/graph/core_v1.json",
     "queries": ROOT / "results/queries/split_v1.json",
     "pool": ROOT / "results/judging/dev_pool_v1.json",
-    "judge_pilot": ROOT / "results/judging/dev_pilot_agreement_v1.json",
+    # The author's blind second pass decided the judge (decision 0022, addendum of 2 Dec 2026); the first pass is
+    # shown beside it.
+    "judge_pilot": ROOT / "results/judging/dev_pilot_agreement_v2.json",
+    "judge_pilot_first": ROOT / "results/judging/dev_pilot_agreement_v1.json",
     "baselines": ROOT / "results/benchmark/dev_v1/summary.json",
+    "baselines_translated": ROOT / "results/benchmark/dev_translate_v1/summary.json",
     "coverage_audit": ROOT / "results/coverage_audit/coverage_v1.json",
     "coverage_recheck": ROOT / "results/coverage_audit/recheck_v1.json",
     "translation_adequacy": ROOT / "results/queries/translation_adequacy_v1.json",
@@ -137,14 +141,25 @@ def markdown(r: dict) -> str:
             *[f"| {k} | {v['n']} | {v.get('weighted_kappa_linear', '')} |" for k, v in j["by_query_language"].items()],
             "",
         ]
+        if j.get("sheet"):
+            out += [f"Author's labels: `data/judging/{j['sheet']}`.", ""]
+        retest = j.get("author_first_pass_against_this_pass")
+        first = r.get("judge_pilot_first")
+        if retest and first:
+            out += [
+                f"The author's first pass on the same pairs agreed with the judge at weighted kappa "
+                f"{first['overall']['weighted_kappa_linear']} and with the second pass at "
+                f"{retest['weighted_kappa_linear']}; it is kept and disclosed (decision 0022, addendum of 2 Dec).",
+                "",
+            ]
     else:
         out += waiting(r, "judge_pilot")
     if r["pool"]:
         p = r["pool"]
         out += [f"Dev pool: {p['pairs']} pairs from {len(p['runs'])} runs at depth {p['depth']}.", ""]
 
-    out += ["## Baselines on the 40 dev queries", ""]
     b = r["baselines"]
+    out += ["## Baselines on the dev queries", ""]
     if b:
         primary = b["settings"]["primary"]
         out += [
@@ -160,6 +175,21 @@ def markdown(r: dict) -> str:
                 f"| {name} | {v['mean']:.3f} [{v['ci95'][0]:.3f}, {v['ci95'][1]:.3f}] | {sys['unjudged_in_top10']} |"
             )
         out.append("")
+        t = r.get("baselines_translated")
+        if t:
+            # Translated runs exist only for the Hindi and Kannada dev queries, so they are scored on those alone,
+            # beside the same systems on the original queries.
+            out += [
+                f"Translate-then-search (decision 0019), scored on the {t['queries_scored']} Hindi and Kannada dev "
+                f"queries with a relevant document; `results/benchmark/dev_translate_v1/summary.md` has every measure.",
+                "",
+                f"| System | {primary} |",
+                "| --- | --- |",
+            ]
+            for name, sys in t["systems"].items():
+                v = sys["measures"][primary]
+                out.append(f"| {name} | {v['mean']:.3f} [{v['ci95'][0]:.3f}, {v['ci95'][1]:.3f}] |")
+            out.append("")
     else:
         out += waiting(r, "baselines")
 

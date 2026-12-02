@@ -1,0 +1,738 @@
+{
+  "name": "dev_translate_v1",
+  "split": "dev",
+  "built": "2026-12-02",
+  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/dev_v1.qrels",
+      "sha256": "4c4ad549f294b2617563cfaae4bac6d68ee36275c88c0bc92538616844a78e2f"
+    },
+    "queries": {
+      "file": "data/queries/translate_dev_v1.tsv",
+      "sha256": "92d4ba283464f33f46658c38b15f06b8a7f937b535205950ab6645c681b5d4d1"
+    }
+  },
+  "queries_scored": 8,
+  "queries_without_relevant_judgement": [
+    "q178",
+    "q199"
+  ],
+  "systems": {
+    "bge_m3_all_translate_dev_v1": {
+      "file": "results/retrieval/runs/bge_m3_all_translate_dev_v1.trec",
+      "sha256": "854a0bcb0d1bf2cb7b4b710777b20570df10997d2447014d4e9957ab61872fcd",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5995849774223823,
+          "ci95": [
+            0.413316167500551,
+            0.740566307569281
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.30000000000000004,
+          "ci95": [
+            0.15000000000000002,
+            0.5249999999999999
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.33841559826361123,
+          "ci95": [
+            0.15013227513227512,
+            0.5643814886348061
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.5740740740740741,
+          "ci95": [
+            0.3194444444444444,
+            0.8310185185185185
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.5916666666666667,
+          "ci95": [
+            0.2916666666666667,
+            0.9
+          ]
+        },
+        "Judged@10": {
+          "mean": 0.9875,
+          "ci95": [
+            0.9624999999999999,
+            1.0
+          ]
+        }
+      }
+    },
+    "bm25_rm3_translate_dev_v1": {
+      "file": "results/retrieval/runs/bm25_rm3_translate_dev_v1.trec",
+      "sha256": "8c50134c6d1199c51bfdba0c2a8ac054042a7f37d4517602cc26402dac6bdae2",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5807610681869442,
+          "ci95": [
+            0.434981135212209,
+            0.7063085097343944
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.25,
+          "ci95": [
+            0.1,
+            0.4256249999999909
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.27413889071612263,
+          "ci95": [
+            0.08271973233148272,
+            0.5174818033273916
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.5810185185185185,
+          "ci95": [
+            0.3310185185185185,
+            0.8333333333333333
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.46875,
+          "ci95": [
+            0.15625,
+            0.78125
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "bm25_translate_dev_v1": {
+      "file": "results/retrieval/runs/bm25_translate_dev_v1.trec",
+      "sha256": "16c4263403fa7c305862a5c00f28829e4673cc746900d117585e1ca1e22588c4",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5601983058520086,
+          "ci95": [
+            0.43139241303771353,
+            0.6660941339218712
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.25,
+          "ci95": [
+            0.07500000000000001,
+            0.47500000000000003
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.26249235703844787,
+          "ci95": [
+            0.08559077468295632,
+            0.5011723365572167
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.5949074074074074,
+          "ci95": [
+            0.34490740740740744,
+            0.8333333333333333
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.44791666666666663,
+          "ci95": [
+            0.15625,
+            0.78125
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "e5_large_translate_dev_v1": {
+      "file": "results/retrieval/runs/e5_large_translate_dev_v1.trec",
+      "sha256": "7904b5bc7634057f34854f305ab73c14fbf6ec3245cf0e4b469636958ec34958",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.4609420602975978,
+          "ci95": [
+            0.3160588629354991,
+            0.5797250576722636
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.2,
+          "ci95": [
+            0.05,
+            0.4
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.26730339965730676,
+          "ci95": [
+            0.06767464104506282,
+            0.5229965733356505
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.4988425925925926,
+          "ci95": [
+            0.2361111111111111,
+            0.7673611111111112
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.5178571428571428,
+          "ci95": [
+            0.1607142857142857,
+            0.875
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "minilm_l12_multi_translate_dev_v1": {
+      "file": "results/retrieval/runs/minilm_l12_multi_translate_dev_v1.trec",
+      "sha256": "4cd7973884c657d7e7eba4995a0ae048fb4f10e7b2ed2a7752c98a9a2dc1bc5d",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.516583524579768,
+          "ci95": [
+            0.37315048893654723,
+            0.6479254669375349
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.25,
+          "ci95": [
+            0.07500000000000001,
+            0.47500000000000003
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.29858612595866557,
+          "ci95": [
+            0.10700738391434383,
+            0.5392629337188066
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.5289351851851852,
+          "ci95": [
+            0.2777777777777778,
+            0.7754629629629629
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.5734126984126984,
+          "ci95": [
+            0.2618055555555564,
+            0.8888888888888888
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "minilm_l6_translate_dev_v1": {
+      "file": "results/retrieval/runs/minilm_l6_translate_dev_v1.trec",
+      "sha256": "6709ef4bb6f1bc89bd4f4ff8c834def690786088c95c008baf9731a2000f13cf",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.40995751311062345,
+          "ci95": [
+            0.3348556772486518,
+            0.48489573679136816
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.15000000000000002,
+          "ci95": [
+            0.05,
+            0.25
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.22105909342168206,
+          "ci95": [
+            0.0524390156853588,
+            0.4674325502118055
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.41898148148148145,
+          "ci95": [
+            0.17824074074074076,
+            0.6875
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4625,
+          "ci95": [
+            0.15,
+            0.775
+          ]
+        },
+        "Judged@10": {
+          "mean": 0.9875,
+          "ci95": [
+            0.9624999999999999,
+            1.0
+          ]
+        }
+      }
+    },
+    "bge_m3_all_dev_v1": {
+      "file": "results/retrieval/runs/bge_m3_all_dev_v1.trec",
+      "sha256": "bf61f7d3cb4ba1dcc9f4f0fb45c2b40b3ee2fae72c59979d4a404766326ed4e5",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.507574285837003,
+          "ci95": [
+            0.2788747899160006,
+            0.7240251677134995
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.3,
+          "ci95": [
+            0.1,
+            0.5249999999999999
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.31576670901582626,
+          "ci95": [
+            0.09444762800468609,
+            0.5662131804307019
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.6527777777777778,
+          "ci95": [
+            0.38888888888888884,
+            0.9166666666666666
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.47916666666666663,
+          "ci95": [
+            0.16666666666666666,
+            0.7916666666666666
+          ]
+        },
+        "Judged@10": {
+          "mean": 0.9375,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        }
+      }
+    },
+    "bm25_rm3_dev_v1": {
+      "file": "results/retrieval/runs/bm25_rm3_dev_v1.trec",
+      "sha256": "999222874af25cb9471fc04a6a3ebb52a8c24bd73a82ba9ca94e0959fb4e43bf",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.3952498164531695,
+          "ci95": [
+            0.22046200955500744,
+            0.5723475971623246
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.2,
+          "ci95": [
+            0.05,
+            0.375
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.1487355861526808,
+          "ci95": [
+            0.026797035182918552,
+            0.293404104953018
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.3125,
+          "ci95": [
+            0.1111111111111111,
+            0.5486111111111112
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4375,
+          "ci95": [
+            0.125,
+            0.75
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "bm25_dev_v1": {
+      "file": "results/retrieval/runs/bm25_dev_v1.trec",
+      "sha256": "9cdb368b46e29dc7e4457daecb4fb363c8e2c66882309790665b05a59ee52444",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.45369909987568063,
+          "ci95": [
+            0.2542510824887945,
+            0.6505212769266416
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.275,
+          "ci95": [
+            0.05,
+            0.525
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.18132770954787225,
+          "ci95": [
+            0.04126656374320388,
+            0.359610312361725
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.3125,
+          "ci95": [
+            0.1111111111111111,
+            0.5486111111111112
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4375,
+          "ci95": [
+            0.125,
+            0.75
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "e5_large_dev_v1": {
+      "file": "results/retrieval/runs/e5_large_dev_v1.trec",
+      "sha256": "d583c3912239c6c4d22b60598fe56f6acea8fe909066d4289e366149dcbf28b1",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.4652039121370103,
+          "ci95": [
+            0.30041976322313235,
+            0.6366025532755176
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.325,
+          "ci95": [
+            0.125,
+            0.575
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.2459241982026949,
+          "ci95": [
+            0.06757435224979566,
+            0.4928206525871691
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.615162037037037,
+          "ci95": [
+            0.3611111111111111,
+            0.8402777777777778
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.44166666666666665,
+          "ci95": [
+            0.15,
+            0.775
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "minilm_l12_multi_dev_v1": {
+      "file": "results/retrieval/runs/minilm_l12_multi_dev_v1.trec",
+      "sha256": "b15ab14d73ebcad2893db012cf931b58d44a9d16b9019a9791ba0c56bd985c58",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.2847106429649611,
+          "ci95": [
+            0.1018336541713116,
+            0.4934376304302104
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.175,
+          "ci95": [
+            0.025,
+            0.42500000000000004
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.07798496312034119,
+          "ci95": [
+            0.02201293829962315,
+            0.14835442710764005
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.3292824074074074,
+          "ci95": [
+            0.11053240740740741,
+            0.5844907407407407
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.20555555555555555,
+          "ci95": [
+            0.027777777777777776,
+            0.4527777777777778
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "minilm_l6_dev_v1": {
+      "file": "results/retrieval/runs/minilm_l6_dev_v1.trec",
+      "sha256": "774229251f4320b05ecde32c61ba5570307f1eef7df269b63f46ebeb672c590e",
+      "queries_answered": 8,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.11797734983308472,
+          "ci95": [
+            0.04430911880941247,
+            0.19576431115220613
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.004876255916135098,
+          "ci95": [
+            0.0007330246913580247,
+            0.010426886037970994
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.06365740740740741,
+          "ci95": [
+            0.013888888888888888,
+            0.13078703703703703
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.013888888888888888,
+          "ci95": [
+            0.0,
+            0.041666666666666664
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "bge_m3_all_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.14588587754670168,
+      "p": 0.421875,
+      "p_holm": 1.0
+    },
+    {
+      "system": "bm25_rm3_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.12706196831126354,
+      "p": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "system": "bm25_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.10649920597632799,
+      "p": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "system": "e5_large_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.007242960421917188,
+      "p": 0.9609375,
+      "p_holm": 1.0
+    },
+    {
+      "system": "minilm_l12_multi_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.06288442470408734,
+      "p": 0.6953125,
+      "p_holm": 1.0
+    },
+    {
+      "system": "minilm_l6_translate_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": -0.0437415867650572,
+      "p": 0.75,
+      "p_holm": 1.0
+    },
+    {
+      "system": "bge_m3_all_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.05387518596132243,
+      "p": 0.671875,
+      "p_holm": 1.0
+    },
+    {
+      "system": "bm25_rm3_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": -0.058449283422511183,
+      "p": 0.0625,
+      "p_holm": 0.625
+    },
+    {
+      "system": "e5_large_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": 0.011504812261329739,
+      "p": 0.8984375,
+      "p_holm": 1.0
+    },
+    {
+      "system": "minilm_l12_multi_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": -0.1689884569107195,
+      "p": 0.28125,
+      "p_holm": 1.0
+    },
+    {
+      "system": "minilm_l6_dev_v1",
+      "baseline": "bm25_dev_v1",
+      "measure": "nDCG@10",
+      "difference": -0.33572175004259586,
+      "p": 0.0234375,
+      "p_holm": 0.2578125
+    }
+  ],
+  "groups": {}
+}
