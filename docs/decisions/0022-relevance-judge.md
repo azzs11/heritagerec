@@ -145,3 +145,10 @@ The author chose a blind second pass over the same 100 pairs before any other ju
 - If the second pass agrees with the judge at about 0.4 or above, Gemma 4 31B stays the judge and the full pool
   is judged. If it does not, the paid fallback of the benchmark rules is chosen by an options comparison and run
   on the same pilot pairs, as above.
+- Result (`results/judging/dev_pilot_agreement_v2.md`): the judge agrees with the second pass above the 0.4
+  threshold, and the author's two passes agree poorly with each other, which supports the misplaced-label
+  reading of the first pass. Gemma 4 31B stays the judge; the full dev pool is judged with it. Both pilot
+  reports stay in the repository and both are disclosed.
+- The spreadsheet export turned one pair id (`793398608e41`, *Jaoli State*) into `7.93E+49` in both passes. In
+  the second pass it was put back by matching the row's query and title to the pool, where exactly one pair
+  fits; the label was not touched. The row check now refuses any id that is not in the pool.
