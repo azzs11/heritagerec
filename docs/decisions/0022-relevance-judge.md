@@ -97,3 +97,51 @@ is the strongest candidate that does.
   attached earlier output, skipping pairs already judged.
 - Judging in rounds needs no change: `judging pool` keeps stable pair ids, so pooling later runs (dense, reranker)
   adds only new pairs, and the notebook judges only those.
+
+## Where the judge runs (addendum, 1 Dec 2026)
+
+Kaggle's T4 x2 queue held GPU work for days, so the author chose to run the judge through a hosted API before
+any label existed, which keeps every label from one setup:
+
+- Same open-weight model (Gemma 4 31B, instruction-tuned), same fixed prompt and prompt version, same record
+  format; `src/benchmark/judge_api.py` calls it through OpenRouter, pinned to one provider (Parasail, fp8
+  weights) with fallbacks to other providers off. Each judgement saves the provider OpenRouter reports, and a
+  run stops if it differs from the pin. Chosen from OpenRouter's endpoint list on 1 Dec 2026: fp8 rather than
+  the notebook's 4-bit, the lowest fp8 price, full recent uptime.
+- Temperature 0 and thinking off; a hosted server does not promise bit-for-bit repeatable output, so the saved
+  judgements, not a rerun, are the labels. The served weights' Hugging Face revision is not exposed by the API;
+  the provider and date are recorded instead.
+- Paid (prepaid OpenRouter credit, within the author's budget); this is the same open-weight judge, not the
+  closed-model fallback of the benchmark rules, which still applies only if weighted kappa with the author's
+  labels is below about 0.4. Pilot pairs are judged first and the agreement is checked before the rest.
+- The notebook stays as the free way to rerun the judge on a GPU.
+- The first pilot attempt through the API kept the notebook's limit of 160 new tokens; the judge writes its steps
+  before the score line, so most answers were cut off before it. That attempt is kept, unused, in
+  `results/judging/discarded/`; the limit is now 512 in both the API script and the notebook.
+- With 512, every pilot answer had a score line, and the agreement with the author's labels
+  (`results/judging/dev_pilot_agreement_v1.md`) is far below the 0.4 threshold of the benchmark rules. The full
+  pool was not judged. The fallback of the rules applies: the next judge is chosen and checked on the same pilot
+  pairs before any further pair is judged, and both runs are reported.
+
+## The author's second pilot pass (addendum, 2 Dec 2026)
+
+Before choosing another judge, the failed pilot was checked. The labels sit on the right pairs (the sheet's pair
+ids, queries and titles match the pool, and the restored labels match the author's downloaded copy row for row),
+and each row's text matches its title. The judge's label counts are close to the author's, yet agreement is at
+chance, and the judge's one-sentence reasons hold up on the pairs where the two differ most. Several of the
+first-pass labels do not fit the pair they sit on, for example the Kannada query "ಯಕ್ಷಗಾನ" against the
+*Yakshagana* article (0), or "Rulers, dynasties and patrons of East India 1200-1550 CE" against *Mehrauli
+Archaeological Park* (3). No shift of the label column fits better. The likeliest cause is that the labels were
+entered against another row order in the spreadsheet; this cannot be proved from the file.
+
+The author chose a blind second pass over the same 100 pairs before any other judge is paid for:
+
+- `judging relabel` writes `data/judging/dev_pilot_sheet_v2.csv`: the same pairs, taken fresh from the pool, in
+  a new random order (seed 20261202), with no labels. The first pass stays as it is and is never edited.
+- `judging agreement --sheet v2` reports the judge against the second pass and the author's first pass against
+  the second; both passes and both reports are kept and disclosed.
+- Every sheet is now checked on read: each row must still show its pair's query and title, so a sheet sorted
+  in only some columns is refused instead of scored.
+- If the second pass agrees with the judge at about 0.4 or above, Gemma 4 31B stays the judge and the full pool
+  is judged. If it does not, the paid fallback of the benchmark rules is chosen by an options comparison and run
+  on the same pilot pairs, as above.

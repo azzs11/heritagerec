@@ -1,0 +1,138 @@
+{
+  "generated": "2026-12-01T17:15:06Z",
+  "commit": "b01139fb18fca713b45dc22b2e01016cc0ce01e1",
+  "judge": {
+    "model": "google/gemma-4-31b-it",
+    "revision": null,
+    "prompt_version": "v1",
+    "prompt_sha256": "adff380c33905c7c953eb4a78265595d603805b1595548dd04f961a458c29858"
+  },
+  "overall": {
+    "n": 100,
+    "weighted_kappa_linear": -0.027,
+    "raw_agreement": 0.43,
+    "confusion_author_by_judge": [
+      [
+        35,
+        20,
+        4,
+        1
+      ],
+      [
+        18,
+        6,
+        4,
+        1
+      ],
+      [
+        6,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "by_query_language": {
+    "en": {
+      "n": 50,
+      "weighted_kappa_linear": -0.227,
+      "raw_agreement": 0.4,
+      "confusion_author_by_judge": [
+        [
+          17,
+          12,
+          1,
+          0
+        ],
+        [
+          11,
+          3,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "hi": {
+      "n": 25,
+      "weighted_kappa_linear": 0.142,
+      "raw_agreement": 0.52,
+      "confusion_author_by_judge": [
+        [
+          11,
+          4,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "kn": {
+      "n": 25,
+      "weighted_kappa_linear": 0.107,
+      "raw_agreement": 0.4,
+      "confusion_author_by_judge": [
+        [
+          7,
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "pairs_without_a_judge_label": [],
+  "fallback_rule": "below about 0.4 weighted kappa, the paid-API judge runs too and both are reported"
+}

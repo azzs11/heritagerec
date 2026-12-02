@@ -1,0 +1,216 @@
+{
+  "model": "e5_large",
+  "repo": "intfloat/multilingual-e5-large",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "max_length": 512,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "batch_size": 64,
+  "library": "sentence-transformers",
+  "dtype": "float16",
+  "dim": 1024,
+  "built": "2026-12-01",
+  "commit": "2f97c8ccf85a297df9905743680b5f9bba5d502c",
+  "device": "Apple M5 GPU (MPS)",
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "6.2.0",
+    "FlagEmbedding": null,
+    "faiss-cpu": "1.15.1"
+  },
+  "passages_sha256": "c78cbdcdd93e8327c9eb0c9b1e1f67c961f2fde10b289f360bcec7eba2e70ad2",
+  "passages": 282274,
+  "passages_by_language": {
+    "en": 265748,
+    "hi": 10825,
+    "kn": 5701
+  },
+  "truncated_by_language": {
+    "en": 168,
+    "hi": 50,
+    "kn": 102
+  },
+  "truncated_share_by_language": {
+    "en": 0.0006,
+    "hi": 0.0046,
+    "kn": 0.0179
+  },
+  "encode_seconds": 9159.7,
+  "chunks": [
+    {
+      "file": "chunk_00000.npy",
+      "start": 0,
+      "end": 10000,
+      "sha256": "5822b920e7a8d496f443d36ab76b2fa9eccef8d633ff5a74f640ba5923023d25"
+    },
+    {
+      "file": "chunk_00001.npy",
+      "start": 10000,
+      "end": 20000,
+      "sha256": "07b26863c73abde6683540846cfa50ddb978fb684abe857ad5baabb5f57705a3"
+    },
+    {
+      "file": "chunk_00002.npy",
+      "start": 20000,
+      "end": 30000,
+      "sha256": "7b8327896e3e577987294c5e2292b2cb7041526824405732f3f90297938b979d"
+    },
+    {
+      "file": "chunk_00003.npy",
+      "start": 30000,
+      "end": 40000,
+      "sha256": "bb8b5ac8c16fd836fd9da4c6e24d6f25eb184440dbaf24acc2b8a22666e712f7"
+    },
+    {
+      "file": "chunk_00004.npy",
+      "start": 40000,
+      "end": 50000,
+      "sha256": "97a806e8234d204002bdcd16773d04363709856aca162c7b556655ef16380dc7"
+    },
+    {
+      "file": "chunk_00005.npy",
+      "start": 50000,
+      "end": 60000,
+      "sha256": "2a853d440f5f3057c4675b40814781dce2c181a8893533bc42e328c7ea771d5b"
+    },
+    {
+      "file": "chunk_00006.npy",
+      "start": 60000,
+      "end": 70000,
+      "sha256": "db426e3d4c952f7b1fdded14107fe358a397b9fc40bf0f9662aed4de483a01a8"
+    },
+    {
+      "file": "chunk_00007.npy",
+      "start": 70000,
+      "end": 80000,
+      "sha256": "d2b703be85cebfc7efb9bc4ee31aebafe28232e221549ece584590e4ab9738a0"
+    },
+    {
+      "file": "chunk_00008.npy",
+      "start": 80000,
+      "end": 90000,
+      "sha256": "d6090ef6bc86c692173e2b1e1e772a057cc34e79968044dfb8f8fa0b5cdeb00b"
+    },
+    {
+      "file": "chunk_00009.npy",
+      "start": 90000,
+      "end": 100000,
+      "sha256": "830a6c22408a6dc36cf551bd77b9c1d5efa51ca49c4fc6a6316a02d047ce0afd"
+    },
+    {
+      "file": "chunk_00010.npy",
+      "start": 100000,
+      "end": 110000,
+      "sha256": "60fcdfc806857f34987cb361366a103ee564abe855bd710c55dd658fd17360bf"
+    },
+    {
+      "file": "chunk_00011.npy",
+      "start": 110000,
+      "end": 120000,
+      "sha256": "c7a539180139bb03cf47c97bdb0040ad147e21d6c91fcafbe511c890eaab9c6f"
+    },
+    {
+      "file": "chunk_00012.npy",
+      "start": 120000,
+      "end": 130000,
+      "sha256": "b70ad89d52c4eb763d63de0ea2c4d91db73ca3c23ee52da6c03576a55cffa4c6"
+    },
+    {
+      "file": "chunk_00013.npy",
+      "start": 130000,
+      "end": 140000,
+      "sha256": "35cc28ca9c04d2e03c774804edb693856b05f069d25a2eaf726cb03172fa2bd6"
+    },
+    {
+      "file": "chunk_00014.npy",
+      "start": 140000,
+      "end": 150000,
+      "sha256": "eeea05a5739d43ef52fba3bfcfa1505c035b9ac5c972d469ce9272ca89537225"
+    },
+    {
+      "file": "chunk_00015.npy",
+      "start": 150000,
+      "end": 160000,
+      "sha256": "4c2d8853fff471a5a2d06d28bb52fdb255ec054f06bf881f228a1b76cbbf13ff"
+    },
+    {
+      "file": "chunk_00016.npy",
+      "start": 160000,
+      "end": 170000,
+      "sha256": "124bbcda152d7e7c56f75fa4fbabe9acedc82f01ea393d720d3c3269dc58d2d9"
+    },
+    {
+      "file": "chunk_00017.npy",
+      "start": 170000,
+      "end": 180000,
+      "sha256": "0f2ea4410eda4086385ca71275b9c772b93ea8b6a09222ab80b2bddbee8c2658"
+    },
+    {
+      "file": "chunk_00018.npy",
+      "start": 180000,
+      "end": 190000,
+      "sha256": "91a4ffd1192c0c3510df1d6b8b9e8829863e3b2a50b03a60913a9b03c0302955"
+    },
+    {
+      "file": "chunk_00019.npy",
+      "start": 190000,
+      "end": 200000,
+      "sha256": "50e0db7301b7ccb7743fb831304becc29e8f6425e9c877848f61ac2d93462981"
+    },
+    {
+      "file": "chunk_00020.npy",
+      "start": 200000,
+      "end": 210000,
+      "sha256": "e9a0ab9d8bfdca874eaae32db8510a7127c9c9785789cad35056cd90f8aed86f"
+    },
+    {
+      "file": "chunk_00021.npy",
+      "start": 210000,
+      "end": 220000,
+      "sha256": "13b94f6b39dfb64f0975368f3cfae99308632cf47c8acd34ab4091f6c43e9e12"
+    },
+    {
+      "file": "chunk_00022.npy",
+      "start": 220000,
+      "end": 230000,
+      "sha256": "abadd087f40aa23c299c9d6b9839968251ca8ad598e37849d873a89f79a86c72"
+    },
+    {
+      "file": "chunk_00023.npy",
+      "start": 230000,
+      "end": 240000,
+      "sha256": "00edb883d37de373c382f0ee3a16eac24fc7a51ec2bc365088a32b02df88de7a"
+    },
+    {
+      "file": "chunk_00024.npy",
+      "start": 240000,
+      "end": 250000,
+      "sha256": "67f14847b335d581b541c5df8a4af232ad1ade848a488fa4576b18eb89cc3343"
+    },
+    {
+      "file": "chunk_00025.npy",
+      "start": 250000,
+      "end": 260000,
+      "sha256": "8d6bf9dd367327152f63e8293e41945fbd6070bddf16f62661e8a33e74632e42"
+    },
+    {
+      "file": "chunk_00026.npy",
+      "start": 260000,
+      "end": 270000,
+      "sha256": "61ae7daedbc49282c099fa3b6bead312ddb5bb47d4c6302bef9742024efb8df7"
+    },
+    {
+      "file": "chunk_00027.npy",
+      "start": 270000,
+      "end": 280000,
+      "sha256": "5a86008166cab87f92b0ead87033d65a5b4cb72c0599064c0e8d7ef9e3771919"
+    },
+    {
+      "file": "chunk_00028.npy",
+      "start": 280000,
+      "end": 282274,
+      "sha256": "299f3a65f2a5413cf84e277595e1417fd09090ed5e4ceea3e884cb2a4636179a"
+    }
+  ]
+}

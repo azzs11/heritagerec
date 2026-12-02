@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-01T16:35:47Z",
+  "commit": "b01139fb18fca713b45dc22b2e01016cc0ce01e1",
+  "settings": {
+    "depth": 100,
+    "simrank_c": 0.8,
+    "simrank_iterations": 5,
+    "seed_documents": 25,
+    "families": {
+      "place": [
+        "P131",
+        "P276"
+      ],
+      "site": [
+        "P361",
+        "P527"
+      ],
+      "style": [
+        "P135",
+        "P149"
+      ],
+      "tradition": [
+        "P136"
+      ],
+      "dynasty": [
+        "P112",
+        "P1365",
+        "P1366",
+        "P170",
+        "P36",
+        "P53",
+        "P84",
+        "P88"
+      ],
+      "period": [
+        "in_period"
+      ]
+    }
+  },
+  "inputs": {
+    "data/queries/dev_v1_seeds.tsv": "12afecf8de49ad6b36822af8a4bff02d3309774b404c94f97636357411effb97",
+    "results/retrieval/runs/rrf_dev_v1.trec": "637959cc9303da31f7f5dd8f7e35c8b768be4bf512687d5f2e5956bb47a1c6fe"
+  },
+  "queries": 48,
+  "queries_with_seeds": 41,
+  "pairs": 4800
+}

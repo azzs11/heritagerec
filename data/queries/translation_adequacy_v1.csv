@@ -19,6 +19,10 @@ q177,hi,"1800 से 1947 तक मध्य भारत के किलो�
 q178,hi,"पूर्वोत्तर भारत में वस्त्र, शिल्प और सजावटी कलाओं की जीवित परंपराओं का ऐतिहासिक-सांस्कृतिक संदर्भ, तकनीकें, और समकालीन प्रासंगिकता","The Historical-Cultural Context, Techniques, and Contemporary Relevance of Living Traditions of Textiles, Crafts, and Decorative Arts in Northeast India",yes,
 q179,hi,"600 से 1200 ईस्वी के भारतीय चित्रकला और पांडुलिपियों की शैली, विषय और संग्रहालय सूची","Style, themes, and museum catalogues of Indian painting and manuscripts from 600 to 1200 CE.",yes,
 q180,hi,"1200 से 1550 ईस्वी के पूर्वी भारत के मंदिरों और धार्मिक वास्तुकला का पारंपरिक कला रूपों, तकनीकों, प्रतीकों और सांस्कृतिक महत्व पर प्रभाव","The influence of Eastern India's temples and religious architecture from 1200 to 1550 CE on traditional art forms, techniques, symbols, and cultural significance.",yes,
+t007,hi,"सेंट मैरी चर्च, अंगमाली","St. Mary's Church, Angamaly",,
+t033,hi,डोखोना,Dokhona,,
+t034,hi,सेंट जॉर्ज सीएसआई चर्च पल्लीक्कुनु,St. George CSI Church Pallikkunnu,,
+t035,hi,"सेंट जॉर्ज ऑर्थोडॉक्स चर्च, चुंगाथारा का ऐतिहासिक महत्व और वास्तुकला","Historical significance and architecture of St. George Orthodox Church, Chungathara",,
 q181,kn,ಪಶ್ಚಿಮ ಭಾರತದ ಜಾನಪದ ಮತ್ತು ಭಕ್ತಿ ಸಂಗೀತ ಪರಂಪರೆ,Folk and Devotional Music Heritage of Western India,yes,
 q182,kn,ದಕ್ಷಿಣ ಭಾರತ ಶಾಸನಗಳು,The South Indian Laws,no,ಶಾಸನಗಳು (inscriptions) became 'Laws'; wrong meaning
 q183,kn,ಪೂರ್ವ ಭಾರತೀಯ ಬಟ್ಟೆ ಕಲೆ,The Art of East Indian Clothing,no,ಬಟ್ಟೆ ಕಲೆ (textile/cloth art) became 'Clothing'; 'textile' lost
@@ -39,3 +43,7 @@ q197,kn,"19ನೇ ಶತಮಾನದಿಂದ ಮಧ್ಯ-20ನೇ ಶತಮಾ
 q198,kn,"ಭಾರತದ ಸಾಂಪ್ರದಾಯಿಕ ಜವಳಿ, ಕರಕುಶಲ ವಸ್ತುಗಳು ಮತ್ತು ಅಲಂಕಾರಿಕ ಕಲೆಗಳ ಸಾಂಸ್ಕೃತಿಕ ಮಹತ್ವ, ಪ್ರಾದೇಶಿಕ ವ್ಯತ್ಯಾಸಗಳು ಮತ್ತು ಜೀವಂತ ಪರಂಪರೆಗಳ ಬಗ್ಗೆ ವಿವರವಾದ ಮಾಹಿತಿ","Detailed information on the cultural significance, regional variations, and living heritages of India's traditional textiles, handicrafts, and decorative arts",yes,
 q199,kn,"ಮಧ್ಯ ಭಾರತದ ಸಾಂಪ್ರದಾಯಿಕ ಚಿತ್ರಕಲೆ ಅಥವಾ ಹಸ್ತಪ್ರತಿ ಕಲೆಯ ಮೂಲಗಳು, ತಂತ್ರಗಳು ಮತ್ತು ಚಿಹ್ನೆಗಳು, 600 CE ಮೊದಲು","The Origins, Techniques, and Symbols of Traditional Painting or Manuscript Art of Central India, Before 600 CE",yes,
 q200,kn,1550-1800 CE ರವರೆಗಿನ ಉತ್ತರ ಭಾರತದ ಸಂಗೀತ ಪರಂಪರೆ ಮತ್ತು ವಾದ್ಯಗಳು,Musical heritage and instruments of North India up to CE.,no,period 1550-1800 missing ('up to CE')
+t008,kn,ಗಜಾನನ ಮಹಾರಾಜ ದೇವಾಲಯ ಕನ್ಹೋರ್,Gajanan Maharaj Temple Kanhore,,
+t036,kn,"ಅಗರ್ತಲ ಜಗನ್ನಾಥ ಮಂದಿರದ ವಾಸ್ತುಶಿಲ್ಪ ಶೈಲಿ, ಆಚರಣೆಗಳು ಮತ್ತು ಐತಿಹಾಸಿಕ ಮಹತ್ವ","Architectural style, rituals, and historical significance of the Agartala Jagannath Temple",,
+t037,kn,ಗಿರಿಜ್‌ನ ಸೇಂಟ್ ಫ್ರಾನ್ಸಿಸ್ ಕ್ಸೇವಿಯರ್ ಚರ್ಚ್,"St. Francis Xavier Church, Girijan",,
+t038,kn,ನಂಗೂರ್ ವಿಷ್ಣು ದೇವಾಲಯ,Nangur Vishnu Temple,,
