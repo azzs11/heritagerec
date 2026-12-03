@@ -1,0 +1,51 @@
+id,constraint,language,name,entities,english_labels,documents,detail,decision,keep_for,reason
+r001,C3,en,jammu and kashmir,Q1180 Q66278313,Jammu and Kashmir | Jammu and Kashmir,70,,keep,,state and union territory are different entities; a name match cannot tell which a document means
+r002,C3,hi,जम्मू और कश्मीर,Q1180 Q66278313,Jammu and Kashmir | Jammu and Kashmir,70,,keep,,"same pair as r001, Hindi name"
+r003,C3,en,jaipur,Q104153325 Q66485,Jaipur | Jaipur,58,,repair,Q66485,the city is the default meaning of 'Jaipur'; CHECK what Q104153325 is
+r004,C5,,,Q1240096 Q129286,Hyderabad State |,29,P131 Q129286: ['Q8680'],drop,,located-in runs through a colonial polity to the British Empire (outside India); containment edge is wrong
+r005,C5,,,Q4629 Q891827,Surat |,19,P131 Q891827: ['Q129286'],drop,,"Surat is a city, not part of Hyderabad State; the chain goes via a colonial polity outside India"
+r006,C3,kn,ಕೆಂಪು ಕೋಟೆ,Q171857 Q45957,Agra Fort | Red Fort,17,,repair,Q45957,Red Fort (Delhi) is what the Kannada name means; Agra Fort has its own name
+r007,C3,hi,आमेर,Q10396595 Q8197166,Āmer | Amber,16,,repair,Q8197166,Hindi 'आमेर' is Amer/Amber in Rajasthan; CHECK that Q8197166 is that town and Q10396595 is something else
+r008,C5,,,Q66616 Q716890,| Indore State,12,P131 Q716890: ['Q129286'],drop,,Indore State 'located in' a colonial polity that leads outside India; wrong edge
+r009,C3,en,jagannath temple,Q1092289 Q110112392 Q1678260 Q4500786 Q6122158,Jagannath Temple | Jagannath Temple | Jagannath Temple | Jagannath Temple | Jagannath Temple,9,,keep,,"five different temples, all really called Jagannath Temple"
+r010,C3,en,hampi,Q26732 Q48727106,Hampi | Hampi,8,,repair,Q26732,Hampi site is the main sense; CHECK what Q48727106 is
+r011,C3,en,ramnagar fort,Q17085981 Q4492020,Ramnagar Fort | Ramnagar Fort,6,,keep,,different forts that share a name
+r012,C3,hi,जामा मस्जिद,Q233678 Q6127147 Q97945667,"Jama Masjid, Delhi | Jama Masjid | Jama Masjid",6,,repair,Q233678,Hindi 'जामा मस्जिद' by itself means the Delhi mosque; other Jama Masjids need a place name
+r013,C3,en,madan mohan temple,Q24906654 Q4500833 Q56154162 Q67600773,Madan Mohan Temple | Madan Mohan Temple | Madan Mohan Temple | Madan Mohan temple,6,,keep,,different Madan Mohan temples
+r014,C3,en,gommateshwara statue,Q107573534 Q22330289,Gommateshwara statue | Gommateshwara statue,5,,keep,,different Gommateshwara statues
+r015,C3,en,chitragupta temple,Q12426498 Q12426499,Chitragupta temple | Chitragupta Temple,5,,keep,,different Chitragupta temples
+r016,C3,en,birla mandir,Q124302320 Q4916529 Q4916530,Birla Mandir | Birla Mandir | Birla Mandir,5,,keep,,Birla temples in different cities
+r017,C3,en,brahma temple,Q12443091 Q4955510,Brahma Temple | Brahma Temple,5,,keep,,different Brahma temples
+r018,C3,en,chandragiri fort,Q15079234 Q3520635,Chandragiri Fort | Chandragiri Fort,5,,keep,,different forts that share a name
+r019,C3,en,delhi gate,Q5253759 Q97459263 Q97481253,Delhi Gate | Delhi Gate | Delhi Gate,5,,keep,,different gates that share a name
+r020,C3,kn,ಕಾಲ್ಕಾ-ಶಿಮ್ಲಾ ಪರ್ವತ ರೈಲುಮಾರ್ಗ,Q7171560 Q752091,Kalka–Shimla Railway | Konark Sun Temple,5,,repair,Q7171560,Konark Sun Temple carries Kalka-Shimla's Kannada label (data note section 10); label belongs to the railway
+r021,C3,hi,बिलासपुर,Q100157 Q1478939 Q860452,Bilaspur district | Bilaspur district | Bilaspur,4,,keep,,different places (districts and a city) named Bilaspur
+r022,C3,en,taragarh fort,Q10691071 Q2739151,Taragarh Fort | Taragarh Fort,4,,keep,,different forts that share a name
+r023,C3,en,mecca masjid,Q123282532 Q536288,Mecca Masjid | Mecca Masjid,4,,keep,,different mosques that share a name
+r024,C3,en,jantar mantar,Q2045115 Q508634,Jantar Mantar | Jantar Mantar,4,,keep,,observatories in different cities
+r025,C3,en,jal mahal,Q2757538 Q58307216,Jal Mahal | Jal Mahal,4,,keep,,different Jal Mahal buildings
+r026,C3,en,jama mosque,Q30676427 Q6127162 Q6127166,Jama Mosque | Jama Mosque | Jama Mosque,4,,keep,,different mosques that share a name
+r027,C3,en,ram mandir,Q4984940 Q96401169,Ram Mandir | Ram Mandir,4,,keep,,different temples that share a name
+r028,C5,,,Q617987 Q1207561,Dhar | Dhar State,4,P131 Q1207561: ['Q129286'],drop,,Dhar State 'located in' a colonial polity that leads outside India; wrong edge
+r029,C3,en,raghunath temple,Q110614244 Q7283020,Raghunath temple | Raghunath Temple,3,,keep,,different Raghunath temples
+r030,C3,en,ranjit vilas palace,Q114120722 Q114197325 Q114257959,Ranjit Vilas Palace | Ranjit Vilas Palace | Ranjit Vilas Palace,3,,keep,,CHECK: three items for what may be one palace; keep until checked
+r031,C3,hi,भोजशाला,Q122699648 Q4901894,Bhojshala | Bhojshala and Kamal Maula’s Mosque,3,,repair,Q4901894,same complex; Q4901894 is the article and covers the mosque too; CHECK Q122699648 is not a separate site
+r032,C3,hi,रामेश्वरम तीर्थ,Q1435144 Q14565670,Rameswaram | Ramanathaswamy Temple,3,,repair,Q1435144,"the word तीर्थ (pilgrimage place) points to the town Rameswaram, not the temple alone"
+r033,C3,en,secretariat building,Q15275798 Q7444209,Secretariat Building | Secretariat Building,3,,keep,,secretariat buildings in different places
+r034,C3,en,diwan-i-am,Q15648841 Q16829863,Diwan-i-Am | Diwan-i-Am,3,,keep,,audience halls in different forts
+r035,C3,en,avanti varman,Q25352172 Q4827709,Avanti Varman | Avanti Varman,3,,keep,,two different kings named Avanti Varman
+r036,C3,hi,अवन्तिवर्मन,Q25352172 Q4827709,Avanti Varman | Avanti Varman,3,,keep,,"same pair as r035, Hindi name"
+r037,C3,en,st. john's church,Q3051967 Q58685657,St. John's Church | St. John's Church,3,,keep,,different churches that share a name
+r038,C3,hi,चित्रदुर्ग,Q46415 Q5102308,Chitradurga | Chitradurga Fort,3,,keep,,city and fort are different things; CHECK whether the fort should win for this name
+r039,C3,en,jama masjid,Q6127147 Q97945667,Jama Masjid | Jama Masjid,3,,keep,,different mosques that share a name
+r040,C5,,,Q200049 Q229411,Ajmer | Delhi Sultanate,3,P131 Q229411: ['Q229411'],drop,,"Delhi Sultanate is recorded as located in itself; self-loop, and Ajmer is not 'in' a polity"
+r041,C5,,,Q200119 Q1557792,Ujjain |,3,P131 Q1557792: ['Q129286'],drop,,Ujjain item 'located in' a colonial polity that leads outside India; wrong edge
+r042,C5,,,Q798839 Q229411,Budaun | Delhi Sultanate,3,P131 Q229411: ['Q229411'],drop,,Delhi Sultanate is recorded as located in itself; self-loop
+r043,C3,en,parvati temple,Q106512884 Q12065367,Parvati Temple | Parvati Temple,2,,keep,,different Parvati temples
+r044,C3,en,sacred heart church,Q106571399 Q58685549,Sacred Heart Church | Sacred Heart Church,2,,keep,,different Sacred Heart churches
+r045,C3,en,ratnagiri fort,Q113560234 Q38251357,Ratnagiri Fort | Ratnagiri Fort,2,,keep,,different forts that share a name
+r046,C3,en,manikgad,Q13119866 Q6749619,Manikgad | Manikgad,2,,keep,,different forts that share a name
+r047,C3,hi,पुरानी दिल्ली,Q140721912 Q3242297,Old Delhi district | Old Delhi,2,,repair,Q3242297,"पुरानी दिल्ली' means the historic walled city, not an administrative district; CHECK Q140721912"
+r048,C3,en,milagres church,Q15253371 Q6850412,Milagres Church | Milagres Church,2,,keep,,"different churches that share a name (Udupi district and Mangaluru); reason corrected 2 Dec, it was a copy of r047's"
+r049,C3,en,vallabhi,Q1534153 Q2772307,Vallabhi | Vallabhi,2,,keep,,"CHECK: two Vallabhi items, possibly city and a related entity; keep until checked"
+r050,C3,en,bhadrakali temple,Q16342368 Q4900554,Bhadrakali Temple | Bhadrakali Temple,2,,keep,,different Bhadrakali temples

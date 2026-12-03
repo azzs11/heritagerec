@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-01T16:35:47Z",
-  "commit": "b01139fb18fca713b45dc22b2e01016cc0ce01e1",
+  "generated": "2026-12-02T10:04:19Z",
+  "commit": "da9fd28ddf7cd41ecb5d751a868b29a4d0de685d",
   "settings": {
     "depth": 100,
     "simrank_c": 0.8,
@@ -38,10 +38,10 @@
     }
   },
   "inputs": {
-    "data/queries/dev_v1_seeds.tsv": "12afecf8de49ad6b36822af8a4bff02d3309774b404c94f97636357411effb97",
-    "results/retrieval/runs/rrf_dev_v1.trec": "637959cc9303da31f7f5dd8f7e35c8b768be4bf512687d5f2e5956bb47a1c6fe"
+    "data/queries/dev_v1_seeds.tsv": "80a7267d8a0b10597fce1817a6ace3d407324bf58c9979c01d335dbfe101a9e4",
+    "results/retrieval/runs/rrf_dev_v1.trec": "b3eb1ac6e4969d25716a5ba6170e4016bfca245c8991089be8600da12597fc23"
   },
   "queries": 48,
-  "queries_with_seeds": 41,
+  "queries_with_seeds": 42,
   "pairs": 4800
 }

@@ -24,6 +24,8 @@ Output:
     <emb>/<model>/report.json                  copy of the report below, read by the search step
     results/retrieval/dense_<model>_v1.json    revision, settings, truncation counts, chunk checksums, timings
     results/retrieval/runs/<run>.trec          TREC runs, top 100 documents per query
+    results/retrieval/runs/<run>.partial.jsonl BGE-M3 rankings saved query by query while a search runs; a
+                                               stopped search resumes from it, and it is removed once the run is written
 """
 
 import argparse
@@ -216,9 +218,9 @@ def versions() -> dict:
     return out
 
 
-def encode(name: str, passages: Path, emb: Path, device: str) -> None:
+def encode(name: str, passages: Path, emb: Path, device: str, manifest: Path = MANIFEST) -> None:
     spec = MODELS[name]
-    passages_sha = check_passages(passages)
+    passages_sha = check_passages(passages, manifest)
     ids, langs, texts = read_passages(passages)
     model, tokenizer = load(name, device)
     out = emb / name
@@ -276,7 +278,9 @@ def encode(name: str, passages: Path, emb: Path, device: str) -> None:
     text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     (out / "report.json").write_text(text, encoding="utf-8")
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"dense_{name}_v1.json").write_text(text, encoding="utf-8")
+    # Another passage file keeps its own report (the facet-prefixed one is passages_facets_v1, decision 0044).
+    variant = passages.name.removesuffix(".jsonl.gz").removeprefix("passages").removesuffix("_v1")
+    (RESULTS / f"dense_{name}{variant}_v1.json").write_text(text, encoding="utf-8")
     print(text)
 
 
@@ -300,6 +304,46 @@ def write_run(path: Path, name: str, ranked: dict[str, list[tuple[str, float]]])
             for rank, (doc, score) in enumerate(docs, 1):
                 f.write(f"{qid} Q0 {doc} {rank} {score:.6f} {name}\n")
     print(f"wrote {path.relative_to(ROOT)} ({len(ranked)} queries)")
+
+
+def partial_key(qid: str, text: str) -> str:
+    # The query text is part of the key, so an edited query file never reuses a stale ranking.
+    return f"{qid}\t{text}"
+
+
+def read_partial(path: Path, passages_sha: str) -> dict[str, list]:
+    """Rankings already saved by a stopped BGE-M3 search, so a rerun scores only the queries left.
+
+    Each query is rescored on its own, so a resumed run gives the same rankings as an uninterrupted one. Lines from
+    another passage file are ignored, and so is a last line cut off when the process died.
+    """
+    done: dict[str, list] = {}
+    if not path.exists():
+        return done
+    for line in path.open(encoding="utf-8"):
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("passages_sha256") == passages_sha:
+            done[row["key"]] = [tuple(pair) for pair in row["ranked"]]
+    return done
+
+
+def free_gpu_memory() -> None:
+    # On the Apple GPU the multi-vector outputs pile up across queries until the run fails out of memory
+    # (twice on the 190 test queries, near the end), so the cache is cleared after every query.
+    import gc
+
+    gc.collect()
+    try:
+        import torch
+    except ImportError:
+        return
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+    elif torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 def bge_rescore(model, text: str, cand: list[int], dense: list[float], texts: list[str]) -> list[tuple[int, float]]:
@@ -327,11 +371,20 @@ def bge_rescore(model, text: str, cand: list[int], dense: list[float], texts: li
     return sorted(scored, key=lambda x: -x[1])
 
 
-def search(name: str, passages: Path, emb: Path, queries: Path, device: str, bge_dense_row: bool) -> None:
+def search(
+    name: str,
+    passages: Path,
+    emb: Path,
+    queries: Path,
+    device: str,
+    bge_dense_row: bool,
+    manifest: Path = MANIFEST,
+    run_suffix: str = "",
+) -> None:
     import faiss
 
     spec = MODELS[name]
-    passages_sha = check_passages(passages)
+    passages_sha = check_passages(passages, manifest)
     ids, _, texts = read_passages(passages)
     vectors = load_vectors(name, emb, passages_sha)
     index = faiss.IndexFlatIP(vectors.shape[1])
@@ -346,7 +399,8 @@ def search(name: str, passages: Path, emb: Path, queries: Path, device: str, bge
     q = embed(name, model, [spec.query_prefix + text for _, _, text in rows])
     scores, idx = index.search(q, PASSAGE_DEPTH)
 
-    stem = queries.stem
+    # A run on another passage file (for example the facet-prefixed one, decision 0044) is named apart.
+    stem = f"{run_suffix.lstrip('_')}_{queries.stem}" if run_suffix else queries.stem
     runs: dict[str, dict] = {}
     dense_name = f"{'bge_m3_dense' if name == 'bge_m3' else name}_{stem}"
     if name != "bge_m3" or bge_dense_row:
@@ -354,17 +408,31 @@ def search(name: str, passages: Path, emb: Path, queries: Path, device: str, bge
             qid: max_passage([(ids[j], float(s)) for j, s in zip(idx[i], scores[i])])
             for i, (qid, _, _) in enumerate(rows)
         }
+    RUNS.mkdir(parents=True, exist_ok=True)
     if name == "bge_m3":
         all_name = f"bge_m3_all_{stem}"
-        runs[all_name] = {}
-        for i, (qid, _, text) in enumerate(rows):
-            scored = bge_rescore(model, text, [int(j) for j in idx[i]], [float(s) for s in scores[i]], texts)
-            runs[all_name][qid] = max_passage([(ids[j], s) for j, s in scored])
-            print(f"bge_m3: rescored query {qid}", flush=True)
+        partial = RUNS / f"{all_name}.partial.jsonl"
+        runs[all_name] = read_partial(partial, passages_sha)
+        if runs[all_name]:
+            print(f"bge_m3: resuming, {len(runs[all_name])} queries already in {partial.name}", flush=True)
+        with open(partial, "a", encoding="utf-8") as out:
+            for i, (qid, _, text) in enumerate(rows):
+                key = partial_key(qid, text)
+                if key in runs[all_name]:
+                    continue
+                scored = bge_rescore(model, text, [int(j) for j in idx[i]], [float(s) for s in scores[i]], texts)
+                ranked = max_passage([(ids[j], s) for j, s in scored])
+                runs[all_name][key] = ranked
+                out.write(json.dumps({"passages_sha256": passages_sha, "key": key, "ranked": ranked}) + "\n")
+                out.flush()
+                free_gpu_memory()
+                print(f"bge_m3: rescored query {qid}", flush=True)
+        runs[all_name] = {qid: runs[all_name][partial_key(qid, text)] for qid, _, text in rows}
 
-    RUNS.mkdir(parents=True, exist_ok=True)
     for run, ranked in runs.items():
         write_run(RUNS / f"{run}.trec", run, ranked)
+    if name == "bge_m3":
+        partial.unlink()
 
 
 def main() -> None:
@@ -376,14 +444,25 @@ def main() -> None:
     parser.add_argument("--queries", type=Path)
     parser.add_argument("--device", default="auto", help="auto: CUDA, else Apple GPU (MPS), else CPU")
     parser.add_argument("--bge-dense-row", action="store_true", help="also write BGE-M3's dense-only ranking")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="the manifest the passage file must match")
+    parser.add_argument("--run-suffix", default="", help="e.g. _facets: run names become <model>_facets_<queries>")
     args = parser.parse_args()
     args.device = pick_device(args.device)
     if args.command == "encode":
-        encode(args.model, args.passages, args.emb, args.device)
+        encode(args.model, args.passages, args.emb, args.device, args.manifest)
     else:
         if not args.queries:
             raise SystemExit("search needs --queries")
-        search(args.model, args.passages, args.emb, args.queries, args.device, args.bge_dense_row)
+        search(
+            args.model,
+            args.passages,
+            args.emb,
+            args.queries,
+            args.device,
+            args.bge_dense_row,
+            args.manifest,
+            args.run_suffix,
+        )
 
 
 if __name__ == "__main__":

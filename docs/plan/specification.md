@@ -209,6 +209,88 @@ Two phases. The corpus and graph are built first, in weekly gates until mid-Janu
 | 8 | 4–10 Jan | Quality pass: full data card (document-type mix, licences, states, periods, unfilled places, coverage-audit rates), entity and edge tables, spot checks by the author | Data card complete; author's spot checks and audit matches recorded |
 | 9 | 11–15 Jan | Freeze: snapshot v1 with manifest and checksums; graph v1; corpus tag; sitelink counts fetched and coverage tiers fixed | Corpus, graph and tiers frozen and tagged; one command rebuilds them from the raw responses |
 
+**Phase 1b: strengthening the study on dev (from 2 December 2026, alongside the corpus weeks)**
+
+Added on 2 December 2026, after the first full dev evaluation. Each workstream below is its own plan, run through
+the same five steps: **design** (options and a decision record) → **build** (code and tests) → **dev result** →
+**pre-register** (written into the analysis plan before freezing) → **test** (run once, after the freeze). A
+workstream's gate must pass before its next step. All dev numbers are interim: they are re-run on the frozen
+corpus (week 9) before the analysis plan is frozen. Owner: *author* (hand work, choices) or *build* (code and runs).
+
+*W1. Base correctness* — gate: every stage has a test and reproduces from one command.
+- [x] Pool and evaluator follow trec_eval's tie order (0022 addendum) — build
+- [x] Learning-to-rank reads graph features (key built after value) — build
+- [x] Linker: aliases of broader labels, direction swaps, polity heads, numbered sites (data notes 10b) — build
+- [x] Reranker runs on the laptop with the dense pins — build
+- [ ] Author review of the linker rules marked "pending author review" — author
+- [ ] Rebuild every dev run in order from `scripts/run_dev_runs.sh` and `scripts/reproduce.sh` — build
+
+*W2. Judge reliability* — gate: agreement reported in every form the literature uses.
+- [x] Blind second pilot pass; weighted, unweighted and binary kappa (0022 addenda) — author, build
+- [x] Second person for the 15 test validation queries: available (confirmed 2 Dec) — author
+- [ ] Agreement per coverage tier and per system on the validation set — build
+
+*W3. Complete pipeline on dev* — gate: every must-ship stage has a dev run and is pooled and judged.
+- [x] Region and period seeds (0039); fusion; learning to rank with graph features (0037)
+- [x] Cross-encoder on the fused candidates (0008)
+- [x] Cross-encoder with entity context (0040): no gain on dev, negative result recorded
+- [x] Cross-encoder on text-only candidates (reach after reranking): graph candidates help most in the sparse
+  tier on dev; pre-registered as S11
+- [x] Learning to rank with the cross-encoder score as a feature; ablation by group (`dev_stack_v1`)
+- [ ] Optional second cross-encoder (decision record first) — author, build
+
+*W4. Graph diagnosis* — gate: the share of graph failure due to linking is measured with clean gold facets.
+- [x] Oracle seeds from curation metadata (0041); type layer, negative on dev (0042)
+- [x] Author marks region, period, subject and entity for the 48 dev queries (`data/queries/dev_facets_v1.csv`) — author
+- [x] Clean oracle runs from the author's facets; linking-loss table (`src/benchmark/linking_loss.py`, 0041
+  addendum): linking loss small on dev; the analysis plan's linking claim revised (draft revision 3) — build
+
+*W5. Reach* — gate: H2, H3, S1, S2 computed on dev by committed scripts.
+- [x] Recall@100 paired test in the evaluator; H2 and H3 on dev
+- [x] Cross-script reach (S2, `src/benchmark/reach.py`) and tier interaction on Recall@100 (S1,
+  `tier_analysis --measure`) with tests; dev direction as predicted, not yet significant — build
+
+*W6. Knowledge-graph repair and retrieval (decision 0043)* — gate: repairs come only from query-independent
+constraints, so their retrieval effect can be measured fairly.
+- [x] Design: integrity constraints over the core graph and gazetteer (place outside India's box; alias equal to
+  another entity's main label; label collisions; impossible dates; located-in targets outside India) — build
+- [x] Build: violation report; automatic repairs for unambiguous violations; a ranked sheet of the most
+  ambiguous ones within a fixed budget (50) for the author (`src/graph/constraints.py`, `--raw-graph`) — build
+- [x] Author decides the budgeted items (`data/graph/repair_sheet_v1.csv`): 34 keep, 9 repair, 7 drop (0043 addendum) — author
+- [~] Dev result: automatic repairs change 2 of 48 dev queries' links; large gains on those, small on average
+  (`results/benchmark/dev_repair_v1/`); rerun with the author's sheet decisions — build
+- [x] Pre-registered as S9 (queries whose links the repairs change)
+- [ ] Test after the freeze
+
+*W7. Metadata as text versus metadata as graph (decision 0044)* — gate: the same facts (region, period, type)
+given to the dense model as text and to PageRank as structure, compared on the same queries.
+- [x] Design: facet text for each document from its graph facts, prefixed to its passages
+  (`src/retrieval/facet_text.py`; region found for about a quarter of documents: many places lack a located-in
+  chain, which limits the graph's own region seeds equally) — build
+- [x] Build: re-encode BGE-M3 with the prefixes; dev runs and fusions — build
+- [x] Dev result: text-metadata vs graph vs both, on NDCG@10 and Recall@100 (0044 result section): complementary
+  on dev — build
+- [x] Pre-registered as S10 in the frozen plan; test after the freeze
+
+*W8. Freeze* — gate: `docs/plan/analysis_plan.md` committed, dated, before any test run.
+- [x] Analysis plan revision 2 drafted (primary H1-H6, secondary S1-S11); revision 3 (H6 replaced by the
+  query-kind claim after W4, secondary S1-S13)
+- [x] W6 and W7 hypotheses added (S9, S10)
+- [x] Power script committed (`src/benchmark/power.py` -> `results/benchmark/power_v1.md`)
+- [x] Dev picks filled in (`ppr_rp_hub0`, `bm25_ent_a050`, `bge_m3_all`, `bge_reranker_rp`, `bge_m3_all_translate`)
+- [x] Author approved revision 3 as a whole (2 Dec 2026); frozen as `docs/plan/analysis_plan.md`; H1-H6 run
+  with one Holm correction by `src/benchmark/primary.py` — author, build
+
+*W9. Test, release, writing* — gate: every number in the paper regenerates from a tagged commit.
+- [x] Test query files, test runs and evaluation scripts (`scripts/run_test_runs.sh`, `scripts/evaluate_test.sh`;
+  validation queries drawn: `data/judging/validation_queries_v1.json`) — build
+- [ ] Test pools judged; validation (author and second person); full grid; deviations logged — author, build
+- [ ] Release (Zenodo DOI, Hugging Face, loader, Docker image); preprint — author, build
+- [ ] Paper: resource track (SIGIR 2027 abstract 4 Feb, paper 11 Feb) — author
+
+*W10. Generality (optional, H-X)* — gate: one public entity-linked benchmark chosen before the freeze, or dropped.
+- [x] Dropped at the freeze (analysis plan Section 1.3); any later rerun is post hoc exploratory — author
+
 **Phase 2: evaluation and release (after the corpus freeze, lighter scope)**
 
 | Block | Work | Gate |

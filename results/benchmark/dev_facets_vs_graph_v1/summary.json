@@ -1,0 +1,168 @@
+{
+  "name": "dev_facets_vs_graph_v1",
+  "split": "dev",
+  "built": "2026-12-02",
+  "commit": "da9fd28ddf7cd41ecb5d751a868b29a4d0de685d",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "measure": "R(rel=2)@100",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/dev_v1.qrels",
+      "sha256": "11cfe66d3902faeaac620f78c6ed662889b290e34ee28efda86b0f89e997c7e4"
+    },
+    "queries": {
+      "file": "data/queries/dev_v1.tsv",
+      "sha256": "3600f472ba463c986aff6b4262cabf3600c0c9f50fe522c71ea6ef7e641f708f"
+    }
+  },
+  "queries_scored": 37,
+  "queries_without_relevant_judgement": [
+    "q003",
+    "q022",
+    "q072",
+    "q083",
+    "q085",
+    "q110",
+    "q129",
+    "q134",
+    "q151",
+    "q178",
+    "t005"
+  ],
+  "systems": {
+    "rrf_rp_hub0_dev_v1": {
+      "file": "results/retrieval/runs/rrf_rp_hub0_dev_v1.trec",
+      "sha256": "551324b517b35b776ece2d2370cfc86735134ba80092992512694093e5588937",
+      "queries_answered": 37,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5514966703610394,
+          "ci95": [
+            0.4716021919117043,
+            0.6277256593847553
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.30270270270270266,
+          "ci95": [
+            0.2108108108108108,
+            0.40540540540540543
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.3355985112961871,
+          "ci95": [
+            0.24026997291256877,
+            0.4363566667983287
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.8157729266424919,
+          "ci95": [
+            0.7271482214416998,
+            0.89217742402525
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4446267696267696,
+          "ci95": [
+            0.32122425997426,
+            0.5765765765765767
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "rrf_facets_rp_hub0_dev_v1": {
+      "file": "results/retrieval/runs/rrf_facets_rp_hub0_dev_v1.trec",
+      "sha256": "adc6a673f69a7a2c62446a6aead59f9fc322dfee052c9972697fbf36393d991f",
+      "queries_answered": 37,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5623424367148985,
+          "ci95": [
+            0.4854837129989823,
+            0.6354244287248761
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.30270270270270266,
+          "ci95": [
+            0.21081081081081082,
+            0.4054054054054053
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.33252237794066447,
+          "ci95": [
+            0.23552623724819172,
+            0.4338524768283769
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.8758384193166802,
+          "ci95": [
+            0.8135838938284591,
+            0.9308875921375921
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4594916344916345,
+          "ci95": [
+            0.33107625482625486,
+            0.5910714285714284
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "rrf_facets_rp_hub0_dev_v1",
+      "baseline": "rrf_rp_hub0_dev_v1",
+      "measure": "R(rel=2)@100",
+      "difference": 0.060065492674188335,
+      "p": 0.1633836616338366,
+      "p_holm": 0.1633836616338366
+    }
+  ],
+  "groups": {}
+}

@@ -5,7 +5,16 @@ import re
 
 import pytest
 
-from src.retrieval.dense import BGE_WEIGHTS, MODELS, check_passages, chunks, combine, truncated
+from src.retrieval.dense import (
+    BGE_WEIGHTS,
+    MODELS,
+    check_passages,
+    chunks,
+    combine,
+    partial_key,
+    read_partial,
+    truncated,
+)
 
 
 def test_the_four_models_of_decision_0024_at_pinned_revisions():
@@ -47,3 +56,22 @@ def test_a_passage_file_other_than_the_manifest_is_refused(tmp_path):
     manifest.write_text(json.dumps({"passages": {"sha256": "0" * 64}}))
     with pytest.raises(SystemExit):
         check_passages(passages, manifest)
+
+
+def test_a_stopped_bge_search_resumes_from_its_saved_queries(tmp_path):
+    path = tmp_path / "bge_m3_all_test_v1.partial.jsonl"
+    ranked = [["doc_a", 0.912345678901], ["doc_b", 0.5]]
+    lines = [
+        {"passages_sha256": "abc", "key": partial_key("q1", "Hampi temples"), "ranked": ranked},
+        {"passages_sha256": "other", "key": partial_key("q2", "Mysore palace"), "ranked": ranked},
+    ]
+    # The last line was cut off when the process died.
+    path.write_text("\n".join(json.dumps(x) for x in lines) + '\n{"passages_sha256": "abc", "ke')
+    done = read_partial(path, "abc")
+    assert done == {partial_key("q1", "Hampi temples"): [("doc_a", 0.912345678901), ("doc_b", 0.5)]}
+    # An edited query text is scored again, not reused.
+    assert partial_key("q1", "Hampi temple architecture") not in done
+
+
+def test_no_saved_queries_means_a_fresh_search(tmp_path):
+    assert read_partial(tmp_path / "missing.partial.jsonl", "abc") == {}

@@ -1,0 +1,44 @@
+{
+  "generated": "2026-12-02T13:44:56Z",
+  "groups": {
+    "layer 1: museum link": {
+      "sampled": 67,
+      "checked": 0,
+      "correct": 0,
+      "unchecked": 67
+    },
+    "layer 2: period": {
+      "sampled": 28,
+      "checked": 28,
+      "correct": 27,
+      "unchecked": 0,
+      "precision": 0.964,
+      "ci95": [
+        0.823,
+        0.994
+      ]
+    },
+    "layer 2: place": {
+      "sampled": 38,
+      "checked": 36,
+      "correct": 36,
+      "unchecked": 2,
+      "precision": 1.0,
+      "ci95": [
+        0.904,
+        1.0
+      ]
+    },
+    "layer 3: title or description": {
+      "sampled": 66,
+      "checked": 57,
+      "correct": 47,
+      "unchecked": 9,
+      "precision": 0.825,
+      "ci95": [
+        0.706,
+        0.902
+      ]
+    }
+  }
+}

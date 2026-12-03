@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-02T03:17:16Z",
-  "commit": "543029511d0faeab8fc4ff83f333b2d2192bd730",
+  "generated": "2026-12-02T10:02:56Z",
+  "commit": "da9fd28ddf7cd41ecb5d751a868b29a4d0de685d",
   "queries": 48,
-  "with_seeds": 44,
+  "with_seeds": 45,
   "with_seeds_by_language": {
-    "en": "37 of 38",
+    "en": "38 of 38",
     "hi": "3 of 5",
     "kn": "4 of 5"
   },
   "mentions_by_method": {
-    "exact": 37,
-    "fuzzy": 14
+    "exact": 40,
+    "fuzzy": 11
   },
   "regions_and_periods": {
     "region named": 27,

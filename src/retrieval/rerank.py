@@ -58,9 +58,9 @@ def max_passage(scores: dict[str, list[float]]) -> list[tuple[str, float]]:
     return sorted(best.items(), key=lambda x: (-x[1], x[0]))
 
 
-def prepare(candidates: Path, split: str) -> None:
+def prepare(candidates: Path, split: str, tag: str = "") -> None:
     run = read_run(candidates, DEPTH)
-    out = ROOT / "data/rerank" / f"{split}_candidates_v1.tsv"
+    out = ROOT / "data/rerank" / f"{split}_candidates{tag}_v1.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -72,13 +72,47 @@ def prepare(candidates: Path, split: str) -> None:
     print(f"wrote {out.relative_to(ROOT)} ({sum(len(v) for v in run.values())} candidates, {len(run)} queries)")
 
 
-def score(split: str, queries: Path, passages_path: Path, device: str, out_dir: Path) -> None:
+def entity_context(seeds_path: Path) -> dict[str, str]:
+    """Each query's linked entities named in English, Hindi and Kannada (decision 0040).
+
+    Adapted from HIKE (Zhang et al., 2021), which passes a query's Wikidata entities, in the document's language,
+    to a cross-lingual ranker. Here no model is trained: the linked entities' gazetteer names in all three
+    languages are appended to the query the cross-encoder reads, so an English query can meet a Kannada article
+    on the entity's Kannada name. India (Q668) and region or period seeds (states, centuries) are left out.
+    """
+    from src.graph_retrieval.linker import load
+
+    gaz = load()
+    out = {}
+    for line in seeds_path.open(encoding="utf-8"):
+        qid, _, cell = line.rstrip("\n").partition("\t")
+        names = []
+        for part in filter(None, cell.split(";")):
+            q = part.split(":")[0]
+            if not q.startswith("Q") or q == "Q668":
+                continue
+            labels = gaz.labels.get(q, {}).get("labels", {})
+            names += [labels[lang] for lang in ("en", "hi", "kn") if labels.get(lang)]
+        out[qid] = "; ".join(dict.fromkeys(names))
+    return out
+
+
+def score(
+    split: str,
+    queries: Path,
+    passages_path: Path,
+    device: str,
+    out_dir: Path,
+    tag: str = "",
+    context_seeds: Path | None = None,
+    run_tag: str | None = None,
+) -> None:
     from huggingface_hub import HfApi
     from sentence_transformers import CrossEncoder
 
     cands: dict[str, list[str]] = defaultdict(list)
     for qid, doc, _ in csv.reader(
-        open(ROOT / "data/rerank" / f"{split}_candidates_v1.tsv", encoding="utf-8"), delimiter="\t"
+        open(ROOT / "data/rerank" / f"{split}_candidates{tag}_v1.tsv", encoding="utf-8"), delimiter="\t"
     ):
         cands[qid].append(doc)
     wanted = {d for ds in cands.values() for d in ds}
@@ -89,9 +123,12 @@ def score(split: str, queries: Path, passages_path: Path, device: str, out_dir: 
             if p["doc_id"] in wanted:
                 by_doc[p["doc_id"]].append((p["id"], p["contents"]))
     texts = {qid: text for qid, _, text in csv.reader(open(queries, encoding="utf-8"), delimiter="\t")}
+    if context_seeds:
+        context = entity_context(context_seeds)
+        texts = {q: (f"{t} ({context[q]})" if context.get(q) else t) for q, t in texts.items()}
     revision = HfApi().model_info(MODEL).sha
     model = CrossEncoder(MODEL, revision=revision, max_length=MAX_LENGTH, device=device)
-    name = f"bge_reranker_{split}_v1"
+    name = f"bge_reranker{tag if run_tag is None else run_tag}_{split}_v1"
     started = time.time()
     pairs_scored = 0
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -115,6 +152,7 @@ def score(split: str, queries: Path, passages_path: Path, device: str, out_dir: 
             "passages_per_doc": PASSAGES_PER_DOC,
             "max_length": MAX_LENGTH,
             "aggregate": "MaxP",
+            "entity_context_from": str(context_seeds) if context_seeds else None,
         },
         "passages_sha256": hashlib.sha256(passages_path.read_bytes()).hexdigest(),
         "repo_commit": subprocess.run(
@@ -138,11 +176,15 @@ def main() -> None:
     p.add_argument("--passages", type=Path)
     p.add_argument("--device", default="cuda")
     p.add_argument("--out", type=Path, default=ROOT / "results/retrieval/runs")
+    # A second candidate list (for example from the region and period fused run, decision 0039) gets its own files.
+    p.add_argument("--tag", default="", help="suffix for the candidate file and run name, e.g. _rp")
+    p.add_argument("--entity-context", type=Path, help="seeds TSV: append linked entities' en/hi/kn names (0040)")
+    p.add_argument("--run-tag", default=None, help="run name suffix when it differs from the candidate tag")
     a = p.parse_args()
     if a.step == "prepare":
-        prepare(a.candidates, a.split)
+        prepare(a.candidates, a.split, a.tag)
     else:
-        score(a.split, a.queries, a.passages, a.device, a.out)
+        score(a.split, a.queries, a.passages, a.device, a.out, a.tag, a.entity_context, a.run_tag)
 
 
 if __name__ == "__main__":

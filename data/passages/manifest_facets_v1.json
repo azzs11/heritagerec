@@ -1,0 +1,22 @@
+{
+  "built": "2026-12-02",
+  "from": {
+    "path": "data/passages/passages_v1.jsonl.gz",
+    "sha256": "c78cbdcdd93e8327c9eb0c9b1e1f67c961f2fde10b289f360bcec7eba2e70ad2"
+  },
+  "passages": {
+    "path": "data/passages/passages_facets_v1.jsonl.gz",
+    "sha256": "3747b7d54abd054a1a81db28f379184397a8dc497026a59e6ee7b4a98f4a6694",
+    "bytes": 56491698
+  },
+  "passage_count": 282274,
+  "passages_prefixed": 281110,
+  "documents_with_facets": 16927,
+  "examples": {
+    "Q101230977": "Period: 20th century. Type: palace.",
+    "Q1025475": "Period: 14th century. Type: human settlement, big city.",
+    "Q1026431": "Period: 19th century. Type: neighborhood.",
+    "Q1028095": "Period: 18th century, 19th century, 20th century. Type: princely state, historical country.",
+    "Q10284063": "Period: 17th century. Type: fort."
+  }
+}

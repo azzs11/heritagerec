@@ -17,6 +17,7 @@ Usage:
 """
 
 import argparse
+import csv
 import gzip
 import json
 import re
@@ -30,6 +31,7 @@ from src.corpus.wikimedia import ROOT
 
 NODES = ROOT / "data/graph/core_v1/nodes.jsonl.gz"
 EDGES = ROOT / "data/graph/core_v1/edges.tsv.gz"
+REPAIR_SHEET = ROOT / "data/graph/repair_sheet_v1.csv"
 RUNS = ROOT / "results/retrieval/runs"
 RESTART = 0.15  # the usual teleport probability (Page et al. 1999; Haveliwala 2002); tuned on dev only
 HUB_POWER = 1.0  # inverse frequency, as decision 0007 says; 0 and 0.5 are reported beside it on dev
@@ -48,23 +50,53 @@ class Walk:
     hub_power: float
 
 
+def dropped_edges(sheet: Path | None = None) -> set[tuple[str, str]]:
+    """The "located in" (P131) edges the author dropped on the budget sheet (decision 0043, constraint C5)."""
+    sheet = sheet or REPAIR_SHEET
+    if not sheet.exists():
+        return set()
+    return {
+        tuple(r["entities"].split()[:2])
+        for r in csv.DictReader(sheet.open(encoding="utf-8"))
+        if r["constraint"] == "C5" and r.get("decision", "").strip().lower() == "drop"
+    }
+
+
 def load_graph(
-    nodes_path: Path = NODES, edges_path: Path = EDGES
+    nodes_path: Path = NODES, edges_path: Path = EDGES, layers: tuple[str, ...] = (), repairs: bool = True
 ) -> tuple[list[str], list[bool], set[tuple[str, str]]]:
+    """The core graph, plus any added layers (data/graph/<layer>_v1/), whose new nodes are never documents. With
+    repairs on, the "located in" edges the author dropped (decision 0043) are left out."""
+    drops = dropped_edges() if repairs else set()
     ids, is_doc = [], []
     for line in gzip.open(nodes_path, "rt", encoding="utf-8"):
         n = json.loads(line)
         ids.append(n["id"])
         is_doc.append(n["kind"] == "document")
+    known = set(ids)
+    edge_files = [edges_path]
+    for layer in layers:
+        folder = ROOT / "data/graph" / f"{layer}_v1"
+        if (folder / "nodes.jsonl.gz").exists():
+            for line in gzip.open(folder / "nodes.jsonl.gz", "rt", encoding="utf-8"):
+                n = json.loads(line)
+                if n["id"] not in known:
+                    known.add(n["id"])
+                    ids.append(n["id"])
+                    is_doc.append(False)
+        edge_files.append(folder / "edges.tsv.gz")
     order = sorted(range(len(ids)), key=lambda i: ids[i])
     ids, is_doc = [ids[i] for i in order], [is_doc[i] for i in order]
     pairs = set()
-    with gzip.open(edges_path, "rt", encoding="utf-8") as f:
-        next(f)  # header
-        for line in f:
-            s, _, t, *_ = line.rstrip("\n").split("\t")
-            if s != t:
-                pairs.add((min(s, t), max(s, t)))
+    for path in edge_files:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            next(f)  # header
+            for line in f:
+                s, r, t, *_ = line.rstrip("\n").split("\t")
+                if r == "P131" and (s, t) in drops:
+                    continue
+                if s != t and s in known and t in known:
+                    pairs.add((min(s, t), max(s, t)))
     return ids, is_doc, pairs
 
 
@@ -131,8 +163,10 @@ def main() -> None:
     p.add_argument("--name", help="run name for --queries")
     p.add_argument("--restart", type=float, default=RESTART)
     p.add_argument("--hub-power", type=float, default=HUB_POWER)
+    p.add_argument("--layers", nargs="*", default=[], help="added edge layers, e.g. type (decision 0042)")
+    p.add_argument("--raw-graph", action="store_true", help="keep the edges the repair sheet drops (decision 0043)")
     a = p.parse_args()
-    walk = build(*load_graph(), hub_power=a.hub_power)
+    walk = build(*load_graph(layers=tuple(a.layers), repairs=not a.raw_graph), hub_power=a.hub_power)
     if a.seeds:
         for rank, (doc, s) in enumerate(
             rank_documents(walk, scores(walk, dict.fromkeys(a.seeds, 1.0), a.restart))[:20], 1

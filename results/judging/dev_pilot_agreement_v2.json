@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-02T02:02:02Z",
-  "commit": "069570cba16fff77bc9c279bb211503b91b64ff2",
+  "generated": "2026-12-02T10:05:56Z",
+  "commit": "da9fd28ddf7cd41ecb5d751a868b29a4d0de685d",
   "sheet": "dev_pilot_sheet_v2.csv",
   "judge": {
     "model": "google/gemma-4-31b-it",
@@ -11,6 +11,8 @@
   "overall": {
     "n": 100,
     "weighted_kappa_linear": 0.624,
+    "kappa_unweighted": 0.503,
+    "kappa_binary_2plus": 0.656,
     "raw_agreement": 0.73,
     "confusion_author_by_judge": [
       [
@@ -43,6 +45,8 @@
     "en": {
       "n": 50,
       "weighted_kappa_linear": 0.41,
+      "kappa_unweighted": 0.374,
+      "kappa_binary_2plus": -0.02,
       "raw_agreement": 0.72,
       "confusion_author_by_judge": [
         [
@@ -74,6 +78,8 @@
     "hi": {
       "n": 25,
       "weighted_kappa_linear": 0.792,
+      "kappa_unweighted": 0.707,
+      "kappa_binary_2plus": 0.595,
       "raw_agreement": 0.84,
       "confusion_author_by_judge": [
         [
@@ -105,6 +111,8 @@
     "kn": {
       "n": 25,
       "weighted_kappa_linear": 0.645,
+      "kappa_unweighted": 0.464,
+      "kappa_binary_2plus": 0.783,
       "raw_agreement": 0.64,
       "confusion_author_by_judge": [
         [
@@ -139,6 +147,8 @@
   "author_first_pass_against_this_pass": {
     "n": 100,
     "weighted_kappa_linear": 0.173,
+    "kappa_unweighted": 0.228,
+    "kappa_binary_2plus": 0.183,
     "raw_agreement": 0.58,
     "confusion_author_by_judge": [
       [

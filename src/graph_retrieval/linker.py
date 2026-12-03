@@ -23,6 +23,7 @@ Usage:
 """
 
 import argparse
+import csv
 import gzip
 import json
 import re
@@ -35,11 +36,21 @@ from src.corpus.overrides import dropped_labels
 from src.corpus.wikimedia import ROOT
 
 GAZETTEER = ROOT / "data/gazetteer/gazetteer_v1.jsonl.gz"
+REPAIR_SHEET = ROOT / "data/graph/repair_sheet_v1.csv"
 MAX_WORDS = 6
 FUZZY_THRESHOLD = 90.0
 FUZZY_MIN_CHARS = 5
 SHORT_LATIN = 4
 GENERIC = {"fort"}
+# Found on the dev queries, 2 Dec 2026 (docs/data_notes.md section 10b): a fuzzy match must not swap one direction
+# for another ("eastern ganga dynasty" is not the Western Ganga dynasty).
+DIRECTIONS = {
+    "east", "eastern", "west", "western", "north", "northern", "south", "southern", "central",
+    "पूर्व", "पूर्वी", "पश्चिम", "पश्चिमी", "उत्तर", "दक्षिण", "मध्य", "ಪೂರ್ವ", "ಪಶ್ಚಿಮ", "ಉತ್ತರ", "ದಕ್ಷಿಣ", "ಮಧ್ಯ",
+}  # fmt: skip
+# One polity is named with any of these heads ("Chandela dynasty", "Chandela Empire"), so each name with one of
+# them is also known by the others.
+POLITY_HEADS = ("dynasty", "empire", "kingdom")
 SCRIPTS = {"deva": (0x0900, 0x097F), "knda": (0x0C80, 0x0CFF)}
 
 
@@ -85,6 +96,12 @@ class Gazetteer:
     romanised: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     by_shape: dict[tuple[str, int], list[str]] = field(default_factory=lambda: defaultdict(list))
     labels: dict[str, dict] = field(default_factory=dict)
+    # Keys that are some entity's main label in their language: such a key links only to those entities, so a
+    # Wikidata alias that repeats a broader entity's label ("ಭಾರತ" as an alias of Kochi) does not pull it in.
+    main: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    # Names made by swapping a polity head: matched exactly, never offered to fuzzy matching ("ganga dynasty" must
+    # not reach a made-up "anga dynasty").
+    variants: set[str] = field(default_factory=set)
     # The names the linker trusts, per entity and language: the entity-expanded BM25 control (decision 0033) adds
     # exactly these, so it knows the same entities, by the same names, as the graph lens.
     names: dict[str, dict[str, list[str]]] = field(default_factory=lambda: defaultdict(lambda: defaultdict(list)))
@@ -100,32 +117,68 @@ def allowed_latin(key: str, is_main_label: bool, etype: str) -> bool:
 
 
 @lru_cache(maxsize=1)
-def load(path=GAZETTEER) -> Gazetteer:
+def sheet_label_drops() -> dict[str, set[tuple[str, str]]]:
+    """Label repairs the author decided on the budget sheet (decision 0043): entity -> {(language, name)} to unlink.
+
+    A C3 row marked "repair" keeps the name for the entity in `keep_for` and unlinks it from the others.
+    """
+    out: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    if not REPAIR_SHEET.exists():
+        return out
+    for r in csv.DictReader(REPAIR_SHEET.open(encoding="utf-8")):
+        if r["constraint"] == "C3" and r.get("decision", "").strip().lower() == "repair" and r.get("keep_for"):
+            for q in r["entities"].split():
+                if q != r["keep_for"].strip():
+                    out[q].add((r["language"], r["name"]))
+    return out
+
+
+def load(path=GAZETTEER, repairs: bool = True) -> Gazetteer:
+    """The gazetteer as the linker uses it. With repairs off (decision 0043), the raw Wikidata names are used: no
+    main-label preference (constraint C2), no author label overrides and no budget-sheet repairs."""
     g = Gazetteer()
-    dropped = dropped_labels()  # wrong Wikidata labels the author dropped (docs/data_notes.md section 10)
+    dropped = dropped_labels() if repairs else {}  # wrong labels the author dropped (data notes section 10)
+    sheet = sheet_label_drops() if repairs else {}
     for line in gzip.open(path, "rt", encoding="utf-8"):
         e = json.loads(line)
         qid, etype = e["qid"], e["type"]
+        for lang, name in sheet.get(qid, ()):
+            if normalise(e.get("label", {}).get(lang, "")) == normalise(name):
+                e["label"].pop(lang)
+            e["names"][lang] = [n for n in e["names"].get(lang, []) if normalise(n) != normalise(name)]
         for lang in dropped.get(qid, ()):
             wrong = e.get("label", {}).pop(lang, None)
             e["names"][lang] = [n for n in e["names"].get(lang, []) if n != wrong]
         g.labels[qid] = {"labels": e.get("label", {}), "type": etype}
         for lang in ("en", "hi", "kn"):
             main = normalise(e.get("label", {}).get(lang, ""))
+            if main and repairs:
+                g.main[main].add(qid)
             for name in e["names"].get(lang, []):
                 base = re.sub(r"\s*\([^)]*\)\s*$", "", name)  # "Pala dynasty (Kamarupa)" -> "Pala dynasty"
+                # Numbered sites in one place (ASI lists): "Manibhadresvara Siva Temple – I" is also found by its name.
+                base = re.sub(r"\s+[–-]\s*(?:I{1,3}|IV|V|VI{1,3}|IX|X)$", "", base)
                 key = normalise(base)
                 if script(key) == "latn" and not allowed_latin(key, key == main, etype):
                     continue
                 g.add(key, qid, g.exact)
+                words = key.split()
+                if len(words) > 1 and words[-1] in POLITY_HEADS:
+                    for head in POLITY_HEADS:
+                        variant = " ".join([*words[:-1], head])
+                        if variant not in g.exact:
+                            g.variants.add(variant)
+                        g.add(variant, qid, g.exact)
                 if key and key not in GENERIC and base not in g.names[qid][lang]:
                     g.names[qid][lang].append(base)
                 for r in romanisations(base):
                     if allowed_latin(r, False, etype):
                         g.add(r, qid, g.romanised)
+    g.variants -= {k for k in g.variants if k in g.romanised}
     for table in (g.exact, g.romanised):
         for key in table:
-            g.by_shape[(script(key), len(key.split()))].append(key)
+            if key not in g.variants:
+                g.by_shape[(script(key), len(key.split()))].append(key)
     for shape in g.by_shape:
         g.by_shape[shape] = sorted(set(g.by_shape[shape]))
     return g
@@ -161,7 +214,10 @@ def link(text: str, gaz: Gazetteer | None = None, fuzzy_threshold: float = FUZZY
                     continue
                 key = " ".join(words[i : i + size])
                 if key in table:
-                    take(i, size, method, key, table[key], 100.0)
+                    qids = table[key]
+                    if g.main.get(key) and g.main[key] & qids:
+                        qids = g.main[key] & qids
+                    take(i, size, method, key, qids, 100.0)
 
     for size in range(min(3, len(words)), 0, -1):
         for i in range(len(words) - size + 1):
@@ -172,6 +228,8 @@ def link(text: str, gaz: Gazetteer | None = None, fuzzy_threshold: float = FUZZY
                 continue
             pool = g.by_shape.get((script(span), size), [])
             best = process.extractOne(span, pool, scorer=fuzz.ratio, score_cutoff=fuzzy_threshold)
+            if best and {w for w in best[0].split() if w in DIRECTIONS} != {w for w in span.split() if w in DIRECTIONS}:
+                best = None
             if best:
                 key, score, _ = best
                 qids = g.exact.get(key) or g.romanised.get(key) or set()

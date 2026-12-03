@@ -103,3 +103,11 @@ def test_unjudged_count_uses_the_tie_order_trec_eval_scores():
     qrels = [Qrel("q", f"d{i:02d}", 1) for i in range(1, 11)]
     assert ir_measures.calc_aggregate([P @ 10], qrels, run)[P @ 10] == 1.0
     assert unjudged_in_top10(qrels, run, ["q"]) == 0
+
+
+def test_comparisons_can_test_recall_instead_of_ndcg(files):
+    s = run(files, baseline="a", test_measure="R(rel=2)@100")
+    (c,) = s["comparisons"]
+    assert c["measure"] == "R(rel=2)@100" and s["settings"]["test"]["measure"] == "R(rel=2)@100"
+    with pytest.raises(SystemExit):
+        run(files, baseline="a", test_measure="not a measure")

@@ -1,0 +1,9 @@
+{
+  "k": 60,
+  "depth": 100,
+  "runs": {
+    "results/retrieval/runs/bm25_dev_v1.trec": "9cdb368b46e29dc7e4457daecb4fb363c8e2c66882309790665b05a59ee52444",
+    "results/retrieval/runs/bge_m3_all_dev_v1.trec": "bf61f7d3cb4ba1dcc9f4f0fb45c2b40b3ee2fae72c59979d4a404766326ed4e5",
+    "results/retrieval/runs/bm25_ent_a050_dev_v1.trec": "7a455ac9a7f41a78ee4457c529089daf45741e6c80f6bbb0d4c60c5a0377308c"
+  }
+}

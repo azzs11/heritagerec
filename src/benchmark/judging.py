@@ -159,8 +159,7 @@ def unscored_queries(split: str) -> list[str]:
 
 
 def deep(split: str, depth: int) -> None:
-    if split != "dev":
-        raise SystemExit("the diagnostic deeper pool is for dev only")
+    # Also on test: analysis plan S8 reports corpus gaps to depth 20 from this diagnostic pool (never in the qrels).
     wanted = set(unscored_queries(split))
     queries = {q["qid"]: q for q in read_queries(split)}
     pooled = {r["pair_id"] for r in map(json.loads, (DATA / f"{split}_pool_v1.jsonl").open(encoding="utf-8"))}
@@ -254,10 +253,26 @@ def deep_report(split: str) -> None:
     print(json.dumps(report["readings"]))
 
 
+def pilot_pairs(split: str) -> list[tuple[str, str]]:
+    """(query, document) of every pair on the first pilot sheet, read from the judgements file."""
+    sheet = DATA / f"{split}_pilot_sheet_v1.csv"
+    judged = RESULTS / f"{split}_judgements_v1.jsonl"
+    if not sheet.exists() or not judged.exists():
+        return []
+    ids = {r["pair_id"] for r in csv.DictReader(sheet.open(encoding="utf-8-sig"))}
+    found = {r["pair_id"]: (r["qid"], r["doc_id"]) for r in map(json.loads, judged.open(encoding="utf-8"))}
+    missing = sorted(ids - set(found))
+    if missing:
+        raise SystemExit(f"{len(missing)} pilot pairs have no judgement, e.g. {missing[:3]}")
+    return sorted(found[i] for i in ids)
+
+
 def pool(split: str, depth: int, runs: list[Path]) -> None:
-    if split != "dev":
-        # Test pools come in phase 2, after the analysis plan is committed (src.benchmark.evaluate guards runs).
-        raise SystemExit("only the dev pool is built now")
+    if split == "test":
+        from src.benchmark.evaluate import plan_committed
+
+        if not plan_committed():
+            raise SystemExit("the test pool is built only after docs/plan/analysis_plan.md is committed")
     queries = {q["qid"]: q for q in read_queries(split)}
     runs = runs or sorted(RUNS.glob(f"*_{split}_v1.trec"))
     if not runs:
@@ -267,6 +282,10 @@ def pool(split: str, depth: int, runs: list[Path]) -> None:
         if unknown:
             raise SystemExit(f"{path.name}: query {sorted(unknown)[0]} is not a {split} query")
     best = ranked_pairs(runs, depth, lambda _: True)
+    # The pilot pairs are the judge's validation sample: they stay in the pool (and the qrels) even when no current
+    # run ranks them in its top 10 any more (a linker repair moved q182's, for example).
+    for qid, doc in pilot_pairs(split):
+        best.setdefault((qid, doc), {"best_rank": None, "runs": {"pilot": None}})
     docs = documents({d for _, d in best})
     missing = sorted({d for _, d in best} - set(docs))
     if missing:
@@ -392,6 +411,12 @@ def agreement(split: str, sheet_version: str = "v1") -> None:
             "weighted_kappa_linear": round(
                 float(cohen_kappa_score(author, judge, weights="linear", labels=list(LABELS))), 3
             ),
+            # Unweighted and binary ({0,1} against {2,3}) kappa as well, the forms published judge studies report
+            # (Farzi and Dietz, SIGIR 2025), so this judge can be compared with them.
+            "kappa_unweighted": round(float(cohen_kappa_score(author, judge, labels=list(LABELS))), 3),
+            "kappa_binary_2plus": round(
+                float(cohen_kappa_score([int(x >= 2) for x in author], [int(x >= 2) for x in judge], labels=[0, 1])), 3
+            ),
             "raw_agreement": round(sum(a == j for a, j in zip(author, judge, strict=True)) / len(group), 3),
             "confusion_author_by_judge": [
                 [sum(1 for a, j in zip(author, judge, strict=True) if a == x and j == y) for y in LABELS]
@@ -426,12 +451,15 @@ def agreement(split: str, sheet_version: str = "v1") -> None:
         f"(decision 0022). Judge: {report['judge']['model']} at `{report['judge']['revision']}`, prompt "
         f"{report['judge']['prompt_version']}. Weighted kappa uses linear weights over labels 0-3.",
         "",
-        "| Group | Pairs | Weighted kappa | Raw agreement |",
-        "| --- | --- | --- | --- |",
+        "| Group | Pairs | Weighted kappa | Unweighted kappa | Binary kappa (2+) | Raw agreement |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for name, s in [("overall", report["overall"]), *report["by_query_language"].items()]:
         if s["n"]:
-            lines.append(f"| {name} | {s['n']} | {s['weighted_kappa_linear']} | {s['raw_agreement']} |")
+            lines.append(
+                f"| {name} | {s['n']} | {s['weighted_kappa_linear']} | {s['kappa_unweighted']} | "
+                f"{s['kappa_binary_2plus']} | {s['raw_agreement']} |"
+            )
     lines += ["", "Confusion, overall (rows: author 0-3, columns: judge 0-3):", ""]
     lines += ["| | 0 | 1 | 2 | 3 |", "| --- | --- | --- | --- | --- |"]
     for x, counts in zip(LABELS, report["overall"].get("confusion_author_by_judge", []), strict=False):

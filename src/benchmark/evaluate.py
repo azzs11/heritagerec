@@ -154,6 +154,7 @@ def evaluate(
     groups_path: Path | None = None,
     root: Path = ROOT,
     out_dir: Path = OUT,
+    test_measure: str = str(PRIMARY),
 ) -> dict:
     if split == "test" and not plan_committed(root):
         raise SystemExit(f"Refusing a test-split evaluation: {PLAN} is not committed yet.")
@@ -185,16 +186,18 @@ def evaluate(
     if baseline:
         if baseline not in table:
             raise SystemExit(f"--baseline {baseline} is not one of the runs")
-        base = np.array([table[baseline][str(PRIMARY)][q] for q in query_ids])
+        if test_measure not in {str(m) for m in MEASURES}:
+            raise SystemExit(f"--test-measure must be one of {[str(m) for m in MEASURES]}")
+        base = np.array([table[baseline][test_measure][q] for q in query_ids])
         for sysname in table:
             if sysname == baseline:
                 continue
-            arr = np.array([table[sysname][str(PRIMARY)][q] for q in query_ids])
+            arr = np.array([table[sysname][test_measure][q] for q in query_ids])
             comparisons.append(
                 {
                     "system": sysname,
                     "baseline": baseline,
-                    "measure": str(PRIMARY),
+                    "measure": test_measure,
                     "difference": float((arr - base).mean()),
                     "p": paired_test(arr, base),
                 }
@@ -225,7 +228,12 @@ def evaluate(
             "measures": [str(m) for m in MEASURES],
             "relevant_from_grade": RELEVANT_FROM,
             "bootstrap": {"method": "percentile", "resamples": RESAMPLES, "seed": SEED},
-            "test": {"kind": "paired randomization, two-sided", "resamples": RESAMPLES, "seed": SEED},
+            "test": {
+                "kind": "paired randomization, two-sided",
+                "measure": test_measure,
+                "resamples": RESAMPLES,
+                "seed": SEED,
+            },
             "correction": "Holm, across the comparisons in this file",
         },
         "inputs": {
@@ -271,7 +279,8 @@ def markdown(s: dict) -> str:
             cells.append(f"{v['mean']:.3f} [{v['ci95'][0]:.3f}, {v['ci95'][1]:.3f}]")
         lines.append(f"| {name} | " + " | ".join(cells) + f" | {sys['unjudged_in_top10']} |")
     if s["comparisons"]:
-        lines += ["", f"Paired randomization tests on {s['settings']['primary']}, Holm-corrected:", ""]
+        tested = s["settings"]["test"].get("measure", s["settings"]["primary"])
+        lines += ["", f"Paired randomization tests on {tested}, Holm-corrected:", ""]
         lines += ["| System | Baseline | Difference | p | p (Holm) |", "| --- | --- | --- | --- | --- |"]
         for c in s["comparisons"]:
             lines.append(
@@ -298,8 +307,10 @@ def main() -> None:
     p.add_argument("--runs", type=Path, nargs="+", required=True)
     p.add_argument("--baseline")
     p.add_argument("--groups", type=Path)
+    # The analysis plan tests reach on Recall@100 (H2, H3) and ranking on NDCG@10.
+    p.add_argument("--test-measure", default=str(PRIMARY), help="measure the paired tests use, e.g. R(rel=2)@100")
     a = p.parse_args()
-    s = evaluate(a.name, a.split, a.qrels, a.queries, a.runs, a.baseline, a.groups)
+    s = evaluate(a.name, a.split, a.qrels, a.queries, a.runs, a.baseline, a.groups, test_measure=a.test_measure)
     print(markdown(s))
 
 

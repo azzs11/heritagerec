@@ -43,15 +43,23 @@ def main() -> None:
     p.add_argument("--queries", type=Path, required=True)
     p.add_argument("--regions", action="store_true", help="add region seeds and never seed India (decision 0039)")
     p.add_argument("--periods", action="store_true", help="with --regions: add century seeds too")
+    p.add_argument("--types", action="store_true", help="with --periods: add type-layer class seeds (0042)")
+    p.add_argument("--raw-graph", action="store_true", help="link with the unrepaired gazetteer (decision 0043)")
     a = p.parse_args()
     if a.periods and not a.regions:
         raise SystemExit("--periods goes with --regions")
     rows = list(csv.reader(open(a.queries, encoding="utf-8"), delimiter="\t"))
-    gaz = load()
-    tag = "_rp" if a.periods else ("_r" if a.regions else "")
+    gaz = load(repairs=not a.raw_graph)
+    if a.types and not a.periods:
+        raise SystemExit("--types goes with --regions --periods")
+    tag = "_rpt" if a.types else ("_rp" if a.periods else ("_r" if a.regions else ""))
+    tag += "_raw" if a.raw_graph else ""
+    type_index = region_period.load_types() if a.types else None
     if a.regions:
         regions = region_period.fetch_regions()
         nodes = {json.loads(line)["id"] for line in gzip.open(NODES, "rt", encoding="utf-8")}
+        if a.types:
+            nodes |= {json.loads(line)["id"] for line in gzip.open(region_period.TYPE_LAYER / "nodes.jsonl.gz", "rt")}
     # Resolved, so the report can name the file relative to the repository when the path was given relative.
     out = a.queries.resolve().with_name(f"{a.queries.stem}{tag}_seeds.tsv")
     linked, methods, by_lang = 0, Counter(), Counter()
@@ -63,7 +71,7 @@ def main() -> None:
             result = link(text, gaz)
             if a.regions:
                 found = region_period.find_regions(text, regions)
-                result["seeds"] = region_period.seeds(result["seeds"], text, regions, nodes, a.periods)
+                result["seeds"] = region_period.seeds(result["seeds"], text, regions, nodes, a.periods, type_index)
                 kinds["region named"] += bool(found)
                 kinds["century seeds"] += any(q.startswith("century:") for q in result["seeds"])
             writer.writerow([qid, seeds_cell(result["seeds"])])
