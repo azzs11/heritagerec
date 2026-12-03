@@ -134,3 +134,17 @@ queued, the latter at position 177). The author chose to split the work:
 - On the laptop the search step crashed (segmentation fault) because FAISS and PyTorch each load their own
   OpenMP library on macOS. `dense.py` now sets `OMP_NUM_THREADS=1` on macOS unless it is already set; the
   MiniLM-L6 dev run is byte-identical whether the setting came from the shell or from `dense.py`.
+
+## BGE-M3 search on the laptop: memory and resuming (addendum, 3 Dec 2026)
+
+The BGE-M3 search over the 190 test queries failed twice on the laptop's Apple GPU, both times near the end
+(after 177 and after 184 queries, the second with "MPS backend out of memory"): the sparse and multi-vector
+outputs computed for each query's 3,000 candidates were not released between queries. Rescoring kept every
+ranking in memory until the end, so each failure lost the whole run (about four to six hours).
+
+- `dense.py` now clears the GPU cache after each query.
+- Each query's ranking is appended to `results/retrieval/runs/<run>.partial.jsonl` as soon as it is scored, keyed by
+  query id, query text and the passage file's checksum. A stopped search scores only the queries that are left,
+  and the file is removed once the TREC run is written.
+- Scores do not change: each query is rescored on its own, with the same model, candidates and weights, so a
+  resumed run gives the same rankings as one that ran without stopping. The author approved the change (3 Dec).
