@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Cases: one question read by both lenses. The steps along the top (read, linked, text lens, graph lens, fusion,
+ * verdict) show how the question was handled; the two rankings below show what each lens returned and why.
+ */
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";

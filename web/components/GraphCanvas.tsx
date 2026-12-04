@@ -1,5 +1,8 @@
 "use client";
 
+/**
+ * Draws a graph view on a canvas: nodes sized by importance, toned by kind, with labels for the important ones.
+ */
 import { useEffect, useRef } from "react";
 
 export interface CanvasNode {

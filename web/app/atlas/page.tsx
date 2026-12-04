@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The Atlas: India's placed entities on a map; pick a point and see the places nearest to it, the rings of hexagons
+ * around it, and the facts in the graph that tie them together (decisions 0012, 0034).
+ */
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The search box in the masthead: suggests entities as the reader types in any of the three scripts and opens Cases
+ * for the question.
+ */
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 

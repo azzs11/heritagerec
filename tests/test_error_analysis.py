@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.error_analysis: hop distances from the seeds and the order of the grouping rules."""
+
 from src.benchmark.error_analysis import adjacency, classify, distances
 
 #  seed - e1 - d1      seed - e2 - e3 - d2      d3 (no edges)

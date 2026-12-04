@@ -1,3 +1,5 @@
+"""Tests for src.graph.repair_report: Wilson intervals and which queries the graph repairs reach."""
+
 import pytest
 
 from src.graph import repair_report

@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.primary: the six tests of the frozen plan and one Holm correction across them."""
+
 import pytest
 
 from src.benchmark import primary

@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.sensitivity: relevance levels, recall thresholds and the runs the six tests compare."""
+
 from ir_measures import Qrel
 
 from src.benchmark import sensitivity

@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.linking_loss: what is lost between the author's gold facets and the linker's seeds."""
+
 import numpy as np
 
 from src.benchmark import linking_loss

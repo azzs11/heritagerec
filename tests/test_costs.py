@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.costs: judge costs summed per file, reranking time per query, latency summaries."""
+
 import json
 
 from src.benchmark import costs

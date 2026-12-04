@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.seed_specificity: the router's rule (graph for small neighbourhoods, BM25 otherwise)."""
+
 from src.benchmark.seed_specificity import routed
 
 GRAPH = {"q1": 0.9, "q2": 0.1, "q3": 0.5}

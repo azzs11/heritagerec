@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The two lenses' rankings side by side, with a line joining each document both of them found, so where the text
+ * lens and the graph lens agree or differ can be read at a glance.
+ */
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 

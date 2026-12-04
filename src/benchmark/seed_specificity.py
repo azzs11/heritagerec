@@ -90,8 +90,8 @@ def correlation(graph: dict, text: dict, sizes: dict, measure: str) -> dict:
     qs = [q for q in sorted(graph) if sizes.get(q, {}).get(measure) is not None]
     x = np.log1p([sizes[q][measure] for q in qs])
     y = np.array([graph[q] - text[q] for q in qs])
-    rho = float(spearmanr(x, y).statistic)
-    res = permutation_test((x,), lambda a: spearmanr(a, y).statistic, permutation_type="pairings",
+    rho = float(spearmanr(x, y)[0])  # type: ignore[arg-type]  # scipy types the result loosely
+    res = permutation_test((x,), lambda a: spearmanr(a, y)[0], permutation_type="pairings",
                            n_resamples=RESAMPLES, alternative="two-sided", rng=SEED)  # fmt: skip
     return {"measure": measure, "queries": len(qs), "spearman_rho": rho, "p": float(res.pvalue)}
 
@@ -101,11 +101,12 @@ def fit(split: str) -> dict:
     sizes = neighbourhoods(split)
     best = None
     for m in MEASURES:
-        values = sorted({v[m] for q, v in sizes.items() if q in graph and v[m] is not None})
+        values = sorted({n for q, v in sizes.items() if q in graph and (n := v[m]) is not None})
         for t in [-1, *values]:  # -1: never the graph
             mean = float(np.mean(list(routed(graph, text, sizes, m, t).values())))
             if best is None or mean > best["routed_mean"] + 1e-12:
                 best = {"measure": m, "threshold": t, "routed_mean": mean}
+    assert best is not None  # MEASURES is not empty, and -1 is always tried
     rule = {"fitted": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "split": split, "graph_run": GRAPH,
             "text_run": TEXT, **best, "bm25_mean": float(np.mean(list(text.values()))),
             "graph_mean": float(np.mean(list(graph.values()))),

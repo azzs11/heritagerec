@@ -318,6 +318,8 @@ def figure_primary(rows: list[dict], path: Path) -> None:
 def figure_bars(rows: list[dict], key: str, label: str, title: str, path: Path, groups=None) -> None:
     """Horizontal bars with intervals; `groups` maps a row to (legend label, colour), by default its family."""
     plt = style()
+    from matplotlib.patches import Rectangle
+
     colours = dict(FAMILIES)
     groups = groups or (lambda r: (r["family"], colours[r["family"]]))
     fig, ax = plt.subplots(figsize=(8, 0.32 * len(rows) + 1.2))
@@ -333,7 +335,7 @@ def figure_bars(rows: list[dict], key: str, label: str, title: str, path: Path, 
     ax.set_xlim(0, 1)
     ax.set_title(title, loc="left", fontsize=11)
     seen = dict(groups(r) for r in rows)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in seen.values()]
+    handles = [Rectangle((0, 0), 1, 1, color=c) for c in seen.values()]
     height = 0.32 * len(rows) + 1.2
     fig.legend(handles, list(seen), loc="lower center", ncol=len(seen), frameon=False, fontsize=8.5)
     ax.grid(axis="x", color="#e6e6e6", lw=0.8)

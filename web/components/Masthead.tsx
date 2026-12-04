@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The bar along the top of every page: sections, the search box, and a live count of which parts of the system run
+ * here, which were evaluated offline and which are not built, read from /api/health.
+ */
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";

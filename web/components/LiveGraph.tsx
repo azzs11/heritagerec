@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * A force-directed drawing of a small part of the graph (an ego view, a path, a place's neighbours) on a canvas,
+ * with colours that stay distinct for colour-blind readers and labels that never depend on colour alone.
+ */
 import { useEffect, useRef, useState } from "react";
 
 import type { ImageRef } from "@/lib/api";

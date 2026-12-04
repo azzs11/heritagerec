@@ -43,7 +43,7 @@ def table(per_query: dict[str, dict[str, dict[str, float]]], group_of: dict[str,
     out = {}
     systems = sorted(per_query[MEASURES[0]])
     for g in ("entity", "facets only", "all"):
-        means, losses = {}, {}
+        means, losses, qs = {}, {}, []
         for m in MEASURES:
             vals = per_query[m]
             qs = sorted(q for q in vals[systems[0]] if g == "all" or group_of.get(q) == g)

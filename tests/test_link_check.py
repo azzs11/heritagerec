@@ -1,3 +1,5 @@
+"""Tests for src.corpus.link_check: the hand check of object-to-entity links and its summary."""
+
 import pytest
 
 from src.corpus.link_check import summarise

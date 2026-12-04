@@ -29,7 +29,7 @@ ALPHA = 0.05
 
 
 def detectable(sd: float, n: int, alpha: float, power: float = POWER) -> float:
-    return (norm.ppf(1 - alpha / 2) + norm.ppf(power)) * sd / math.sqrt(n)
+    return float((norm.ppf(1 - alpha / 2) + norm.ppf(power)) * sd / math.sqrt(n))
 
 
 def main() -> None:

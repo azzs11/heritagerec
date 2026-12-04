@@ -1,3 +1,7 @@
+/**
+ * The Guide: a first case in five steps, how to run the site on your own machine, and what each "missing" message
+ * means and how to fix it.
+ */
 import Link from "next/link";
 
 import s from "../pages.module.css";
