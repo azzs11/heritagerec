@@ -52,3 +52,12 @@ and the Space's card. Dependencies come from `uv.lock`, with PyTorch's CPU build
 What goes public with it: corpus v1's records and BM25 indexes, which hold the documents' text under their sources'
 licences (CC BY-SA 4.0, CC BY 4.0, CC0, public domain), each shown on its document page. This is the text the
 release (0011) publishes anyway; the demo publishes nothing else.
+
+## Hosting deferred (addendum, 4 December 2026, later)
+
+Hugging Face now requires a paid PRO subscription for Docker Spaces on its CPU tier (the create call was refused on
+4 December 2026), and the container needs about 1.2 GB of memory (measured with `docker stats`), more than the free
+tiers of Render or Koyeb offer. Google Cloud Run's free tier would fit but needs a billing account and a large upload.
+The author decided on 4 December 2026 not to host the demo for now. The container stays ready and tested: anyone can
+run the full interface locally with one `docker run` (`deploy/README.md`), and the README shows it through
+screenshots and a recorded tour. Hosting can be revisited at release.

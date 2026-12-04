@@ -61,3 +61,20 @@ def test_a_readme_without_markers_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(findings, "README", readme)
     with pytest.raises(SystemExit):
         findings.update_readme("new table")
+
+
+def test_the_readme_results_are_exactly_what_the_committed_files_give(tmp_path):
+    # Rebuilds the README's results block from the committed evaluation files, as `findings --readme` does, and
+    # compares it with the README: a result file changed without regenerating the README fails here.
+    statements = findings.plan_rows()
+    prim = findings.primary("test")
+    summary, rows = findings.systems("test")
+    built = findings.headline("test", prim, rows, findings.judging("test"), summary, statements)
+    readme = findings.README.read_text(encoding="utf-8")
+    block = readme.split("<!-- results:start -->\n", 1)[1].split("\n<!-- results:end -->", 1)[0]
+    assert block == built
+    report = findings.report("test", prim, rows, findings.secondary("test", summary), findings.judging("test"),
+                             summary, statements)  # fmt: skip
+    assert "## Secondary hypotheses" in report and "../../docs/figures/" in report
+    findings.figure_primary(prim, tmp_path / "primary.svg")
+    assert (tmp_path / "primary.svg").read_text().startswith("<?xml")

@@ -117,6 +117,7 @@ cd web && npm ci && npm run dev   # the site, on http://localhost:3000
 ```
 
 Then open **Cases** and ask about *Hoysala temples Belur*, or start from the five-minute tour in the site's Guide.
+Prefer Docker? One container runs the whole interface: see [`deploy/README.md`](deploy/README.md).
 
 <details>
 <summary><b>Reproduce every number (no GPU, no API calls)</b></summary>
@@ -134,22 +135,6 @@ scratch is `bash scripts/build_corpus.sh`: hours on first run, then it replays t
 </details>
 
 <details>
-<summary><b>Explore the graph in Neo4j</b></summary>
-
-The study reads its graph from `data/graph/`, never from a database, but the identical graph loads into Neo4j 5.
-Every relationship keeps its layer, so a query can stay on the core Wikidata layer the results use
-([counts](results/graph/neo4j_v1.md)).
-
-```bash
-uv run python -m src.graph.neo4j_export                # writes data/graph/neo4j_v1/: CSVs, import.sh, schema.cypher, examples.cypher
-sh data/graph/neo4j_v1/import.sh data/graph/neo4j_v1   # in Neo4j Desktop's terminal, with the database stopped
-```
-
-Start the database, run `schema.cypher` (indexes, including a name search across all three scripts), then try
-`examples.cypher`: a temple's ties, documents near a place, the shortest chain of facts between two sites.
-</details>
-
-<details>
 <summary><b>Run the checks</b></summary>
 
 ```bash
@@ -160,6 +145,23 @@ cd web && npm test && npm run e2e       # site unit tests; every page at desktop
 
 CI runs lint, types, tests with coverage, the site build and the browser suite on every push.
 </details>
+
+## See the graph in Neo4j
+
+![Neo4j Browser: the Chennakesava Temple at Belur and its ties, Hampi with its Hindi and Kannada articles, and the shortest chain of facts from Belur to Konark](docs/images/neo4j.gif)
+
+The same graph the study searches loads into Neo4j with one command (Docker only, no install):
+
+```bash
+bash scripts/neo4j_local.sh        # imports the graph, starts Neo4j, prints the node and relationship counts
+```
+
+Open http://localhost:7474, leave the password empty and click **Connect**, then paste a query from
+`data/graph/neo4j_v1/examples.cypher` (the script writes it) and press Cmd/Ctrl+Enter. Watch the last
+query in the video: the shortest chain of facts from Belur to Konark runs through two *centuries*, the kind of hub
+the error analysis blames when graph retrieval loses. Every relationship keeps its layer, so a query can stay on the
+core Wikidata layer the results use ([counts](results/graph/neo4j_v1.md)). Stop it with
+`bash scripts/neo4j_local.sh stop`.
 
 ## Find your way around
 
@@ -185,7 +187,6 @@ v1.0 release the full snapshot and raw responses go to Zenodo with a DOI and the
 manifest in this repository (record counts and SHA-256 checksums) lets anyone check a downloaded copy.
 
 <!-- Add the paper and the Zenodo DOI here at release. -->
-Citation: to be added at release.
-
-<!-- Confirm the author list and order with the co-authors. -->
-**Authors:** Akchhya Singh, with Aryan Anand and the co-authors of the conference version.
+**Author:** Akchhya Singh. This study is a rebuild of the conference version (ICICACS 2026, tag
+[`v0-icicacs-2026`](https://github.com/azzs11/heritagerec/tree/v0-icicacs-2026)) by Aryan Anand and Akchhya Singh,
+whose code is kept in [`legacy/`](legacy/). How to cite the software: [`CITATION.cff`](CITATION.cff).
