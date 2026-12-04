@@ -32,7 +32,12 @@ jobs:
       - name: Install dev dependencies only
         run: uv sync --only-group dev --frozen
       - name: Run tests
-        run: uv run --group dev pytest tests/ -q
+        run: uv run --group dev pytest tests/ -q --cov=src --cov=server --cov-report=term
+      # The coverage table goes on the run's summary page; CI holds the dev dependencies only, so modules that need
+      # the full environment (models, Java) count as uncovered here.
+      - name: Coverage summary
+        if: always()
+        run: uv run --group dev coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
   web:
     name: Web
