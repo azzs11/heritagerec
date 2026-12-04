@@ -471,6 +471,18 @@ def report(split: str, prim, rows, sec, judged, summary, statements) -> str:
         "Labels are LLM-judged; the human validation (S7) is reported separately when the sheets are done.",
         "",
     ]  # fmt: skip
+    # Post hoc reports, listed only when their file exists; each states its own rules and is labelled exploratory.
+    extra = [
+        (f"results/benchmark/sensitivity_{split}_v1.md", "H1-H6 with relevance from grade 1 and from grade 3"),
+        (f"results/benchmark/error_analysis_{split}_v1.md", "where the graph lens wins and loses, with case studies"),
+        ("results/graph/repair_quality_v1.md", "graph repair as a quality result (S9)"),
+        ("results/benchmark/costs_v1.md", "what the study cost, and query latency"),
+    ]
+    present = [(path, what) for path, what in extra if (ROOT / path).exists()]
+    if present:
+        lines += ["## Further analyses (post hoc, exploratory)", ""]
+        lines += [f"- [{what}](../../{path})" for path, what in present]
+        lines.append("")
     return "\n".join(lines)
 
 

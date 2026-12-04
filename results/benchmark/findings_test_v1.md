@@ -1,6 +1,6 @@
 # Findings: test split
 
-Generated 2026-12-04 at commit `640c37c` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
+Generated 2026-12-04 at commit `30805b8` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
 
 ## Headline
 
@@ -77,3 +77,10 @@ Two secondary results stand out. Across scripts: of the relevant documents writt
 ## Judging
 
 16,225 judgements for 16,225 pooled pairs; model google/gemma-4-31b-it; total cost $3.59 (from each judgement's recorded cost). Labels are LLM-judged; the human validation (S7) is reported separately when the sheets are done.
+
+## Further analyses (post hoc, exploratory)
+
+- [H1-H6 with relevance from grade 1 and from grade 3](../../results/benchmark/sensitivity_test_v1.md)
+- [where the graph lens wins and loses, with case studies](../../results/benchmark/error_analysis_test_v1.md)
+- [graph repair as a quality result (S9)](../../results/graph/repair_quality_v1.md)
+- [what the study cost, and query latency](../../results/benchmark/costs_v1.md)
