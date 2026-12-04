@@ -1,0 +1,25 @@
+{
+  "fitted": "2026-12-04T08:12:20Z",
+  "split": "dev",
+  "graph_run": "ppr_rp_hub0",
+  "text_run": "bm25",
+  "measure": "N1",
+  "threshold": 17,
+  "routed_mean": 0.5155039729729729,
+  "bm25_mean": 0.49462094594594586,
+  "graph_mean": 0.3517076486486486,
+  "correlations": [
+    {
+      "measure": "N1",
+      "queries": 34,
+      "spearman_rho": -0.20284549380022043,
+      "p": 0.250974902509749
+    },
+    {
+      "measure": "N2",
+      "queries": 34,
+      "spearman_rho": 0.035162825715648834,
+      "p": 0.8421157884211579
+    }
+  ]
+}

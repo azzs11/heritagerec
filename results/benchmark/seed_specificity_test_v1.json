@@ -1,0 +1,78 @@
+{
+  "generated": "2026-12-04T08:12:26Z",
+  "split": "test",
+  "status": "exploratory, post hoc; rule fitted on dev before this split was scored with it",
+  "rule": {
+    "fitted": "2026-12-04T08:12:20Z",
+    "split": "dev",
+    "graph_run": "ppr_rp_hub0",
+    "text_run": "bm25",
+    "measure": "N1",
+    "threshold": 17,
+    "routed_mean": 0.5155039729729729,
+    "bm25_mean": 0.49462094594594586,
+    "graph_mean": 0.3517076486486486,
+    "correlations": [
+      {
+        "measure": "N1",
+        "queries": 34,
+        "spearman_rho": -0.20284549380022043,
+        "p": 0.250974902509749
+      },
+      {
+        "measure": "N2",
+        "queries": 34,
+        "spearman_rho": 0.035162825715648834,
+        "p": 0.8421157884211579
+      }
+    ]
+  },
+  "queries": 158,
+  "routed_to_graph": 32,
+  "means": {
+    "BM25": 0.4458920569620253,
+    "graph": 0.352067335443038,
+    "routed": 0.47834333544303803,
+    "ceiling (per-query best)": 0.5404303734177215
+  },
+  "tests": [
+    {
+      "comparison": "routed - BM25",
+      "difference": 0.03245127848101266,
+      "ci95": [
+        0.009164111075949371,
+        0.05773776329113924
+      ],
+      "p": 0.007599240075992401,
+      "p_holm": 0.007599240075992401
+    },
+    {
+      "comparison": "routed - graph",
+      "difference": 0.126276,
+      "ci95": [
+        0.08213361265822784,
+        0.17043934367088603
+      ],
+      "p": 0.00019998000199980003,
+      "p_holm": 0.00039996000399960006
+    }
+  ],
+  "correlations": [
+    {
+      "measure": "N1",
+      "queries": 147,
+      "spearman_rho": -0.2842856717494551,
+      "p": 0.0013998600139986002
+    },
+    {
+      "measure": "N2",
+      "queries": 147,
+      "spearman_rho": -0.28076105563549275,
+      "p": 0.0011998800119988001
+    }
+  ],
+  "settings": {
+    "resamples": 10000,
+    "seed": 20261122
+  }
+}
