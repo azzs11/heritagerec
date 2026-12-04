@@ -123,6 +123,11 @@ cd web && npm ci && npm run dev  # the site, on http://localhost:3000`}</pre>
             </td>
           </tr>
           <tr>
+            <td>“evaluated offline”</td>
+            <td>That system was run and judged on the test questions, but needs vectors or a GPU this server does not hold</td>
+            <td>Nothing to fix: its scores are on the Results page</td>
+          </tr>
+          <tr>
             <td>“not built yet”</td>
             <td>That system is planned and has a decision record, but does not exist yet</td>
             <td>Nothing to fix: the seal names the record that describes it</td>

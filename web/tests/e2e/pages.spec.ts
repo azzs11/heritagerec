@@ -74,12 +74,12 @@ test("a document both lenses found is joined across the spine on hover", async (
   await expect(page.locator("svg path[class*='lineLit']")).toHaveCount(1);
 });
 
-test("unbuilt steps say so instead of showing anything", async ({ page }) => {
+test("steps that are not served say so instead of showing anything", async ({ page }) => {
   test.skip(!(await keywordRunning(page)), "keyword search or the corpus is not running");
   await page.goto("/cases/?q=Mughal%20miniature%20painting");
   await settle(page);
-  await expect(page.getByRole("button", { name: /Fusion\s*waiting/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Verdict\s*not measured/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Fusion\s*offline/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Verdict\s*on Results/ })).toBeVisible();
 });
 
 test("the slash key returns to the question", async ({ page }) => {

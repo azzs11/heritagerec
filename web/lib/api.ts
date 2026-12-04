@@ -240,7 +240,7 @@ export interface DocumentView {
 }
 
 export interface PartStatus {
-  status: "ok" | "missing" | "waiting for runs" | "not built yet";
+  status: "ok" | "missing" | "evaluated offline" | "not built yet";
   reason?: string;
   fix?: string;
   see?: string;
@@ -260,6 +260,28 @@ export interface Share {
   n?: number;
   share: number | null;
   ci95: [number, number] | null;
+}
+
+/** The test-split findings (`results/benchmark/findings_test_v1.json`, written by src/benchmark/findings.py; the
+ * README's results section is generated from the same file). */
+export interface Findings {
+  split: string;
+  primary: {
+    hypothesis: string;
+    statement: string;
+    system: string;
+    baseline: string;
+    measure: string;
+    queries: number;
+    difference: number;
+    ci95?: [number, number];
+    groups?: [number, number];
+    p_holm: number;
+    verdict: string;
+  }[];
+  systems: { run: string; name: string; family: string; ndcg: number; ndcg_ci: [number, number]; recall: number; recall_ci: [number, number] }[];
+  secondary: { key: string; statement: string; result: string; source: string }[];
+  judging: { pairs: number; runs: number; cost_usd: number; models: string[] };
 }
 
 /** The interim report (`results/interim/checkpoint_v1.json`, written by src/benchmark/interim.py). A part that is
@@ -378,6 +400,7 @@ export const api = {
   corpusStats: () => get<CorpusStats>("/api/corpus/stats"),
   ledger: () => get<LedgerRow[]>("/api/ledger"),
   results: () => get<InterimReport>("/api/results"),
+  findings: () => get<Findings>("/api/findings"),
   overview: (minSize = 10) => get<Overview>("/api/graph/overview", { min_size: minSize }),
   ego: (id: string, budget?: number, relations?: string, depth?: 1 | 2) =>
     get<EgoView>(`/api/graph/ego/${enc(id)}`, { budget, relations, depth }),
