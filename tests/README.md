@@ -9,6 +9,6 @@ Run all tests with `uv run --group dev pytest tests/`. They need no network.
 | `test_wikipedia_collector.py` | Wikipedia text cleaning and the record schema |
 | `test_met_collector.py`, `test_collectors.py` | Matching rules for museums and libraries, dynasty names, Internet Archive language and licence, repeat scans |
 | `test_link_objects.py` | Gazetteer short forms, qualifiers and longest-match linking |
-| `test_smoke.py`, `test_recommender.py`, `test_monitoring_demo.py` | Conference-version code |
+| `test_smoke.py` | The project's packaging: `pyproject.toml` parses, dev tools are declared, no `requirements.txt` |
 
 `conftest.py` keeps two old scripts out of collection until they are repaired (reasons inside).

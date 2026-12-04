@@ -1,0 +1,538 @@
+{
+  "primary": [
+    {
+      "hypothesis": "H1",
+      "system": "ppr_rp_hub0_test_v1",
+      "baseline": "bm25_test_v1",
+      "measure": "nDCG@10",
+      "queries": 158,
+      "statistic": "mean per-query difference",
+      "difference": -0.09382472151898734,
+      "ci95": [
+        -0.14558013212025317,
+        -0.04278491186708864
+      ],
+      "p": 0.0005999400059994001,
+      "p_holm": 0.0023997600239976003,
+      "verdict": "differs: graph lower"
+    },
+    {
+      "hypothesis": "H2",
+      "system": "rrf_rp_hub0_test_v1",
+      "baseline": "rrf_text_test_v1",
+      "measure": "R(rel=2)@100",
+      "queries": 158,
+      "statistic": "mean per-query difference",
+      "difference": 0.09372768354430379,
+      "ci95": [
+        0.0572132710443038,
+        0.1334679716772152
+      ],
+      "p": 0.00019998000199980003,
+      "p_holm": 0.0011998800119988001,
+      "verdict": "supported"
+    },
+    {
+      "hypothesis": "H3",
+      "system": "rrf_rp_hub0_test_v1",
+      "baseline": "rrf_ent_test_v1",
+      "measure": "R(rel=2)@100",
+      "queries": 158,
+      "statistic": "mean per-query difference",
+      "difference": 0.05610060126582278,
+      "ci95": [
+        0.022492140822784813,
+        0.09207175158227848
+      ],
+      "p": 0.001999800019998,
+      "p_holm": 0.003999600039996,
+      "verdict": "supported"
+    },
+    {
+      "hypothesis": "H4",
+      "system": "bge_reranker_rp_test_v1",
+      "baseline": "bge_m3_all_test_v1",
+      "measure": "nDCG@10",
+      "queries": 158,
+      "statistic": "mean per-query difference",
+      "difference": 0.11736998101265823,
+      "ci95": [
+        0.08782317515822786,
+        0.1481608881329114
+      ],
+      "p": 0.00019998000199980003,
+      "p_holm": 0.0011998800119988001,
+      "verdict": "supported"
+    },
+    {
+      "hypothesis": "H5",
+      "system": "bge_reranker_rp_test_v1",
+      "baseline": "bge_m3_all_translate_test_v1",
+      "measure": "nDCG@10",
+      "queries": 34,
+      "statistic": "mean per-query difference",
+      "difference": 0.0832709411764706,
+      "ci95": [
+        0.015769470588235305,
+        0.14818151029411766
+      ],
+      "p": 0.021397860213978603,
+      "p_holm": 0.021397860213978603,
+      "verdict": "supported"
+    },
+    {
+      "hypothesis": "H6",
+      "system": "ppr_rp_hub0_test_v1",
+      "baseline": "bm25_test_v1",
+      "measure": "nDCG@10",
+      "queries": 158,
+      "statistic": "entity minus no-entity, in the per-query difference",
+      "difference": 0.18763443128234614,
+      "groups": [
+        47,
+        111
+      ],
+      "p": 0.0011998800119988001,
+      "p_holm": 0.0035996400359964006,
+      "verdict": "supported"
+    }
+  ],
+  "systems": [
+    {
+      "run": "ltr_rp_ce_test_v1",
+      "name": "LambdaMART with graph features",
+      "family": "Reranking",
+      "ndcg": 0.6668964997690343,
+      "ndcg_ci": [
+        0.6388498354522011,
+        0.6948283808653579
+      ],
+      "recall": 0.8164424519729749,
+      "recall_ci": [
+        0.7772569915670339,
+        0.853651679527003
+      ]
+    },
+    {
+      "run": "bge_reranker_rp_ctx_test_v1",
+      "name": "Cross-encoder over graph fusion, entity context",
+      "family": "Reranking",
+      "ndcg": 0.6576966053508251,
+      "ndcg_ci": [
+        0.6274795439263275,
+        0.6868952793908589
+      ],
+      "recall": 0.7348306074493174,
+      "recall_ci": [
+        0.6909916426992737,
+        0.7761583003775692
+      ]
+    },
+    {
+      "run": "ltr_rp_ce_nograph_test_v1",
+      "name": "LambdaMART without graph features",
+      "family": "Reranking",
+      "ndcg": 0.6465318316681611,
+      "ndcg_ci": [
+        0.6170280789175191,
+        0.6760774369474766
+      ],
+      "recall": 0.8164424519729749,
+      "recall_ci": [
+        0.7772569915670339,
+        0.853651679527003
+      ]
+    },
+    {
+      "run": "bge_reranker_rp_test_v1",
+      "name": "Cross-encoder over graph fusion",
+      "family": "Reranking",
+      "ndcg": 0.6415120674654936,
+      "ndcg_ci": [
+        0.6104555048194933,
+        0.6723786725604245
+      ],
+      "recall": 0.7348306074493174,
+      "recall_ci": [
+        0.6909916426992737,
+        0.7761583003775692
+      ]
+    },
+    {
+      "run": "bge_reranker_text_test_v1",
+      "name": "Cross-encoder over text fusion",
+      "family": "Reranking",
+      "ndcg": 0.6219888437857116,
+      "ndcg_ci": [
+        0.5920433014709251,
+        0.6525372690056862
+      ],
+      "recall": 0.662778675335269,
+      "recall_ci": [
+        0.6134273905142767,
+        0.7091626265071896
+      ]
+    },
+    {
+      "run": "rrf_facets_rp_hub0_test_v1",
+      "name": "Fusion: BM25 + facet-text BGE-M3 + graph",
+      "family": "Fusion",
+      "ndcg": 0.5605927245962624,
+      "ndcg_ci": [
+        0.5262983386710424,
+        0.5936282271589115
+      ],
+      "recall": 0.7940740416903256,
+      "recall_ci": [
+        0.7519063926590606,
+        0.8340280222562998
+      ]
+    },
+    {
+      "run": "bge_m3_all_facets_test_v1",
+      "name": "BGE-M3 over facet text",
+      "family": "Meaning (dense)",
+      "ndcg": 0.5556262072927345,
+      "ndcg_ci": [
+        0.5215527729414563,
+        0.5891415666796054
+      ],
+      "recall": 0.6431932865472944,
+      "recall_ci": [
+        0.5925869705104523,
+        0.6933292894229109
+      ]
+    },
+    {
+      "run": "rrf_rp_raw_hub0_test_v1",
+      "name": "Fusion: BM25 + BGE-M3 + unrepaired graph",
+      "family": "Fusion",
+      "ndcg": 0.5537158623394333,
+      "ndcg_ci": [
+        0.5187364863033147,
+        0.5877927344932449
+      ],
+      "recall": 0.8164424519729749,
+      "recall_ci": [
+        0.7772569915670339,
+        0.853651679527003
+      ]
+    },
+    {
+      "run": "rrf_rp_hub0_test_v1",
+      "name": "Fusion: BM25 + BGE-M3 + graph",
+      "family": "Fusion",
+      "ndcg": 0.5536776328448223,
+      "ndcg_ci": [
+        0.5187270989500535,
+        0.5877523900601569
+      ],
+      "recall": 0.8164424519729749,
+      "recall_ci": [
+        0.7772569915670339,
+        0.853651679527003
+      ]
+    },
+    {
+      "run": "rrf_test_v1",
+      "name": "Fusion: BM25 + BGE-M3 + PageRank",
+      "family": "Fusion",
+      "ndcg": 0.5412763735967064,
+      "ndcg_ci": [
+        0.5048720296887309,
+        0.5762404686661282
+      ],
+      "recall": 0.7570431539240022,
+      "recall_ci": [
+        0.7119268229984131,
+        0.7992591431452163
+      ]
+    },
+    {
+      "run": "rrf_facets_test_v1",
+      "name": "Fusion: BM25 + facet-text BGE-M3",
+      "family": "Fusion",
+      "ndcg": 0.5356154380522318,
+      "ndcg_ci": [
+        0.5018438531474287,
+        0.5685681730577512
+      ],
+      "recall": 0.718531347007903,
+      "recall_ci": [
+        0.6703547945705831,
+        0.7632521092437213
+      ]
+    },
+    {
+      "run": "rrf_text_test_v1",
+      "name": "Fusion: BM25 + BGE-M3",
+      "family": "Fusion",
+      "ndcg": 0.5307110684739066,
+      "ndcg_ci": [
+        0.49522828255685947,
+        0.5656400489766336
+      ],
+      "recall": 0.7227147857641405,
+      "recall_ci": [
+        0.6740032090003327,
+        0.7672925054111686
+      ]
+    },
+    {
+      "run": "bge_m3_all_test_v1",
+      "name": "BGE-M3",
+      "family": "Meaning (dense)",
+      "ndcg": 0.524142069368749,
+      "ndcg_ci": [
+        0.49011842390699345,
+        0.557813397768695
+      ],
+      "recall": 0.6643617467654159,
+      "recall_ci": [
+        0.6132659635402561,
+        0.7138718245714062
+      ]
+    },
+    {
+      "run": "rrf_ent_test_v1",
+      "name": "Fusion: BM25 + BGE-M3 + entity BM25",
+      "family": "Fusion",
+      "ndcg": 0.517716403835217,
+      "ndcg_ci": [
+        0.4813614789447624,
+        0.5521045799140406
+      ],
+      "recall": 0.7603418742244094,
+      "recall_ci": [
+        0.7135868784085548,
+        0.8033565909651312
+      ]
+    },
+    {
+      "run": "bm25_test_v1",
+      "name": "BM25",
+      "family": "Words",
+      "ndcg": 0.4458920652321865,
+      "ndcg_ci": [
+        0.4087333102184616,
+        0.48148724713451907
+      ],
+      "recall": 0.5537698993033252,
+      "recall_ci": [
+        0.49816356392156735,
+        0.6071209013646842
+      ]
+    },
+    {
+      "run": "bm25_rm3_test_v1",
+      "name": "BM25 + RM3",
+      "family": "Words",
+      "ndcg": 0.43567296869147304,
+      "ndcg_ci": [
+        0.39559528982579784,
+        0.4738785517040967
+      ],
+      "recall": 0.5323306871958331,
+      "recall_ci": [
+        0.4758866231837955,
+        0.5854473707553963
+      ]
+    },
+    {
+      "run": "bm25_ent_a050_test_v1",
+      "name": "BM25, entity-expanded",
+      "family": "Words",
+      "ndcg": 0.4084426984390776,
+      "ndcg_ci": [
+        0.36952132351737826,
+        0.4476902801569479
+      ],
+      "recall": 0.5299431616541286,
+      "recall_ci": [
+        0.47178123435851677,
+        0.5878858590382989
+      ]
+    },
+    {
+      "run": "minilm_l12_multi_test_v1",
+      "name": "MiniLM-L12 (multilingual)",
+      "family": "Meaning (dense)",
+      "ndcg": 0.3541769520110568,
+      "ndcg_ci": [
+        0.31690121418894374,
+        0.39045195347328243
+      ],
+      "recall": 0.3801461993522679,
+      "recall_ci": [
+        0.32572455604200223,
+        0.4352313322937755
+      ]
+    },
+    {
+      "run": "ppr_rp_hub0_test_v1",
+      "name": "PageRank, region + period seeds",
+      "family": "Graph",
+      "ndcg": 0.3520673093887926,
+      "ndcg_ci": [
+        0.3088309967872764,
+        0.3948880673302143
+      ],
+      "recall": 0.28711842487102024,
+      "recall_ci": [
+        0.22730070547733477,
+        0.3473373478927696
+      ]
+    },
+    {
+      "run": "ppr_rp_raw_hub0_test_v1",
+      "name": "PageRank, region + period seeds, unrepaired graph",
+      "family": "Graph",
+      "ndcg": 0.3520673093887926,
+      "ndcg_ci": [
+        0.3088309967872764,
+        0.3948880673302143
+      ],
+      "recall": 0.28711842487102024,
+      "recall_ci": [
+        0.22730070547733477,
+        0.3473373478927696
+      ]
+    },
+    {
+      "run": "e5_large_test_v1",
+      "name": "multilingual-e5-large",
+      "family": "Meaning (dense)",
+      "ndcg": 0.3392440930629951,
+      "ndcg_ci": [
+        0.3067153612547195,
+        0.3713093660365633
+      ],
+      "recall": 0.4987020122722959,
+      "recall_ci": [
+        0.44684048792582376,
+        0.5515444954595371
+      ]
+    },
+    {
+      "run": "minilm_l6_test_v1",
+      "name": "MiniLM-L6",
+      "family": "Meaning (dense)",
+      "ndcg": 0.31616487727170006,
+      "ndcg_ci": [
+        0.2832466446716095,
+        0.3488880295023265
+      ],
+      "recall": 0.3702965005424145,
+      "recall_ci": [
+        0.3179321917485714,
+        0.4224422873072097
+      ]
+    },
+    {
+      "run": "ppr_hub0_test_v1",
+      "name": "PageRank, entity seeds, hubs down",
+      "family": "Graph",
+      "ndcg": 0.2329812329036375,
+      "ndcg_ci": [
+        0.1845344014387828,
+        0.2813608562876863
+      ],
+      "recall": 0.20676397867800697,
+      "recall_ci": [
+        0.15021512769041775,
+        0.2653542011613107
+      ]
+    },
+    {
+      "run": "ppr_test_v1",
+      "name": "PageRank, entity seeds",
+      "family": "Graph",
+      "ndcg": 0.22342127681649948,
+      "ndcg_ci": [
+        0.1785654986701249,
+        0.2682179874455432
+      ],
+      "recall": 0.20251715763621556,
+      "recall_ci": [
+        0.14513654346659027,
+        0.26067527750483116
+      ]
+    }
+  ],
+  "secondary": [
+    {
+      "key": "S1",
+      "result": "sparse minus rich gain -0.037 (p 0.659); slope on coverage +0.033 (p 0.791)",
+      "source": "`test_reach_v1`"
+    },
+    {
+      "key": "S2",
+      "result": "share of other-script relevant documents in the top 100: 0.266 without graph, 0.454 with (+0.189, p < 0.001; 73 queries)",
+      "source": "`reach_test_...json`"
+    },
+    {
+      "key": "S3",
+      "result": "PageRank from the target entity (oracle, 42 queries) vs BM25 +0.120 (p Holm 0.061); vs BGE-M3 -0.024 (p Holm 0.574)",
+      "source": "`test_oracle_v1`"
+    },
+    {
+      "key": "S4",
+      "result": "graph features in LambdaMART +0.020 nDCG@10, 95% interval [+0.008, +0.033] (p 0.003); the plan reads \"adds little\" only if the interval excludes gains above 0.03: it does not",
+      "source": "`test_stack_v1`"
+    },
+    {
+      "key": "S5",
+      "result": "entity context +0.001 nDCG@10 (p 0.894; 73 queries with a relevant document in another script)",
+      "source": "`test_ctx_v1`"
+    },
+    {
+      "key": "S6",
+      "result": "H1's pair: sparse minus rich +0.134 (p 0.194); H5's pair: sparse minus rich -0.172 (p 0.095)",
+      "source": "`test_v1`, `test_translate_v1` tier files"
+    },
+    {
+      "key": "S7",
+      "result": "computed when the two blind validation sheets are filled in",
+      "source": "`validation_test_v1`"
+    },
+    {
+      "key": "S8",
+      "result": "32 of 190 queries have no document judged relevant in the pooled top 10 (the deeper diagnostic pool was built on dev only)",
+      "source": "`test_v1`"
+    },
+    {
+      "key": "S9",
+      "result": "the repairs change the seeds of 1 query, too few for the paired test; the repaired graph's dropped edges reorder the PageRank ranking of 10 queries (exploratory)",
+      "source": "`data/queries/..._repair.tsv`, the two run files"
+    },
+    {
+      "key": "S10",
+      "result": "Recall@100: facts as graph minus facts as text +0.098 (p Holm < 0.001); both minus text +0.076 (p Holm 0.002); both minus graph -0.022 (p 0.088)",
+      "source": "`test_facets_*`"
+    },
+    {
+      "key": "S11",
+      "result": "graph-including minus text-only candidates +0.020 nDCG@10 (p 0.002); sparse minus rich +0.031 (p 0.334)",
+      "source": "`test_ce_reach_v1`"
+    },
+    {
+      "key": "S12",
+      "result": "region and period seeds minus entity seeds +0.119 nDCG@10 (p < 0.001)",
+      "source": "`test_seeding_v1`"
+    },
+    {
+      "key": "S13",
+      "result": "dev only, by design (linking-loss table, decision 0041 addendum)",
+      "source": "`results/benchmark/` dev files"
+    }
+  ],
+  "judging": {
+    "pairs": 16225,
+    "runs": 31,
+    "judgements": 16225,
+    "cost_usd": 3.592007779999991,
+    "models": [
+      "google/gemma-4-31b-it"
+    ]
+  }
+}

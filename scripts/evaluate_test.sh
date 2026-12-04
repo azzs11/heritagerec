@@ -98,5 +98,7 @@ if [ "$PART" = evaluate ] || [ "$PART" = all ]; then
   [ -f data/judging/validation_author_v1.csv ] || run src.benchmark.validation sheet --judge author --runs $systems
   # shellcheck disable=SC2086
   [ -f data/judging/validation_second_v1.csv ] || run src.benchmark.validation sheet --judge second --runs $systems
+  # The findings report, its figures and the README's results section, from the files written above.
+  run src.benchmark.findings --split test --readme
 fi
 echo "== $(date +%H:%M) test evaluation done ($PART)"

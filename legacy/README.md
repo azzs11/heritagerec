@@ -5,10 +5,28 @@ including the ICICACS 2026 conference submission). They are kept here so that
 the conference version remains traceable, but they are **superseded** and must
 not be used as evidence for any new claim.
 
-The current evaluation is being rebuilt from scratch under the upgrade plan
-(see UPGRADE_PLAN.md). Numbers that appear in any new paper must come from
-scripts that regenerate them from a tagged commit, not from files in this
-folder.
+The current study (corpus v1, the 200-query benchmark and the frozen analysis
+plan) was built from scratch; see `docs/plan/specification.md`. Numbers that
+appear in any new paper come from scripts that regenerate them from a tagged
+commit, never from files in this folder.
+
+## conference_v0/
+
+The conference version's code, moved out of the top level on 4 December 2026
+so that the repository's root holds only the current study. Nothing in the
+current study imports it. It is kept unchanged for traceability:
+
+| Path | What it was |
+| --- | --- |
+| `analyze_ground_truth.py`, `evaluate_system.py` | Ground-truth analysis and the single-query evaluation |
+| `config/`, `utils/`, `logs/` | Configuration loader, logging, error handling and monitoring |
+| `evaluation/`, `knowledge_graph/`, `models/` | Evaluation notes, the conference knowledge graph's weights and statistics, the trained ranker |
+| `src/2_preprocessing/` ... `src/7_evaluation/`, `src/fallback/` | The numbered pipeline and the Wikidata fallback |
+| `scripts/`, `tests/`, `github_workflows/release.yml`, `VERSION` | Its tooling, tests and release workflow |
+
+`data/embeddings/`, `data/entity_importance/`, `data/evaluation/`, `data/metadata/`,
+`data/ontology/` and `data/processed/` moved here from the top-level `data/` at
+the same time.
 
 ---
 
