@@ -17,7 +17,7 @@
 | `indexes/` | Lucene indexes for BM25, one per language, rebuilt from the passages | No |
 | `coverage_audit/lists_v1/` | The official monument lists of the coverage audit (decision 0032), one row per entry: `asi_cpm.csv` (ASI centrally protected), `karnataka_state.csv`, `mp_state.csv`, `unesco_ich_india.csv`; rebuilt from the raw lists by `src.coverage_audit.lists` | Yes |
 | `raw/` | Every API response, saved untouched and gzipped, named by a hash of the request | No (archived on Zenodo at release) |
-| `balanced/`, `classified/`, `metadata/`, `ontology/`, `processed/`, `embeddings/`, `evaluation/`, `entity_importance/` | Files of the conference version, superseded by corpus v1 | Some |
+| `balanced/`, `classified/` | The conference version's corpus, superseded by corpus v1; still read by `scripts/audit_corpus.py` and `scripts/cleaning_report.py`, whose audit motivated corpus v1 | Yes |
 
 How corpus v1 is built: `bash scripts/build_corpus.sh` (see the top-level README). What each
 number means: [`docs/data_card.md`](../docs/data_card.md). Every hand change:

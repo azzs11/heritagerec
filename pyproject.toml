@@ -65,6 +65,9 @@ dev = [
 [tool.ruff]
 target-version = "py312"
 line-length = 120
+# The conference version is kept unchanged for traceability, so it is never linted or reformatted.
+extend-exclude = ["legacy"]
+force-exclude = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
@@ -72,13 +75,6 @@ ignore = [
     "E501",   # line too long — too many existing violations; fix separately
 ]
 
-[tool.ruff.lint.per-file-ignores]
-# Pre-existing test files: suppress until they are individually refactored.
-"tests/test_recommender.py"               = ["E402", "I001", "F541"]
-"tests/system_check.py"                   = ["E402", "I001", "F401", "F541", "F841"]
-"tests/test_production_infrastructure.py" = ["F401", "F841", "I001"]
-"tests/test_monitoring_demo.py"           = ["E402", "I001", "F401", "F541", "F811", "F841"]
-"tests/test_concept_similarity.py"        = ["E302", "E722", "F401", "F841", "I001"]
 
 [tool.uv]
 package = false   # research project, not an installable package
