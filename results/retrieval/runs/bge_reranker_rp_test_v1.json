@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-03T21:02:55Z",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "settings": {
+    "depth": 50,
+    "passages_per_doc": 16,
+    "max_length": 512,
+    "aggregate": "MaxP",
+    "entity_context_from": null
+  },
+  "passages_sha256": "c78cbdcdd93e8327c9eb0c9b1e1f67c961f2fde10b289f360bcec7eba2e70ad2",
+  "repo_commit": "336ed4beeab4e96ee4660da3added91889fee4fa",
+  "queries": 190,
+  "pairs_scored": 87524,
+  "documents_without_passages": [],
+  "seconds": 9586.0
+}
