@@ -185,7 +185,6 @@ v1.0 release the full snapshot and raw responses go to Zenodo with a DOI and the
 manifest in this repository (record counts and SHA-256 checksums) lets anyone check a downloaded copy.
 
 <!-- Add the paper and the Zenodo DOI here at release. -->
-Citation: to be added at release.
-
-<!-- Confirm the author list and order with the co-authors. -->
-**Authors:** Akchhya Singh, with Aryan Anand and the co-authors of the conference version.
+**Author:** Akchhya Singh. This study is a rebuild of the conference version (ICICACS 2026, tag
+[`v0-icicacs-2026`](https://github.com/azzs11/heritagerec/tree/v0-icicacs-2026)) by Aryan Anand and Akchhya Singh,
+whose code is kept in [`legacy/`](legacy/). How to cite the software: [`CITATION.cff`](CITATION.cff).

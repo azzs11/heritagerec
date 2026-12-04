@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use HeritageRec's benchmark, code or results, please cite it as below."
+title: "HeritageRec: does graph structure beat text for Indian heritage retrieval?"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Akchhya
+repository-code: "https://github.com/azzs11/heritagerec"
+license: Apache-2.0
+keywords:
+  - information retrieval
+  - knowledge graphs
+  - cultural heritage
+  - Wikidata
+  - multilingual retrieval
+  - Hindi
+  - Kannada
+  - benchmark
+abstract: >-
+  A test collection and study of whether personalised PageRank over a Wikidata knowledge graph finds better
+  documents than text retrieval for Indian heritage questions in English, Hindi and Kannada, under a frozen analysis
+  plan, with coverage bias measured against official monument lists.
+references:
+  - type: software
+    title: "HeritageRec, conference version (ICICACS 2026)"
+    authors:
+      - family-names: Anand
+        given-names: Aryan
+      - family-names: Singh
+        given-names: Akchhya
+    repository-code: "https://github.com/aryananand-04/heritage_doc_recomm"
+    notes: "Superseded; kept in legacy/ for traceability (git tag v0-icicacs-2026)."
