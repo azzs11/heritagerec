@@ -1,0 +1,189 @@
+{
+  "name": "test_seeding_v1",
+  "split": "test",
+  "built": "2026-12-04",
+  "commit": "336ed4beeab4e96ee4660da3added91889fee4fa",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "measure": "nDCG@10",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/test_v1.qrels",
+      "sha256": "b1dfdc8aadf45ded294e77891da0757e0f2f9f21938a25095f3e9bfa4e4afacc"
+    },
+    "queries": {
+      "file": "data/queries/test_v1.tsv",
+      "sha256": "b89e897bda0b382a7e534d6db29c60d568b523899b86ddb48f76ef46fdce318d"
+    }
+  },
+  "queries_scored": 158,
+  "queries_without_relevant_judgement": [
+    "q007",
+    "q009",
+    "q029",
+    "q034",
+    "q049",
+    "q053",
+    "q055",
+    "q056",
+    "q074",
+    "q077",
+    "q080",
+    "q093",
+    "q100",
+    "q114",
+    "q117",
+    "q121",
+    "q122",
+    "q124",
+    "q125",
+    "q146",
+    "q154",
+    "q157",
+    "q159",
+    "q160",
+    "q165",
+    "q176",
+    "q197",
+    "t010",
+    "t015",
+    "t022",
+    "t026",
+    "t035"
+  ],
+  "systems": {
+    "ppr_hub0_test_v1": {
+      "file": "results/retrieval/runs/ppr_hub0_test_v1.trec",
+      "sha256": "d1d8a9c4fa627a264ff1c4fd72675e0518dfb47178a7d5a4894df9f0192ee011",
+      "queries_answered": 135,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.2329812329036375,
+          "ci95": [
+            0.1845344014387828,
+            0.2813608562876863
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.09620253164556962,
+          "ci95": [
+            0.06455696202531645,
+            0.13037974683544304
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.15305884782090928,
+          "ci95": [
+            0.10541067356585687,
+            0.20215039240992938
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.20676397867800697,
+          "ci95": [
+            0.15021512769041775,
+            0.2653542011613107
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.2185126582278481,
+          "ci95": [
+            0.15679984177215192,
+            0.2824367088607595
+          ]
+        },
+        "Judged@10": {
+          "mean": 0.8544303797468354,
+          "ci95": [
+            0.7974683544303798,
+            0.9050632911392406
+          ]
+        }
+      }
+    },
+    "ppr_rp_hub0_test_v1": {
+      "file": "results/retrieval/runs/ppr_rp_hub0_test_v1.trec",
+      "sha256": "f2afafd8de7c6a0e9ec9090eac05ce6023911babfd7a204debf9c890e1b6f0f7",
+      "queries_answered": 147,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.3520673093887926,
+          "ci95": [
+            0.3088309967872764,
+            0.3948880673302143
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.12025316455696203,
+          "ci95": [
+            0.08731012658227874,
+            0.15569620253164557
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.16901085338936858,
+          "ci95": [
+            0.12161705871459128,
+            0.21814800991466524
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.28711842487102024,
+          "ci95": [
+            0.22730070547733477,
+            0.3473373478927696
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.2570675105485232,
+          "ci95": [
+            0.1933016877637131,
+            0.32104562236286915
+          ]
+        },
+        "Judged@10": {
+          "mean": 0.930379746835443,
+          "ci95": [
+            0.8860759493670886,
+            0.9683544303797469
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "ppr_rp_hub0_test_v1",
+      "baseline": "ppr_hub0_test_v1",
+      "measure": "nDCG@10",
+      "difference": 0.1190860764851551,
+      "p": 0.00019998000199980003,
+      "p_holm": 0.00019998000199980003
+    }
+  ],
+  "groups": {}
+}

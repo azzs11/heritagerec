@@ -1,0 +1,156 @@
+{
+  "name": "test_ctx_v1",
+  "split": "test",
+  "built": "2026-12-04",
+  "commit": "336ed4beeab4e96ee4660da3added91889fee4fa",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "measure": "nDCG@10",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/test_v1.qrels",
+      "sha256": "b1dfdc8aadf45ded294e77891da0757e0f2f9f21938a25095f3e9bfa4e4afacc"
+    },
+    "queries": {
+      "file": "data/queries/test_v1_cross_script.tsv",
+      "sha256": "1cf653a18a8e535b578cc958b8a33b975fd803ac7e9f9123d00eb6d699f6b5ad"
+    }
+  },
+  "queries_scored": 73,
+  "queries_without_relevant_judgement": [],
+  "systems": {
+    "bge_reranker_rp_test_v1": {
+      "file": "results/retrieval/runs/bge_reranker_rp_test_v1.trec",
+      "sha256": "14674a36048e79345e26d87274b540e5a2b33b428e6a34d3cfbaa87ed6fcd11e",
+      "queries_answered": 73,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.6503656623359865,
+          "ci95": [
+            0.6065204573306683,
+            0.692534274517962
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.37534246575342467,
+          "ci95": [
+            0.30410958904109586,
+            0.44931506849315067
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.3727872813317297,
+          "ci95": [
+            0.3072149654383833,
+            0.44078434644392506
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.6403571714226225,
+          "ci95": [
+            0.5756601924572498,
+            0.7024494261553603
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.6251793868232225,
+          "ci95": [
+            0.5325179386823223,
+            0.7135371819960861
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "bge_reranker_rp_ctx_test_v1": {
+      "file": "results/retrieval/runs/bge_reranker_rp_ctx_test_v1.trec",
+      "sha256": "61b38f0b08a62abfa70ce8787f667bff736539de31fe0cd98517ac56e25c0996",
+      "queries_answered": 73,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.6514322620022817,
+          "ci95": [
+            0.6089144631056208,
+            0.691761716778736
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.38904109589041097,
+          "ci95": [
+            0.3178082191780822,
+            0.4602739726027397
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.3877765033799487,
+          "ci95": [
+            0.3212136387110379,
+            0.4556577090430787
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.6403571714226225,
+          "ci95": [
+            0.5756601924572498,
+            0.7024494261553603
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.6757555990432702,
+          "ci95": [
+            0.5834420526201349,
+            0.7634711350293543
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "bge_reranker_rp_ctx_test_v1",
+      "baseline": "bge_reranker_rp_test_v1",
+      "measure": "nDCG@10",
+      "difference": 0.0010665996662952548,
+      "p": 0.8937106289371063,
+      "p_holm": 0.8937106289371063
+    }
+  ],
+  "groups": {}
+}

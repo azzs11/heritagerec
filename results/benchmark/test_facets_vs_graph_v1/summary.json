@@ -1,0 +1,189 @@
+{
+  "name": "test_facets_vs_graph_v1",
+  "split": "test",
+  "built": "2026-12-04",
+  "commit": "336ed4beeab4e96ee4660da3added91889fee4fa",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "primary": "nDCG@10",
+    "measures": [
+      "nDCG@10",
+      "P(rel=2)@5",
+      "AP(rel=2)@100",
+      "R(rel=2)@100",
+      "RR(rel=2)@10",
+      "Judged@10"
+    ],
+    "relevant_from_grade": 2,
+    "bootstrap": {
+      "method": "percentile",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "test": {
+      "kind": "paired randomization, two-sided",
+      "measure": "R(rel=2)@100",
+      "resamples": 10000,
+      "seed": 20261122
+    },
+    "correction": "Holm, across the comparisons in this file"
+  },
+  "inputs": {
+    "qrels": {
+      "file": "data/qrels/test_v1.qrels",
+      "sha256": "b1dfdc8aadf45ded294e77891da0757e0f2f9f21938a25095f3e9bfa4e4afacc"
+    },
+    "queries": {
+      "file": "data/queries/test_v1.tsv",
+      "sha256": "b89e897bda0b382a7e534d6db29c60d568b523899b86ddb48f76ef46fdce318d"
+    }
+  },
+  "queries_scored": 158,
+  "queries_without_relevant_judgement": [
+    "q007",
+    "q009",
+    "q029",
+    "q034",
+    "q049",
+    "q053",
+    "q055",
+    "q056",
+    "q074",
+    "q077",
+    "q080",
+    "q093",
+    "q100",
+    "q114",
+    "q117",
+    "q121",
+    "q122",
+    "q124",
+    "q125",
+    "q146",
+    "q154",
+    "q157",
+    "q159",
+    "q160",
+    "q165",
+    "q176",
+    "q197",
+    "t010",
+    "t015",
+    "t022",
+    "t026",
+    "t035"
+  ],
+  "systems": {
+    "rrf_rp_hub0_test_v1": {
+      "file": "results/retrieval/runs/rrf_rp_hub0_test_v1.trec",
+      "sha256": "b6fff1c8468ba28545fc58b655614c99e336d378919f8dda6e95fbd7f1a38417",
+      "queries_answered": 158,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5536776328448223,
+          "ci95": [
+            0.5187270989500535,
+            0.5877523900601569
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.23797468354430382,
+          "ci95": [
+            0.2,
+            0.2759493670886076
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.2995490120528007,
+          "ci95": [
+            0.2567482271662765,
+            0.34258926007961304
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.8164424519729749,
+          "ci95": [
+            0.7772569915670339,
+            0.853651679527003
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4632760699216395,
+          "ci95": [
+            0.40014516777175013,
+            0.5252148005826804
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "rrf_facets_rp_hub0_test_v1": {
+      "file": "results/retrieval/runs/rrf_facets_rp_hub0_test_v1.trec",
+      "sha256": "cfa63f1f33dd8f7802c2a26f575741e033e508349002c7ab610e952e7b6730c2",
+      "queries_answered": 158,
+      "unjudged_in_top10": 0,
+      "measures": {
+        "nDCG@10": {
+          "mean": 0.5605927245962624,
+          "ci95": [
+            0.5262983386710424,
+            0.5936282271589115
+          ]
+        },
+        "P(rel=2)@5": {
+          "mean": 0.24430379746835443,
+          "ci95": [
+            0.2063291139240506,
+            0.28227848101265823
+          ]
+        },
+        "AP(rel=2)@100": {
+          "mean": 0.3009563477142541,
+          "ci95": [
+            0.2575025607048047,
+            0.3442382312114442
+          ]
+        },
+        "R(rel=2)@100": {
+          "mean": 0.7940740416903256,
+          "ci95": [
+            0.7519063926590606,
+            0.8340280222562998
+          ]
+        },
+        "RR(rel=2)@10": {
+          "mean": 0.4686030741410488,
+          "ci95": [
+            0.40581675708257986,
+            0.5303281972071529
+          ]
+        },
+        "Judged@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "system": "rrf_facets_rp_hub0_test_v1",
+      "baseline": "rrf_rp_hub0_test_v1",
+      "measure": "R(rel=2)@100",
+      "difference": -0.022368410282649364,
+      "p": 0.08819118088191182,
+      "p_holm": 0.08819118088191182
+    }
+  ],
+  "groups": {}
+}
