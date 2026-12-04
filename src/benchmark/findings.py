@@ -514,7 +514,10 @@ def main() -> None:
 
     out = RESULTS / f"findings_{a.split}_v1"
     out.with_suffix(".md").write_text(report(a.split, prim, rows, sec, judged, summary, statements), encoding="utf-8")
-    out.with_suffix(".json").write_text(json.dumps({"primary": prim, "systems": rows, "secondary": sec,
+    # The interface's Results page reads this file, so each hypothesis carries the plan's own statement of it.
+    stated = lambda rs, key: [{**r, "statement": statements.get(r[key], "")} for r in rs]  # noqa: E731
+    out.with_suffix(".json").write_text(json.dumps({"split": a.split, "primary": stated(prim, "hypothesis"),
+                                                    "systems": rows, "secondary": stated(sec, "key"),
                                                     "judging": judged}, indent=2) + "\n", encoding="utf-8")  # fmt: skip
     if a.readme:
         update_readme(headline(a.split, prim, rows, judged, summary, statements))

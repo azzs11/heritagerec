@@ -1,6 +1,6 @@
 # Findings: test split
 
-Generated 2026-12-04 at commit `fcdcd08` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
+Generated 2026-12-04 at commit `640c37c` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
 
 ## Headline
 
