@@ -187,7 +187,7 @@ Benchmark: 200 queries (40 in Hindi or Kannada), LLM-generated and author-curate
 | Figure: graph schema | Node and edge types |
 | Figure: worked example | One query, its results, and their explanations |
 
-**Release (decision 0011).** Code, corpus snapshot, queries, qrels and run files archived on Zenodo with a DOI; the benchmark also on Hugging Face Datasets, with a loader that returns ranx-compatible qrels and runs. An interface with a graph explorer, an atlas and stage-by-stage ranking explanations is accepted (decisions 0012, 0025), hosted on Hugging Face Spaces.
+**Release (decision 0011).** Code, corpus snapshot, queries, qrels and run files archived on Zenodo with a DOI; the benchmark also on Hugging Face Datasets, with a loader that returns ranx-compatible qrels and runs. An interface with a graph explorer, an atlas and stage-by-stage ranking explanations is accepted (decisions 0012, 0025), packaged as one Docker image (hosting deferred, decision 0012 addendum of 4 December 2026).
 
 What makes the work remarkable is the design, not a promised number: six document types in one graph, cross-lingual retrieval through language-independent entities, a graph kept separate from text so the comparison is clean, explanations whose faithfulness is measured, and a public benchmark with a DOI.
 
