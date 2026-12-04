@@ -1,0 +1,9 @@
+{
+  "k": 60,
+  "depth": 100,
+  "runs": {
+    "results/retrieval/runs/bm25_test_v1.trec": "a84df29a1f06d19092867a5318ffd9c93a5fcfafeb26d40742d2caa9d58d461f",
+    "results/retrieval/runs/bge_m3_all_test_v1.trec": "dd0165625679a8b39248f616a2a2249356e0147c5cf42b7a40e09d54b16db084",
+    "results/retrieval/runs/ppr_test_v1.trec": "ad59803ec5bdb8014bd250d54cffab47954127f7fd4d52171b255380667eba31"
+  }
+}

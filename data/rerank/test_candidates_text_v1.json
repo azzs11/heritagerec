@@ -1,0 +1,5 @@
+{
+  "from": "results/retrieval/runs/rrf_text_test_v1.trec",
+  "sha256": "25f9acd4328984c0eb343aa387866c659b7eff48cd8a71c2c7032de98e4d0e40",
+  "depth": 50
+}
