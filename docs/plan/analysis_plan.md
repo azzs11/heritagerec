@@ -145,4 +145,14 @@ Computed by `src/benchmark/evaluate.py` with ir-measures (trec_eval's code); non
 
 ## 8. Deviations
 
-None yet. Every change after freezing is added here with its date and reason.
+Every change and every unplanned event after freezing, with its date and reason. None of them changed a
+hypothesis, a system, a setting, a measure or a test.
+
+| Date | What happened | Effect on the results |
+| --- | --- | --- |
+| 2-3 Dec 2026 | BGE-M3's test search stopped twice on the laptop's GPU, out of memory, after most queries. `src/retrieval/dense.py` now frees the GPU cache after each query and saves each query's ranking so a stopped search resumes (decision 0024 addendum, 3 Dec) | None intended: each query is rescored on its own with the same model, candidates and weights. The test run was produced by the resumable code |
+| 3 Dec 2026 | Run order changed: every system except the three cross-encoder runs was run, pooled and judged first, then the cross-encoder runs | None: the same runs, pooled into one pool and judged by the same judge before any primary test |
+| 3 Dec 2026 | An interim evaluation of the systems run so far (no cross-encoder or LambdaMART) was computed and seen (`results/benchmark/test_interim_v1/`) before the full evaluation | None: nothing was changed after it; the full evaluation used the plan's scripts unchanged. Kept for the record |
+| 3-4 Dec 2026 | Test judging stopped three times at OpenRouter spending limits (workspace monthly, workspace lifetime, key) and resumed after the author raised them | None: no pair was skipped; the final pool has no unjudged pair (`results/judging/test_pool_v1.json`); costs are in the judgement file |
+| 4 Dec 2026 | Corpus v1 fixed as the study corpus; the roadmap's later corpus work becomes v2, exploratory (decision 0045) | Makes explicit the corpus the test results describe |
+| 4 Dec 2026 | S9's paired test could not be run: the repairs change the linked seeds of only one test query, and a paired test needs at least two (`scripts/evaluate_test.sh` skips it) | The count and the effect over all queries are reported, as the plan asks (raw and repaired PageRank runs are both in `results/benchmark/test_v1/`). The repaired graph's dropped edges also reorder some other queries' PageRank rankings without changing their seeds; this is reported as post hoc exploratory, with the repairs' effect on the graph itself |
