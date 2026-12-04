@@ -100,5 +100,9 @@ if [ "$PART" = evaluate ] || [ "$PART" = all ]; then
   [ -f data/judging/validation_second_v1.csv ] || run src.benchmark.validation sheet --judge second --runs $systems
   # The findings report, its figures and the README's results section, from the files written above.
   run src.benchmark.findings --split test --readme
+  # Post hoc, exploratory: H1-H6 at relevance from grade 1 and from grade 3 (the frozen level is checked to match),
+  # and what the study cost (latency is measured separately with --latency, on the machine that serves the demo).
+  run src.benchmark.sensitivity --split test
+  run src.benchmark.costs
 fi
 echo "== $(date +%H:%M) test evaluation done ($PART)"
