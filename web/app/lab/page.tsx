@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The Lab: small live experiments that show where each lens breaks (the Hindi stemmer collision, the words RM3 adds,
+ * a path that only a hub joins), each run against the real server, not a recording.
+ */
 import Link from "next/link";
 
 import { Load, MarginNote, Seal } from "@/components/ui";

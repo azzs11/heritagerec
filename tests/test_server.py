@@ -7,6 +7,7 @@ Three layers:
 The fuzz tests send arbitrary input and fail on any 500.
 """
 
+import json
 import os
 from collections import defaultdict
 from pathlib import Path
@@ -121,10 +122,21 @@ def graph_client():
 def test_health_names_every_part_and_what_is_not_built(graph_client):
     h = graph_client.get("/api/health").json()
     assert h["graph"]["status"] == "ok" and h["keyword"]["status"] == "missing"
-    assert h["keyword"]["fix"] and h["planned"]["dense"]["status"] == "waiting for runs"
+    assert h["keyword"]["fix"] and h["planned"]["dense"]["status"] == "evaluated offline"
     assert h["planned"]["recommender"]["status"] == "not built yet"
-    # The graph lens runs (linker and PageRank) but is not measured until the dev queries are judged.
-    assert h["graph_lens"]["status"] == "ok" and h["graph_lens"]["evaluated"] is False
+    # The graph lens runs here, and counts as measured once the test findings exist.
+    assert h["graph_lens"]["status"] == "ok"
+    assert h["graph_lens"]["evaluated"] is (ROOT / "results/benchmark/findings_test_v1.json").exists()
+
+
+def test_findings_are_served_from_the_file_the_readme_reads(graph_client):
+    path = ROOT / "results/benchmark/findings_test_v1.json"
+    r = graph_client.get("/api/findings")
+    if not path.exists():
+        assert r.status_code == 503 and r.json()["detail"]["fix"]
+        return
+    assert r.json() == json.loads(path.read_text(encoding="utf-8"))
+    assert [h["hypothesis"] for h in r.json()["primary"]] == ["H1", "H2", "H3", "H4", "H5", "H6"]
 
 
 def test_search_without_its_part_says_why(graph_client):
@@ -347,3 +359,18 @@ def test_a_hub_never_lends_a_document_its_picture_or_its_place(graph_client):
     d = graph_client.get("/api/documents/internet_archive:imperialgazette01meyegoog").json()
     assert "image" not in d or d["image"].get("of") != "Q668"
     assert d["portrait"].get("place") != "Q668"
+
+
+def test_the_release_serves_the_site_and_the_api_from_one_origin(tmp_path):
+    (tmp_path / "index.html").write_text("<!doctype html><title>HeritageRec</title>", encoding="utf-8")
+    (tmp_path / "graph").mkdir()
+    (tmp_path / "graph" / "index.html").write_text("<!doctype html><title>Graph</title>", encoding="utf-8")
+    client = TestClient(create_app(use_keyword=False, site=tmp_path))
+    assert "HeritageRec" in client.get("/").text
+    assert "Graph" in client.get("/graph/").text
+    assert client.get("/api/health").headers["content-type"].startswith("application/json")
+
+
+def test_a_site_folder_without_a_build_is_refused(tmp_path):
+    with pytest.raises(SystemExit):
+        create_app(use_keyword=False, site=tmp_path)

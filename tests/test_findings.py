@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.findings: verdicts, p-value wording, the plan's statements and the README section."""
+
 import pytest
 
 from src.benchmark import findings

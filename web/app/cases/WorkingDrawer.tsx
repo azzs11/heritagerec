@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The "why here? show the working" drawer: for the text lens, each word's share of the BM25 score; for the graph
+ * lens, the seeds, settings and path that brought the document up.
+ */
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";

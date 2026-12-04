@@ -1,5 +1,8 @@
 "use client";
 
+/**
+ * Loading state for one API call, typed so a page must handle loading, ready, unavailable, refused and failed.
+ */
 import { useEffect, useState } from "react";
 
 import { Refused, Unavailable } from "./api";

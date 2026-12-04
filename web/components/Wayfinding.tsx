@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Wayfinding shared by every page: the reader's trail, the one voice for "nothing here" moments, and links onward so
+ * no page is a dead end.
+ */
 import Link from "next/link";
 import type { ReactNode } from "react";
 

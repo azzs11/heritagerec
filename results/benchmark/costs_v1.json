@@ -1,0 +1,178 @@
+{
+  "generated": "2026-12-04T07:48:54Z",
+  "commit": "640c37cc5a7db6d01df8c0da749dd952c37e85ce",
+  "judging": [
+    {
+      "file": "results/judging/dev_deep_judgements_v1.jsonl",
+      "pairs": 1201,
+      "usd": 0.2563,
+      "usd_per_1000_pairs": 0.2134,
+      "input_tokens": 1216940,
+      "output_tokens": 219005,
+      "models": [
+        "google/gemma-4-31b-it"
+      ]
+    },
+    {
+      "file": "results/judging/dev_judgements_v1.jsonl",
+      "pairs": 5750,
+      "usd": 1.1654,
+      "usd_per_1000_pairs": 0.2027,
+      "input_tokens": 5410903,
+      "output_tokens": 1056658,
+      "models": [
+        "google/gemma-4-31b-it"
+      ]
+    },
+    {
+      "file": "results/judging/discarded/dev_pilot_max160_v1.jsonl",
+      "pairs": 100,
+      "usd": 0.0241,
+      "usd_per_1000_pairs": 0.2408,
+      "input_tokens": 134319,
+      "output_tokens": 14272,
+      "models": [
+        "google/gemma-4-31b-it"
+      ]
+    },
+    {
+      "file": "results/judging/test_judgements_v1.jsonl",
+      "pairs": 16225,
+      "usd": 3.592,
+      "usd_per_1000_pairs": 0.2214,
+      "input_tokens": 17201670,
+      "output_tokens": 3001022,
+      "models": [
+        "google/gemma-4-31b-it"
+      ]
+    }
+  ],
+  "judging_total": {
+    "pairs": 23276,
+    "usd": 5.04
+  },
+  "encoding": [
+    {
+      "file": "results/retrieval/dense_bge_m3_facets_v1.json",
+      "model": "BAAI/bge-m3",
+      "passages": 282274,
+      "seconds": 7665.3,
+      "device": "Apple M5 GPU (MPS)",
+      "dtype": "float16"
+    },
+    {
+      "file": "results/retrieval/dense_bge_m3_v1.json",
+      "model": "BAAI/bge-m3",
+      "passages": 282274,
+      "seconds": 8316.1,
+      "device": "Apple M5 GPU (MPS)",
+      "dtype": "float16"
+    },
+    {
+      "file": "results/retrieval/dense_e5_large_v1.json",
+      "model": "intfloat/multilingual-e5-large",
+      "passages": 282274,
+      "seconds": 9159.7,
+      "device": "Apple M5 GPU (MPS)",
+      "dtype": "float16"
+    },
+    {
+      "file": "results/retrieval/dense_minilm_l12_multi_v1.json",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "passages": 282274,
+      "seconds": 314.8,
+      "device": "Apple M5 GPU (MPS)",
+      "dtype": "float16"
+    },
+    {
+      "file": "results/retrieval/dense_minilm_l6_v1.json",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "passages": 282274,
+      "seconds": 149.7,
+      "device": "Apple M5 GPU (MPS)",
+      "dtype": "float16"
+    }
+  ],
+  "reranking": [
+    {
+      "file": "results/retrieval/runs/bge_reranker_rp_ctx_dev_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 48,
+      "pairs": 20882,
+      "seconds": 2652.2,
+      "seconds_per_query": 55.3
+    },
+    {
+      "file": "results/retrieval/runs/bge_reranker_rp_ctx_test_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 190,
+      "pairs": 87524,
+      "seconds": 10629.7,
+      "seconds_per_query": 55.9
+    },
+    {
+      "file": "results/retrieval/runs/bge_reranker_rp_dev_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 48,
+      "pairs": 20882,
+      "seconds": 2597.4,
+      "seconds_per_query": 54.1
+    },
+    {
+      "file": "results/retrieval/runs/bge_reranker_rp_test_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 190,
+      "pairs": 87524,
+      "seconds": 9586.0,
+      "seconds_per_query": 50.5
+    },
+    {
+      "file": "results/retrieval/runs/bge_reranker_text_dev_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 48,
+      "pairs": 24529,
+      "seconds": 3009.7,
+      "seconds_per_query": 62.7
+    },
+    {
+      "file": "results/retrieval/runs/bge_reranker_text_test_v1.json",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "queries": 190,
+      "pairs": 101964,
+      "seconds": 10832.5,
+      "seconds_per_query": 57.0
+    }
+  ],
+  "latency": {
+    "split": "test",
+    "server_load_seconds": 6.4,
+    "hardware": {
+      "machine": "arm64",
+      "system": "macOS-27.0-arm64-arm-64bit",
+      "chip": "Apple M5",
+      "memory_gb": 16,
+      "python": "3.12.16"
+    },
+    "systems": {
+      "bm25": {
+        "queries": 190,
+        "median_ms": 360.9,
+        "p95_ms": 466.1,
+        "max_ms": 519.8
+      },
+      "bm25_rm3": {
+        "queries": 190,
+        "median_ms": 352.1,
+        "p95_ms": 446.4,
+        "max_ms": 471.1
+      },
+      "graph_ppr": {
+        "queries": 175,
+        "median_ms": 431.0,
+        "p95_ms": 1190.6,
+        "max_ms": 1312.6
+      }
+    },
+    "note": "Through the FastAPI app in-process (no network); graph ranking uses the first ten seeds"
+  }
+}

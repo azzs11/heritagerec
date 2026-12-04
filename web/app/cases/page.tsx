@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Cases: one question read by both lenses. The steps along the top (read, linked, text lens, graph lens, fusion,
+ * verdict) show how the question was handled; the two rankings below show what each lens returned and why.
+ */
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -193,21 +197,27 @@ function Case({
     {
       key: "fusion",
       name: "Fusion",
-      value: "waiting",
+      value: "offline",
       state: "missing",
       detail: (
         <p>
-          Reciprocal rank fusion, the reranker and LambdaMART are written and tested (decision 0008); they run once the
-          dense runs and the relevance labels are back, and are not wired into this page yet.
+          Reciprocal rank fusion, the cross-encoder and LambdaMART were run and judged on the test questions (decisions
+          0008, 0037), but are not served on this page: they need the passage vectors or a GPU. Their scores are on the{" "}
+          <Link href="/results/">Results</Link> page.
         </p>
       ),
     },
     {
       key: "verdict",
       name: "Verdict",
-      value: "not measured",
-      state: "missing",
-      detail: <p>Which lens is better needs the benchmark&apos;s judged questions; until then nothing is declared here.</p>,
+      value: "on Results",
+      state: "pending",
+      detail: (
+        <p>
+          Which lens is better is measured over the judged test questions, not on one question: see the six tests of the
+          analysis plan on the <Link href="/results/">Results</Link> page.
+        </p>
+      ),
     },
   ];
 

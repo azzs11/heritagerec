@@ -10,22 +10,28 @@ Run: uv run python -m server  (then open http://127.0.0.1:8000/docs for the rout
 import hashlib
 import json
 import re
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from server import graph_rank as graph_rank_module
 from server import graph_views, keyword
 from server.components import LANGS, Corpus, Graph, Keyword, Missing, Paths, load
 from src.retrieval.passages import passages
 
+# How the interface names a system it does not run (server.components, parts["planned"]).
+STATUS = {"offline": "evaluated offline", "not built": "not built yet"}
+
 PAGE_MAX = 50
 QUERY_MAX_CHARS = 500
 
 
-def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
+def create_app(paths: Paths = Paths(), use_keyword: bool = True, site: Path | None = None) -> FastAPI:
+    """The API; with `site`, also the static web export (web/out), so one process serves the whole release."""
     parts = load(paths, keyword=use_keyword)
     app = FastAPI(title="HeritageRec", version="0.1", docs_url="/docs", redoc_url=None)
     # The web app's development server runs on another port; the release serves both from one origin.
@@ -105,17 +111,14 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
         out = {}
         for name in ("corpus", "graph", "keyword"):
             out[name] = parts[name].status()
-        # Built and running, but not yet measured: they need the dev queries and their judgements.
+        # Built and running here, and measured on the test queries as PageRank from region and period seeds (H1).
         if not isinstance(parts["graph"], Missing):
             out["graph_lens"] = {
                 "status": "ok",
                 "parts": "query linker (0026) and personalised PageRank (0027)",
-                "evaluated": False,
+                "evaluated": (paths.results / "benchmark/findings_test_v1.json").exists(),
             }
-        out["planned"] = {
-            k: {"status": "waiting for runs" if state == "waiting" else "not built yet", "see": see}
-            for k, (state, see) in parts["planned"].items()
-        }
+        out["planned"] = {k: {"status": STATUS[state], "see": see} for k, (state, see) in parts["planned"].items()}
         return out
 
     @app.get("/api/corpus/stats")
@@ -151,6 +154,22 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
                 row.update({k: data[k] for k in ("built", "commit") if k in data and isinstance(data[k], str)})
             rows.append(row)
         return rows
+
+    @app.get("/api/findings")
+    def findings() -> dict:
+        """The test-split findings, exactly as `src/benchmark/findings.py` wrote them (the README reads the same
+        file): the six primary tests with their Holm-corrected p-values, every system, the secondary hypotheses."""
+        path = paths.results / "benchmark/findings_test_v1.json"
+        if not path.exists():
+            raise HTTPException(
+                503,
+                detail={
+                    "part": "findings",
+                    "reason": "the test findings have not been generated",
+                    "fix": "uv run python -m src.benchmark.findings --split test",
+                },
+            )
+        return json.loads(path.read_text(encoding="utf-8"))
 
     @app.get("/api/results")
     def results() -> dict:
@@ -371,7 +390,7 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
             planned = parts["planned"].get(system.split("_")[0])
             if planned:
                 state, see = planned
-                reason = "waiting for runs" if state == "waiting" else "not built yet"
+                reason = STATUS[state]
                 raise HTTPException(503, detail={"part": system, "reason": reason, "fix": see})
             raise HTTPException(400, detail="system must be bm25 or bm25_rm3")
         kw: Keyword = need("keyword")
@@ -403,6 +422,11 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True) -> FastAPI:
             raise HTTPException(404, detail=f"{doc} is not in corpus v1")
         return keyword.explain(kw, optional("corpus"), text, chosen, doc, system == "bm25_rm3")
 
+    if site is not None:
+        if not (site / "index.html").exists():
+            raise SystemExit(f"{site} has no index.html: build the site first (cd web && npm run build)")
+        # Mounted last, so every /api route above answers first; html=True serves each page's index.html.
+        app.mount("/", StaticFiles(directory=site, html=True), name="site")
     return app
 
 
@@ -469,8 +493,9 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--no-keyword", action="store_true", help="start without Java and the BM25 indexes")
+    parser.add_argument("--site", type=Path, help="also serve the static web export from this folder (web/out)")
     args = parser.parse_args()
-    uvicorn.run(create_app(use_keyword=not args.no_keyword), host=args.host, port=args.port)
+    uvicorn.run(create_app(use_keyword=not args.no_keyword, site=args.site), host=args.host, port=args.port)
 
 
 if __name__ == "__main__":

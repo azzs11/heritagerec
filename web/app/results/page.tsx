@@ -1,15 +1,16 @@
 "use client";
 
 import { Load, MarginNote, MissingSlip, Seal, fmt } from "@/components/ui";
-import { api, type InterimReport, type Share } from "@/lib/api";
+import { api, type Findings, type InterimReport, type Share } from "@/lib/api";
 import { useResource } from "@/lib/useResource";
 
 import s from "../pages.module.css";
 
 /**
- * Results so far (decision 0038): the interim report, read from the one file that src/benchmark/interim.py writes
- * from the result files, so the site and the written report can never disagree. Every part shows its numbers or
- * says which file it waits for; nothing is typed in, and nothing from the sealed test split appears.
+ * Results (decision 0038). First the test-split findings, read from the file src/benchmark/findings.py writes (the
+ * README's results section comes from the same file); then the earlier interim report on the development questions,
+ * read from the file src/benchmark/interim.py writes. Nothing is typed in, so the site and the written reports can
+ * never disagree.
  */
 
 const STRATA: Record<string, string> = {
@@ -301,26 +302,129 @@ function Benchmark({ r }: { r: InterimReport }) {
   );
 }
 
+const signed = (x: number) => `${x >= 0 ? "+" : "\u2212"}${Math.abs(x).toFixed(3)}`;
+const pHolm = (p: number) => (p < 0.001 ? "< 0.001" : p.toFixed(3));
+
+function TestFindings({ f }: { f: Findings }) {
+  const top = [...f.systems].sort((a, b) => b.ndcg - a.ndcg).slice(0, 8);
+  return (
+    <>
+      <p className={s.small}>
+        <Seal kind="measured">test</Seal> The six primary tests of the frozen analysis plan, one Holm correction across
+        them. Labels: one LLM judge ({f.judging.models.join(", ")}) over <span className="num">{fmt(f.judging.pairs)}</span>{" "}
+        pooled pairs; a human validation of 15 questions is in progress.
+      </p>
+      <div className={s.scroll} role="region" aria-label="The six primary tests on the test questions" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Hypothesis (as the plan states it)</th>
+              <th>Measure</th>
+              <th>Difference [95% CI]</th>
+              <th>p (Holm)</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            {f.primary.map((h) => (
+              <tr key={h.hypothesis}>
+                <td className="mono">{h.hypothesis}</td>
+                <td>{h.statement}</td>
+                <td className="mono">{h.measure}</td>
+                <td className="num">
+                  {signed(h.difference)}{" "}
+                  <span className={s.faint}>
+                    {h.ci95 ? `[${signed(h.ci95[0])}, ${signed(h.ci95[1])}]` : h.groups ? `groups ${h.groups[0]} / ${h.groups[1]}` : ""}
+                  </span>
+                </td>
+                <td className="num">{pHolm(h.p_holm)}</td>
+                <td>{h.verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className={s.h2}>The strongest systems</h3>
+      <div className={s.scroll} role="region" aria-label="The strongest systems on the test questions" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Kind</th>
+              <th>nDCG@10 [95% CI]</th>
+              <th>Recall@100</th>
+            </tr>
+          </thead>
+          <tbody>
+            {top.map((r) => (
+              <tr key={r.run}>
+                <td>{r.name}</td>
+                <td>{r.family}</td>
+                <td className="num">
+                  {r.ndcg.toFixed(3)}{" "}
+                  <span className={s.faint}>
+                    [{r.ndcg_ci[0].toFixed(3)}, {r.ndcg_ci[1].toFixed(3)}]
+                  </span>
+                </td>
+                <td className="num">{r.recall.toFixed(3)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className={s.h2}>Secondary hypotheses</h3>
+      <dl className={s.small}>
+        {f.secondary.map((x) => (
+          <div key={x.key}>
+            <dt>
+              <span className="mono">{x.key}</span> {x.statement}
+            </dt>
+            <dd className={s.faint}>{x.result}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export default function Results() {
   const res = useResource(api.results, "results");
+  const found = useResource(api.findings, "findings");
   return (
     <article className="page">
       <header className={s.head}>
-        <h1 className={s.title}>Results so far</h1>
+        <h1 className={s.title}>Results</h1>
         <p className={s.lede}>
-          What the study has measured, read from the same file as the written report. The answer to the main question
-          appears here once the judge has labelled the development questions; until then this page says exactly what
-          it waits for.
+          Does graph structure beat text for Indian heritage retrieval? The answer on the held-out test questions,
+          read from the same file as the written report, then the earlier interim checkpoint on the development
+          questions.
         </p>
       </header>
+      <Load res={found} what="the test findings">
+        {(f) => (
+          <section className="folio">
+            <div>
+              <h2 className={s.h2}>Does the graph beat the text?</h2>
+              <TestFindings f={f} />
+            </div>
+            <MarginNote>
+              Every figure is in <span className="mono">results/benchmark/findings_{f.split}_v1.json</span>, written by{" "}
+              <span className="mono">src/benchmark/findings.py</span> from the evaluation files; the hypotheses and tests
+              were frozen in <span className="mono">docs/plan/analysis_plan.md</span> before any test run.
+            </MarginNote>
+          </section>
+        )}
+      </Load>
       <Load res={res} what="the results">
         {(r) => (
           <section className="folio">
             <div>
+              <h2 className={s.h2}>Earlier: the interim checkpoint</h2>
               <p className={s.small}>
                 <Seal kind="pending">interim</Seal> {r.label.replace(/^INTERIM\s*/, "")}
               </p>
-              <h2 className={s.h2}>Does the graph beat the text?</h2>
+              <h2 className={s.h2}>Development questions</h2>
               <Baselines r={r} />
               <h2 className={s.h2}>Can the judge be trusted?</h2>
               <Judge r={r} />
@@ -333,7 +437,7 @@ export default function Results() {
               Built <span className="num">{r.generated.slice(0, 10)}</span> at commit{" "}
               <span className="mono">{r.commit.slice(0, 7)}</span> by <span className="mono">src/benchmark/interim.py</span>.
               Every figure is in <span className="mono">results/interim/checkpoint_v1.json</span>, and each section
-              names its source in the Ledger. The test questions stay sealed until the analysis plan is frozen.
+              names its source in the Ledger. It was built before the test questions were opened.
             </MarginNote>
           </section>
         )}

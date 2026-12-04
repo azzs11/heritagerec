@@ -1,3 +1,7 @@
+/**
+ * The Guide: a first case in five steps, how to run the site on your own machine, and what each "missing" message
+ * means and how to fix it.
+ */
 import Link from "next/link";
 
 import s from "../pages.module.css";
@@ -121,6 +125,11 @@ cd web && npm ci && npm run dev  # the site, on http://localhost:3000`}</pre>
             <td>
               <code>uv run python -m src.explorer.build</code>
             </td>
+          </tr>
+          <tr>
+            <td>“evaluated offline”</td>
+            <td>That system was run and judged on the test questions, but needs vectors or a GPU this server does not hold</td>
+            <td>Nothing to fix: its scores are on the Results page</td>
           </tr>
           <tr>
             <td>“not built yet”</td>

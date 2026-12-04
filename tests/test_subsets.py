@@ -1,3 +1,5 @@
+"""Tests for src.benchmark.subsets: the query subsets the secondary hypotheses are evaluated on."""
+
 from src.benchmark import subsets
 
 

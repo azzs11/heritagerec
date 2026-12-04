@@ -1,5 +1,8 @@
 "use client";
 
+/**
+ * One result card in a Cases ranking: rank, title, type, language and the lens-specific evidence for it.
+ */
 import Link from "next/link";
 import { forwardRef, useState } from "react";
 

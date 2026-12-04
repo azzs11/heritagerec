@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * One document: its record, picture or data portrait, linked entities, licence and source, and its passages with the
+ * words of the question that brought the reader here marked.
+ */
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

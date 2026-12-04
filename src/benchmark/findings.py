@@ -318,6 +318,8 @@ def figure_primary(rows: list[dict], path: Path) -> None:
 def figure_bars(rows: list[dict], key: str, label: str, title: str, path: Path, groups=None) -> None:
     """Horizontal bars with intervals; `groups` maps a row to (legend label, colour), by default its family."""
     plt = style()
+    from matplotlib.patches import Rectangle
+
     colours = dict(FAMILIES)
     groups = groups or (lambda r: (r["family"], colours[r["family"]]))
     fig, ax = plt.subplots(figsize=(8, 0.32 * len(rows) + 1.2))
@@ -333,7 +335,7 @@ def figure_bars(rows: list[dict], key: str, label: str, title: str, path: Path, 
     ax.set_xlim(0, 1)
     ax.set_title(title, loc="left", fontsize=11)
     seen = dict(groups(r) for r in rows)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in seen.values()]
+    handles = [Rectangle((0, 0), 1, 1, color=c) for c in seen.values()]
     height = 0.32 * len(rows) + 1.2
     fig.legend(handles, list(seen), loc="lower center", ncol=len(seen), frameon=False, fontsize=8.5)
     ax.grid(axis="x", color="#e6e6e6", lw=0.8)
@@ -426,6 +428,19 @@ def headline(split: str, prim: list[dict], rows: list[dict], judged: dict, summa
         "",
         f"![Recall@100: what each fusion reaches](docs/figures/reach_{split}_v1.svg)",
     ]  # fmt: skip
+    routing = RESULTS / f"seed_specificity_{split}_v1.json"
+    if routing.exists():
+        # Post hoc (decision 0046): the rule was fitted on dev and applied here once; said so in the sentence.
+        r = json.loads(routing.read_text(encoding="utf-8"))
+        vs_text = next(x for x in r["tests"] if x["comparison"] == "routed - BM25")
+        corr = next(c for c in r["correlations"] if c["measure"] == r["rule"]["measure"])
+        lines += ["",
+                  f"Post hoc, exploratory (decision 0046): how many documents sit one step from a query's seeds, known "
+                  f"before anything is retrieved, predicts when the graph beats BM25 (Spearman {corr['spearman_rho']:+.2f}, "
+                  f"p {pval(corr['p'])}). A router fitted on the development queries sends {r['routed_to_graph']} of "
+                  f"{r['queries']} test queries to the graph and the rest to BM25, and ranks above BM25: nDCG@10 "
+                  f"{fmt(vs_text['difference'], True)} [{fmt(vs_text['ci95'][0], True)}, {fmt(vs_text['ci95'][1], True)}], "
+                  f"p Holm {pval(vs_text['p_holm'])} ([report](results/benchmark/seed_specificity_{split}_v1.md))."]  # fmt: skip
     return "\n".join(lines)
 
 
@@ -440,7 +455,9 @@ def report(split: str, prim, rows, sec, judged, summary, statements) -> str:
         "",
         "## Headline",
         "",
-        headline(split, prim, rows, judged, summary, statements).replace("docs/figures/", "../../docs/figures/"),
+        headline(split, prim, rows, judged, summary, statements)
+        .replace("docs/figures/", "../../docs/figures/")
+        .replace("](results/", "](../../results/"),
         "",
         "## Every system",
         "",
@@ -471,6 +488,22 @@ def report(split: str, prim, rows, sec, judged, summary, statements) -> str:
         "Labels are LLM-judged; the human validation (S7) is reported separately when the sheets are done.",
         "",
     ]  # fmt: skip
+    # Post hoc reports, listed only when their file exists; each states its own rules and is labelled exploratory.
+    extra = [
+        (f"results/benchmark/sensitivity_{split}_v1.md", "H1-H6 with relevance from grade 1 and from grade 3"),
+        (f"results/benchmark/error_analysis_{split}_v1.md", "where the graph lens wins and loses, with case studies"),
+        (
+            f"results/benchmark/seed_specificity_{split}_v1.md",
+            "seed specificity predicts when the graph beats BM25; a router fitted on dev (decision 0046)",
+        ),
+        ("results/graph/repair_quality_v1.md", "graph repair as a quality result (S9)"),
+        ("results/benchmark/costs_v1.md", "what the study cost, and query latency"),
+    ]
+    present = [(path, what) for path, what in extra if (ROOT / path).exists()]
+    if present:
+        lines += ["## Further analyses (post hoc, exploratory)", ""]
+        lines += [f"- [{what}](../../{path})" for path, what in present]
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -514,7 +547,10 @@ def main() -> None:
 
     out = RESULTS / f"findings_{a.split}_v1"
     out.with_suffix(".md").write_text(report(a.split, prim, rows, sec, judged, summary, statements), encoding="utf-8")
-    out.with_suffix(".json").write_text(json.dumps({"primary": prim, "systems": rows, "secondary": sec,
+    # The interface's Results page reads this file, so each hypothesis carries the plan's own statement of it.
+    stated = lambda rs, key: [{**r, "statement": statements.get(r[key], "")} for r in rs]  # noqa: E731
+    out.with_suffix(".json").write_text(json.dumps({"split": a.split, "primary": stated(prim, "hypothesis"),
+                                                    "systems": rows, "secondary": stated(sec, "key"),
                                                     "judging": judged}, indent=2) + "\n", encoding="utf-8")  # fmt: skip
     if a.readme:
         update_readme(headline(a.split, prim, rows, judged, summary, statements))

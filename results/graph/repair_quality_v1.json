@@ -1,0 +1,125 @@
+{
+  "generated": "2026-12-04T08:02:08Z",
+  "constraints": {
+    "C1": {
+      "meaning": "a place in India with a point outside India's box",
+      "found": 4,
+      "handled": "automatic rule",
+      "automatic_actions": 4,
+      "reviewed": 0,
+      "keep": 0,
+      "repair": 0,
+      "drop": 0,
+      "not_reviewed": 0,
+      "precision": null,
+      "precision_ci95": null
+    },
+    "C2": {
+      "meaning": "a name that is one entity's alias and another's main label",
+      "found": 138,
+      "handled": "automatic rule",
+      "automatic_actions": 144,
+      "reviewed": 0,
+      "keep": 0,
+      "repair": 0,
+      "drop": 0,
+      "not_reviewed": 0,
+      "precision": null,
+      "precision_ci95": null
+    },
+    "C3": {
+      "meaning": "two entities sharing a main label",
+      "found": 114,
+      "handled": "author's budget sheet",
+      "automatic_actions": 0,
+      "reviewed": 43,
+      "keep": 34,
+      "repair": 9,
+      "drop": 0,
+      "not_reviewed": 71,
+      "precision": 0.20930232558139536,
+      "precision_ci95": [
+        0.11422834220995605,
+        0.3520564271073645
+      ]
+    },
+    "C4": {
+      "meaning": "a person born after their death",
+      "found": 1,
+      "handled": "author's budget sheet",
+      "automatic_actions": 0,
+      "reviewed": 0,
+      "keep": 0,
+      "repair": 0,
+      "drop": 0,
+      "not_reviewed": 1,
+      "precision": null,
+      "precision_ci95": null
+    },
+    "C5": {
+      "meaning": "an India entity located in a non-India entity",
+      "found": 10,
+      "handled": "author's budget sheet",
+      "automatic_actions": 0,
+      "reviewed": 7,
+      "keep": 0,
+      "repair": 0,
+      "drop": 7,
+      "not_reviewed": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+        0.6456695649333125,
+        0.9999999999999999
+      ]
+    }
+  },
+  "budget": {
+    "size": 50,
+    "budgeted_violations": 125,
+    "reviewed": 50,
+    "documents_in_reviewed": 451,
+    "documents_in_all_budgeted": 486,
+    "document_share_reviewed": 0.9279835390946503,
+    "precision": 0.32,
+    "precision_ci95": [
+      0.2075821626065684,
+      0.45810297308144077
+    ]
+  },
+  "reach": {
+    "dev": {
+      "queries_with_seeds": 48,
+      "seeds_changed": 2,
+      "queries": [
+        {
+          "qid": "q060",
+          "scored": true,
+          "repaired": 0.448826,
+          "raw": 0.380382
+        },
+        {
+          "qid": "q182",
+          "scored": true,
+          "repaired": 0.502905,
+          "raw": 0.121776
+        }
+      ],
+      "scored_queries": 37,
+      "scored_queries_identical": 35
+    },
+    "test": {
+      "queries_with_seeds": 190,
+      "seeds_changed": 1,
+      "queries": [
+        {
+          "qid": "q045",
+          "scored": true,
+          "repaired": 0.5,
+          "raw": 0.5
+        }
+      ],
+      "scored_queries": 158,
+      "scored_queries_identical": 158
+    }
+  }
+}

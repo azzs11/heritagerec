@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The row of steps along the top of a case; each step opens to show its detail, and its seal says whether it ran,
+ * waits or is not served here.
+ */
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, type ReactNode } from "react";
 

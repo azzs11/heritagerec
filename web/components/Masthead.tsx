@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The bar along the top of every page: sections, the search box, and a live count of which parts of the system run
+ * here, which were evaluated offline and which are not built, read from /api/health.
+ */
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
@@ -42,13 +46,13 @@ export function Masthead() {
   const next: Record<Theme, Theme> = { auto: "light", light: "dark", dark: "auto" };
 
   let running = 0;
-  let waiting = 0;
+  let offline = 0;
   let unbuilt = 0;
   if (health.state === "ready") {
     running = (["corpus", "graph", "keyword"] as const).filter((k) => health.data[k].status === "ok").length;
     const planned = Object.values(health.data.planned);
-    waiting = planned.filter((p) => p.status === "waiting for runs").length;
-    unbuilt = planned.length - waiting;
+    offline = planned.filter((p) => p.status === "evaluated offline").length;
+    unbuilt = planned.length - offline;
   }
 
   return (
@@ -76,10 +80,10 @@ export function Masthead() {
         </nav>
         {path.startsWith("/cases") ? null : <Finder />}
         <div className={s.tools}>
-          <Link href="/ledger/" className={s.status} title="Parts of the system that are running, written but waiting for runs, and not built yet">
+          <Link href="/ledger/" className={s.status} title="Parts of the system that run here, evaluated offline but not served here, and not built yet">
             {health.state === "ready" ? (
               <>
-                <i className={s.dotOk} aria-hidden /> {running} running <i className={s.dotPending} aria-hidden /> {waiting} waiting
+                <i className={s.dotOk} aria-hidden /> {running} running <i className={s.dotPending} aria-hidden /> {offline} offline
                 {unbuilt ? <> · {unbuilt} not built</> : null}
               </>
             ) : health.state === "loading" ? (

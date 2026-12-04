@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * The graph explorer: an overview of the core graph's communities, then a neighbourhood that grows on demand around
+ * any node, with paths between two nodes that avoid hubs first (decisions 0012, 0029).
+ */
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";

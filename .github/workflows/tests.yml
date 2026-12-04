@@ -20,6 +20,21 @@ jobs:
       - name: Run ruff format check
         run: uvx ruff format --check tests/ src/corpus/ src/graph/ src/queries/ src/retrieval/ src/explorer/ src/benchmark/ src/graph_retrieval/ src/coverage_audit/ server/
 
+  types:
+    name: Types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dev dependencies only
+        run: uv sync --only-group dev --frozen
+      # The evaluation code and the server (pyproject.toml, [tool.pyright]); the rest of src/ follows later.
+      - name: Type-check
+        run: uv run --group dev pyright
+
   test:
     name: Test
     runs-on: ubuntu-latest
@@ -32,7 +47,12 @@ jobs:
       - name: Install dev dependencies only
         run: uv sync --only-group dev --frozen
       - name: Run tests
-        run: uv run --group dev pytest tests/ -q
+        run: uv run --group dev pytest tests/ -q --cov=src --cov=server --cov-report=term
+      # The coverage table goes on the run's summary page; CI holds the dev dependencies only, so modules that need
+      # the full environment (models, Java) count as uncovered here.
+      - name: Coverage summary
+        if: always()
+        run: uv run --group dev coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
   web:
     name: Web

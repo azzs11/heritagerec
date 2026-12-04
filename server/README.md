@@ -8,6 +8,7 @@ Run it from the repository root:
 
     uv run python -m server               # http://127.0.0.1:8000, route list at /docs
     uv run python -m server --no-keyword  # without Java and the BM25 indexes
+    uv run python -m server --site web/out --host 0.0.0.0 --port 7860   # the release: API and built site together
 
 | File | What it holds |
 | --- | --- |
@@ -18,9 +19,11 @@ Run it from the repository root:
 
 | Route | Answers |
 | --- | --- |
-| `/api/health` | Every part: loaded, missing (with reason and fix), or not built yet (with its decision record) |
+| `/api/health` | Every part: loaded, missing (with reason and fix), evaluated offline (run and judged on the test queries, not served here), or not built yet (with its decision record) |
 | `/api/corpus/stats` | Counts from the snapshot manifest |
 | `/api/ledger` | Every result file with its build date and commit |
+| `/api/findings` | The test findings as `src/benchmark/findings.py` wrote them (`results/benchmark/findings_test_v1.json`) |
+| `/api/results` | The interim checkpoint on the development queries (`results/interim/checkpoint_v1.json`) |
 | `/api/documents/{id}`, `/api/documents/{id}/passages` | A record's metadata, linked entities and passages |
 | `/api/graph/overview`, `/api/graph/ego/{id}`, `/api/graph/path`, `/api/graph/find`, `/api/graph/node/{id}` | Graph views |
 | `/api/atlas/places`, `/api/atlas/near` | Placed entities; the nearest places to a point and how the graph ties them |

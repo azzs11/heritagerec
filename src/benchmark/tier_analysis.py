@@ -83,7 +83,7 @@ def analyse(per_query: dict, queries: list[dict], graph: str, text: str) -> dict
     def summary(ids: list[str]) -> dict:
         if not ids:
             return {"queries": 0}
-        out = {"queries": len(ids)}
+        out: dict = {"queries": len(ids)}
         for label, values in (
             (graph, np.array([per_query[graph][i] for i in ids])),
             (text, np.array([per_query[text][i] for i in ids])),

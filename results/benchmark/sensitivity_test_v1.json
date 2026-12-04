@@ -1,0 +1,307 @@
+{
+  "generated": "2026-12-04T07:32:06Z",
+  "split": "test",
+  "status": "exploratory, post hoc",
+  "ir_measures": "0.4.3",
+  "settings": {
+    "resamples": 10000,
+    "seed": 20261122,
+    "correction": "Holm across H1-H6, per level"
+  },
+  "levels": {
+    "frozen": {
+      "relevant_from": 2,
+      "lower_grades_zeroed": false,
+      "scorable_queries": 158,
+      "scorable_translate_queries": 34,
+      "tests": [
+        {
+          "hypothesis": "H1",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 158,
+          "statistic": "mean per-query difference",
+          "difference": -0.09382472151898734,
+          "ci95": [
+            -0.14558013212025317,
+            -0.04278491186708864
+          ],
+          "p": 0.0005999400059994001,
+          "p_holm": 0.0023997600239976003
+        },
+        {
+          "hypothesis": "H2",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_text_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 158,
+          "statistic": "mean per-query difference",
+          "difference": 0.09372768354430379,
+          "ci95": [
+            0.0572132710443038,
+            0.1334679716772152
+          ],
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H3",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_ent_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 158,
+          "statistic": "mean per-query difference",
+          "difference": 0.05610060126582278,
+          "ci95": [
+            0.022492140822784813,
+            0.09207175158227848
+          ],
+          "p": 0.001999800019998,
+          "p_holm": 0.003999600039996
+        },
+        {
+          "hypothesis": "H4",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_test_v1",
+          "measure": "nDCG@10",
+          "queries": 158,
+          "statistic": "mean per-query difference",
+          "difference": 0.11736998101265823,
+          "ci95": [
+            0.08782317515822786,
+            0.1481608881329114
+          ],
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H5",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_translate_test_v1",
+          "measure": "nDCG@10",
+          "queries": 34,
+          "statistic": "mean per-query difference",
+          "difference": 0.0832709411764706,
+          "ci95": [
+            0.015769470588235305,
+            0.14818151029411766
+          ],
+          "p": 0.021397860213978603,
+          "p_holm": 0.021397860213978603
+        },
+        {
+          "hypothesis": "H6",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 158,
+          "statistic": "entity minus no-entity, in the per-query difference",
+          "difference": 0.18763443128234614,
+          "groups": [
+            47,
+            111
+          ],
+          "p": 0.0011998800119988001,
+          "p_holm": 0.0035996400359964006
+        }
+      ]
+    },
+    "looser": {
+      "relevant_from": 1,
+      "lower_grades_zeroed": false,
+      "scorable_queries": 190,
+      "scorable_translate_queries": 38,
+      "tests": [
+        {
+          "hypothesis": "H1",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 190,
+          "statistic": "mean per-query difference",
+          "difference": -0.08505792631578947,
+          "ci95": [
+            -0.1342107967105263,
+            -0.034872624078947395
+          ],
+          "p": 0.00039996000399960006,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H2",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_text_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 190,
+          "statistic": "mean per-query difference",
+          "difference": 0.11468045789473685,
+          "ci95": [
+            0.09418373052631579,
+            0.13608671184210527
+          ],
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H3",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_ent_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 190,
+          "statistic": "mean per-query difference",
+          "difference": 0.09885206315789473,
+          "ci95": [
+            0.07721114671052634,
+            0.12179046986842104
+          ],
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H4",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_test_v1",
+          "measure": "nDCG@10",
+          "queries": 190,
+          "statistic": "mean per-query difference",
+          "difference": 0.10667614736842104,
+          "ci95": [
+            0.0795620855263158,
+            0.13391979671052634
+          ],
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001
+        },
+        {
+          "hypothesis": "H5",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_translate_test_v1",
+          "measure": "nDCG@10",
+          "queries": 38,
+          "statistic": "mean per-query difference",
+          "difference": 0.08049247368421054,
+          "ci95": [
+            0.019757184868421054,
+            0.1388545289473684
+          ],
+          "p": 0.014998500149985002,
+          "p_holm": 0.029997000299970003
+        },
+        {
+          "hypothesis": "H6",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 190,
+          "statistic": "entity minus no-entity, in the per-query difference",
+          "difference": 0.13326117084221747,
+          "groups": [
+            56,
+            134
+          ],
+          "p": 0.015398460153984602,
+          "p_holm": 0.029997000299970003
+        }
+      ]
+    },
+    "stricter": {
+      "relevant_from": 3,
+      "lower_grades_zeroed": true,
+      "scorable_queries": 62,
+      "scorable_translate_queries": 16,
+      "tests": [
+        {
+          "hypothesis": "H1",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 62,
+          "statistic": "mean per-query difference",
+          "difference": 0.046850758064516135,
+          "ci95": [
+            -0.050102524999999974,
+            0.1449116495967742
+          ],
+          "p": 0.34736526347365265,
+          "p_holm": 0.6947305269473053
+        },
+        {
+          "hypothesis": "H2",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_text_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 62,
+          "statistic": "mean per-query difference",
+          "difference": 0.08237329032258064,
+          "ci95": [
+            0.004416306451612902,
+            0.16436253266129036
+          ],
+          "p": 0.047595240475952406,
+          "p_holm": 0.19038096190380963
+        },
+        {
+          "hypothesis": "H3",
+          "system": "rrf_rp_hub0_test_v1",
+          "baseline": "rrf_ent_test_v1",
+          "measure": "R(rel=2)@100",
+          "queries": 62,
+          "statistic": "mean per-query difference",
+          "difference": 0.0547235,
+          "ci95": [
+            -0.010752677419354834,
+            0.1259600483870968
+          ],
+          "p": 0.1317868213178682,
+          "p_holm": 0.3953604639536046
+        },
+        {
+          "hypothesis": "H4",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_test_v1",
+          "measure": "nDCG@10",
+          "queries": 62,
+          "statistic": "mean per-query difference",
+          "difference": 0.07594046774193548,
+          "ci95": [
+            0.01012754516129032,
+            0.14833728709677418
+          ],
+          "p": 0.0331966803319668,
+          "p_holm": 0.165983401659834
+        },
+        {
+          "hypothesis": "H5",
+          "system": "bge_reranker_rp_test_v1",
+          "baseline": "bge_m3_all_translate_test_v1",
+          "measure": "nDCG@10",
+          "queries": 16,
+          "statistic": "mean per-query difference",
+          "difference": 0.058719437499999985,
+          "ci95": [
+            -0.1201349687499999,
+            0.24859165624999982
+          ],
+          "p": 0.5477452254774523,
+          "p_holm": 0.6947305269473053
+        },
+        {
+          "hypothesis": "H6",
+          "system": "ppr_rp_hub0_test_v1",
+          "baseline": "bm25_test_v1",
+          "measure": "nDCG@10",
+          "queries": 62,
+          "statistic": "entity minus no-entity, in the per-query difference",
+          "difference": 0.3489539342105263,
+          "groups": [
+            24,
+            38
+          ],
+          "p": 0.0007999200079992001,
+          "p_holm": 0.0047995200479952005
+        }
+      ]
+    }
+  }
+}

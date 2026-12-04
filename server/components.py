@@ -286,13 +286,17 @@ def load(paths: Paths, keyword: bool = True) -> dict:
                 f"the BM25 index {Path(e.args[0]).name} is missing",
                 "uv run python -m src.retrieval.bm25 index",
             )
-    # Systems that do not run in the interface yet, named so it can say so, with their decision record. "waiting"
-    # means written and tested, waiting for runs or labels that come from elsewhere; "not built" means no code yet.
+    # Systems the interface does not run, named so it can say so. "offline" means built and evaluated on the test
+    # queries (results/benchmark/findings_test_v1.json), but not served here: they need the dense vectors or a GPU,
+    # which the demo's CPU host does not hold. "not built" means no code yet.
     parts["planned"] = {
-        "dense": ("waiting", "written and tested (decision 0024); vectors and runs come from the Kaggle notebook"),
-        "fusion": ("waiting", "written and tested (decision 0008); runs once the dense runs are back"),
-        "reranker": ("waiting", "written and tested (decision 0008); runs in the Kaggle notebook on fused candidates"),
-        "lambdamart": ("waiting", "written and tested (decisions 0008, 0037); learns once relevance labels exist"),
+        "dense": (
+            "offline",
+            "evaluated on the test queries (decision 0024); needs the passage vectors, not served here",
+        ),
+        "fusion": ("offline", "evaluated on the test queries (decision 0008); needs the dense runs, not served here"),
+        "reranker": ("offline", "evaluated on the test queries (decision 0008); needs a GPU, not served here"),
+        "lambdamart": ("offline", "evaluated on the test queries (decisions 0008, 0037); not served here"),
         "recommender": ("not built", "decision 0009"),
     }
     return parts

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Small shared pieces: seals, missing-part slips, the loading wrapper, margin notes, names in three scripts and
+ * number formatting, so every page says the same thing the same way.
+ */
 import Link from "next/link";
 import { type ReactNode } from "react";
 
