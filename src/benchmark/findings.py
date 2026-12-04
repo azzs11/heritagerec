@@ -426,6 +426,19 @@ def headline(split: str, prim: list[dict], rows: list[dict], judged: dict, summa
         "",
         f"![Recall@100: what each fusion reaches](docs/figures/reach_{split}_v1.svg)",
     ]  # fmt: skip
+    routing = RESULTS / f"seed_specificity_{split}_v1.json"
+    if routing.exists():
+        # Post hoc (decision 0046): the rule was fitted on dev and applied here once; said so in the sentence.
+        r = json.loads(routing.read_text(encoding="utf-8"))
+        vs_text = next(x for x in r["tests"] if x["comparison"] == "routed - BM25")
+        corr = next(c for c in r["correlations"] if c["measure"] == r["rule"]["measure"])
+        lines += ["",
+                  f"Post hoc, exploratory (decision 0046): how many documents sit one step from a query's seeds, known "
+                  f"before anything is retrieved, predicts when the graph beats BM25 (Spearman {corr['spearman_rho']:+.2f}, "
+                  f"p {pval(corr['p'])}). A router fitted on the development queries sends {r['routed_to_graph']} of "
+                  f"{r['queries']} test queries to the graph and the rest to BM25, and ranks above BM25: nDCG@10 "
+                  f"{fmt(vs_text['difference'], True)} [{fmt(vs_text['ci95'][0], True)}, {fmt(vs_text['ci95'][1], True)}], "
+                  f"p Holm {pval(vs_text['p_holm'])} ([report](results/benchmark/seed_specificity_{split}_v1.md))."]  # fmt: skip
     return "\n".join(lines)
 
 
@@ -440,7 +453,9 @@ def report(split: str, prim, rows, sec, judged, summary, statements) -> str:
         "",
         "## Headline",
         "",
-        headline(split, prim, rows, judged, summary, statements).replace("docs/figures/", "../../docs/figures/"),
+        headline(split, prim, rows, judged, summary, statements)
+        .replace("docs/figures/", "../../docs/figures/")
+        .replace("](results/", "](../../results/"),
         "",
         "## Every system",
         "",
@@ -475,6 +490,10 @@ def report(split: str, prim, rows, sec, judged, summary, statements) -> str:
     extra = [
         (f"results/benchmark/sensitivity_{split}_v1.md", "H1-H6 with relevance from grade 1 and from grade 3"),
         (f"results/benchmark/error_analysis_{split}_v1.md", "where the graph lens wins and loses, with case studies"),
+        (
+            f"results/benchmark/seed_specificity_{split}_v1.md",
+            "seed specificity predicts when the graph beats BM25; a router fitted on dev (decision 0046)",
+        ),
         ("results/graph/repair_quality_v1.md", "graph repair as a quality result (S9)"),
         ("results/benchmark/costs_v1.md", "what the study cost, and query latency"),
     ]

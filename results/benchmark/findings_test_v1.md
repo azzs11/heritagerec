@@ -1,10 +1,10 @@
 # Findings: test split
 
-Generated 2026-12-04 at commit `30805b8` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
+Generated 2026-12-04 at commit `f84d8c6` by `src/benchmark/findings.py` from the evaluation files in `results/benchmark/`; do not edit by hand. Confirmatory: H1-H6 only, with one Holm correction across the six (`docs/plan/analysis_plan.md`). Everything else is secondary; post hoc analyses are labelled as such where they appear.
 
 ## Headline
 
-Test split: 158 queries scored (32 had no document judged relevant), 16,225 (query, document) pairs pooled from 31 runs and judged by google/gemma-4-31b-it for $3.59 in total. Built by `src/benchmark/findings.py` from the evaluation files; the full report is [`results/benchmark/findings_test_v1.md`](results/benchmark/findings_test_v1.md).
+Test split: 158 queries scored (32 had no document judged relevant), 16,225 (query, document) pairs pooled from 31 runs and judged by google/gemma-4-31b-it for $3.59 in total. Built by `src/benchmark/findings.py` from the evaluation files; the full report is [`results/benchmark/findings_test_v1.md`](../../results/benchmark/findings_test_v1.md).
 
 | | Hypothesis (frozen analysis plan) | Difference | p (Holm) | Verdict |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ Two secondary results stand out. Across scripts: of the relevant documents writt
 ![Every system's nDCG@10](../../docs/figures/systems_test_v1.svg)
 
 ![Recall@100: what each fusion reaches](../../docs/figures/reach_test_v1.svg)
+
+Post hoc, exploratory (decision 0046): how many documents sit one step from a query's seeds, known before anything is retrieved, predicts when the graph beats BM25 (Spearman -0.28, p 0.001). A router fitted on the development queries sends 32 of 158 test queries to the graph and the rest to BM25, and ranks above BM25: nDCG@10 +0.032 [+0.009, +0.058], p Holm 0.008 ([report](../../results/benchmark/seed_specificity_test_v1.md)).
 
 ## Every system
 
@@ -82,5 +84,6 @@ Two secondary results stand out. Across scripts: of the relevant documents writt
 
 - [H1-H6 with relevance from grade 1 and from grade 3](../../results/benchmark/sensitivity_test_v1.md)
 - [where the graph lens wins and loses, with case studies](../../results/benchmark/error_analysis_test_v1.md)
+- [seed specificity predicts when the graph beats BM25; a router fitted on dev (decision 0046)](../../results/benchmark/seed_specificity_test_v1.md)
 - [graph repair as a quality result (S9)](../../results/graph/repair_quality_v1.md)
 - [what the study cost, and query latency](../../results/benchmark/costs_v1.md)

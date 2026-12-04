@@ -105,6 +105,9 @@ if [ "$PART" = evaluate ] || [ "$PART" = all ]; then
   # and what the study cost (latency is measured separately with --latency, on the machine that serves the demo).
   run src.benchmark.sensitivity --split test
   run src.benchmark.error_analysis --split test
+  # Decision 0046: the router's rule is fitted on dev and written to a file, then applied to test.
+  run src.benchmark.seed_specificity fit --split dev
+  run src.benchmark.seed_specificity apply --split test
   run src.graph.repair_report
   run src.benchmark.costs
 fi

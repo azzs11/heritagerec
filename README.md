@@ -18,7 +18,8 @@ HeritageRec is a study of that difference:
 
 Short answer: **not on its own, but together with text, yes.** Graph retrieval alone ranks below plain BM25. Added
 to text search, it finds relevant documents that text misses, above all documents written in another language than
-the question, and the best ranking of all is a combination that includes it. Every claim below was fixed in a
+the question, and the best ranking of all is a combination that includes it. Post hoc, a measure known before retrieval (how
+specific the query's starting points in the graph are) tells when to trust the graph over BM25. Every claim below was fixed in a
 frozen analysis plan before the test queries were run once.
 
 <!-- results:start -->
@@ -42,6 +43,8 @@ Two secondary results stand out. Across scripts: of the relevant documents writt
 ![Every system's nDCG@10](docs/figures/systems_test_v1.svg)
 
 ![Recall@100: what each fusion reaches](docs/figures/reach_test_v1.svg)
+
+Post hoc, exploratory (decision 0046): how many documents sit one step from a query's seeds, known before anything is retrieved, predicts when the graph beats BM25 (Spearman -0.28, p 0.001). A router fitted on the development queries sends 32 of 158 test queries to the graph and the rest to BM25, and ranks above BM25: nDCG@10 +0.032 [+0.009, +0.058], p Holm 0.008 ([report](results/benchmark/seed_specificity_test_v1.md)).
 <!-- results:end -->
 
 What these results do not show: the labels come from one LLM judge, checked against people on development queries
@@ -136,6 +139,21 @@ uv run python -m src.benchmark.findings --split test --readme   # the findings r
 
 The test runs themselves come from `scripts/run_test_runs.sh` (a laptop GPU for the dense models and the
 reranker) and their judging from `scripts/evaluate_test.sh` (an API judge, with a spending cap).
+
+### Explore the graph in Neo4j
+
+The study reads its graph from the files in `data/graph/`, never from a database, but the identical graph can be
+loaded into Neo4j 5 for Cypher queries (decision 0029). Every relationship keeps its layer, so a query can stay on
+the core Wikidata layer that the headline results use; node and relationship counts are in
+[`results/graph/neo4j_v1.md`](results/graph/neo4j_v1.md).
+
+```bash
+uv run python -m src.graph.neo4j_export   # writes data/graph/neo4j_v1/: CSVs, import.sh, schema.cypher, examples.cypher
+# In Neo4j Desktop: stop an empty database, open its terminal, then
+sh data/graph/neo4j_v1/import.sh data/graph/neo4j_v1
+# Start the database, run schema.cypher (indexes, including a name search across English, Hindi and Kannada),
+# then try examples.cypher: a temple's ties, documents near a place, the shortest chain of facts between two sites.
+```
 
 Check it with `uv run --group dev pytest tests/` and, in `web/`, `npm test` and `npm run e2e`. The end-to-end
 suite runs every page at desktop and phone width against the real data and fails on any serious or critical
