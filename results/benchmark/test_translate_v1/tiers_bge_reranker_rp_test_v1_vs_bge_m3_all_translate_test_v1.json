@@ -1,0 +1,107 @@
+{
+  "measure": "nDCG@10",
+  "graph": "bge_reranker_rp_test_v1",
+  "text": "bge_m3_all_translate_test_v1",
+  "by_tier": {
+    "rich": {
+      "queries": 4,
+      "bge_reranker_rp_test_v1": {
+        "mean": 0.8191,
+        "ci95": [
+          0.7316,
+          0.8868
+        ]
+      },
+      "bge_m3_all_translate_test_v1": {
+        "mean": 0.7073,
+        "ci95": [
+          0.6283,
+          0.8039
+        ]
+      },
+      "difference": {
+        "mean": 0.1118,
+        "ci95": [
+          0.0342,
+          0.1895
+        ]
+      }
+    },
+    "middle": {
+      "queries": 0
+    },
+    "sparse": {
+      "queries": 5,
+      "bge_reranker_rp_test_v1": {
+        "mean": 0.6176,
+        "ci95": [
+          0.4186,
+          0.7751
+        ]
+      },
+      "bge_m3_all_translate_test_v1": {
+        "mean": 0.6777,
+        "ci95": [
+          0.567,
+          0.7822
+        ]
+      },
+      "difference": {
+        "mean": -0.0601,
+        "ci95": [
+          -0.2126,
+          0.0636
+        ]
+      }
+    },
+    "no entity": {
+      "queries": 25,
+      "bge_reranker_rp_test_v1": {
+        "mean": 0.5492,
+        "ci95": [
+          0.465,
+          0.6318
+        ]
+      },
+      "bge_m3_all_translate_test_v1": {
+        "mean": 0.4418,
+        "ci95": [
+          0.3791,
+          0.5094
+        ]
+      },
+      "difference": {
+        "mean": 0.1074,
+        "ci95": [
+          0.0259,
+          0.1852
+        ]
+      }
+    }
+  },
+  "interaction_sparse_vs_rich": {
+    "sparse_minus_rich": -0.172,
+    "p": 0.0952
+  },
+  "interaction_entity_vs_no_entity": {
+    "entity_queries": 9,
+    "no_entity_queries": 25,
+    "entity_minus_no_entity": -0.0911,
+    "p": 0.247
+  },
+  "regression_on_coverage_score": {
+    "queries": 9,
+    "slope": 0.2255,
+    "slope_ci95": [
+      -0.1191,
+      0.5701
+    ],
+    "p": 0.1657,
+    "intercept": -0.1123
+  },
+  "settings": {
+    "bootstrap_resamples": 10000,
+    "seed": 20261122,
+    "family": "secondary (decision 0031)"
+  }
+}

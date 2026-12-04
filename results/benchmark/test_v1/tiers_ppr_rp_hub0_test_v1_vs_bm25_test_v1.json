@@ -1,0 +1,128 @@
+{
+  "measure": "nDCG@10",
+  "graph": "ppr_rp_hub0_test_v1",
+  "text": "bm25_test_v1",
+  "by_tier": {
+    "rich": {
+      "queries": 21,
+      "ppr_rp_hub0_test_v1": {
+        "mean": 0.5345,
+        "ci95": [
+          0.3982,
+          0.6605
+        ]
+      },
+      "bm25_test_v1": {
+        "mean": 0.571,
+        "ci95": [
+          0.4838,
+          0.6476
+        ]
+      },
+      "difference": {
+        "mean": -0.0365,
+        "ci95": [
+          -0.1964,
+          0.1144
+        ]
+      }
+    },
+    "middle": {
+      "queries": 1,
+      "ppr_rp_hub0_test_v1": {
+        "mean": 0.7259,
+        "ci95": [
+          0.7259,
+          0.7259
+        ]
+      },
+      "bm25_test_v1": {
+        "mean": 0.6051,
+        "ci95": [
+          0.6051,
+          0.6051
+        ]
+      },
+      "difference": {
+        "mean": 0.1208,
+        "ci95": [
+          0.1208,
+          0.1208
+        ]
+      }
+    },
+    "sparse": {
+      "queries": 25,
+      "ppr_rp_hub0_test_v1": {
+        "mean": 0.513,
+        "ci95": [
+          0.3996,
+          0.6213
+        ]
+      },
+      "bm25_test_v1": {
+        "mean": 0.4157,
+        "ci95": [
+          0.2878,
+          0.5504
+        ]
+      },
+      "difference": {
+        "mean": 0.0973,
+        "ci95": [
+          -0.027,
+          0.2273
+        ]
+      }
+    },
+    "no entity": {
+      "queries": 111,
+      "ppr_rp_hub0_test_v1": {
+        "mean": 0.2779,
+        "ci95": [
+          0.2357,
+          0.3218
+        ]
+      },
+      "bm25_test_v1": {
+        "mean": 0.4276,
+        "ci95": [
+          0.3906,
+          0.4642
+        ]
+      },
+      "difference": {
+        "mean": -0.1496,
+        "ci95": [
+          -0.2057,
+          -0.0912
+        ]
+      }
+    }
+  },
+  "interaction_sparse_vs_rich": {
+    "sparse_minus_rich": 0.1337,
+    "p": 0.1944
+  },
+  "interaction_entity_vs_no_entity": {
+    "entity_queries": 47,
+    "no_entity_queries": 111,
+    "entity_minus_no_entity": 0.1876,
+    "p": 0.0012
+  },
+  "regression_on_coverage_score": {
+    "queries": 47,
+    "slope": -0.1453,
+    "slope_ci95": [
+      -0.47,
+      0.1793
+    ],
+    "p": 0.372,
+    "intercept": 0.1186
+  },
+  "settings": {
+    "bootstrap_resamples": 10000,
+    "seed": 20261122,
+    "family": "secondary (decision 0031)"
+  }
+}
