@@ -1,0 +1,10 @@
+{
+  "rule": "highest dev nDCG@10 of PageRank with the layer; ties to the stricter threshold; none if no gain",
+  "dev_ndcg10_without_layer": 0.3494025631734184,
+  "dev_ndcg10_by_layer": {
+    "predicted_rules_c05": 0.35456333938716816,
+    "predicted_rules_c20": 0.3475857794962147,
+    "predicted_rules_c30": 0.34715288487542123
+  },
+  "chosen": "predicted_rules_c05"
+}
