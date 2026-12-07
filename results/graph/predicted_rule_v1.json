@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-06T16:09:39+00:00",
+  "commit": "59f025002b555c9221224cf5d89aaf36b711811f",
+  "decision": "0047",
+  "rule": "highest dev nDCG@10 of PageRank with the layer; ties to smaller N; 0 if none beats no layer",
+  "dev_ndcg10_without_layer": 0.3502288283693314,
+  "dev_ndcg10_by_size": {
+    "500": 0.34308086395798626,
+    "1000": 0.34295547827925377,
+    "2000": 0.3557052264640307
+  },
+  "chosen_n": 2000
+}
