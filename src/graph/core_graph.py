@@ -12,6 +12,7 @@ Usage:
 Output:
     data/graph/core_v1/nodes.jsonl.gz   one node per line: id, kind, type, labels, classes
     data/graph/core_v1/edges.tsv.gz     source, relation, target, layer, origin, revision
+    data/graph/core_v1/provenance.jsonl.gz  each edge's statements, retrieval and repairs (src/graph/provenance.py)
     results/graph/core_v1.json, .md     statistics, generated into the data card
 """
 
@@ -371,6 +372,10 @@ def main() -> None:
     REPORT.with_suffix(".json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     REPORT.with_suffix(".md").write_text(markdown(report), encoding="utf-8")
     print(markdown(report))
+    # Each edge's provenance as a sidecar (decision 0049); imported here because provenance reads this module.
+    from src.graph.provenance import build as build_provenance
+
+    build_provenance()
 
 
 if __name__ == "__main__":

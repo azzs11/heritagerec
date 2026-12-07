@@ -8,12 +8,33 @@
 # need a GPU (query generation, dense encoding, translation, reranking, judging) come from the notebooks; their
 # outputs are inputs here.
 #
-# Usage: bash scripts/reproduce.sh
+# Usage: bash scripts/reproduce.sh          everything, from the saved raw responses (hours; see REPRODUCE.md)
+#        bash scripts/reproduce.sh --fast   the test evaluation, the six primary tests, the findings and the README's
+#                                           results block, from the committed runs and qrels (minutes, no network);
+#                                           fails if any number differs from the committed one
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 run() { echo "== $*"; uv run python -m "$@"; }
 skip() { echo "-- skipped: $*"; }
+
+if [ "${1:-}" = --fast ]; then
+  PY=${PYTHON:-uv run python}  # the Docker image sets PYTHON=python
+  fast() { echo "== $*"; $PY -m "$@"; }
+  fast src.benchmark.reproduce_check snapshot
+  # shellcheck disable=SC2046
+  fast src.benchmark.evaluate --name test_v1 --split test --qrels data/qrels/test_v1.qrels \
+    --queries data/queries/test_v1.tsv --runs $($PY -m src.benchmark.reproduce_check runs test_v1) \
+    --baseline bm25_test_v1 --groups data/queries/test_v1_groups.tsv
+  # shellcheck disable=SC2046
+  fast src.benchmark.evaluate --name test_translate_v1 --split test --qrels data/qrels/test_v1.qrels \
+    --queries data/queries/translate_test_v1.tsv --runs $($PY -m src.benchmark.reproduce_check runs test_translate_v1) \
+    --baseline bm25_test_v1
+  fast src.benchmark.primary --split test --evals test_v1 test_translate_v1 --queries data/queries/test_v1.jsonl
+  fast src.benchmark.findings --split test --readme
+  fast src.benchmark.reproduce_check compare
+  exit 0
+fi
 
 bash scripts/build_corpus.sh
 run src.graph.proximity_layer

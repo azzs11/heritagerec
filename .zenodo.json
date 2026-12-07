@@ -1,0 +1,13 @@
+{
+  "title": "HeritageRec: does graph structure beat text for Indian heritage retrieval?",
+  "upload_type": "software",
+  "description": "Code, benchmark and results of a study of whether personalised PageRank over a Wikidata knowledge graph finds better documents than text retrieval for Indian heritage questions in English, Hindi and Kannada, under a frozen analysis plan, with coverage bias measured against official monument lists. Queries are LLM-generated and author-curated; relevance labels are graded by one LLM judge and validated against people on a sample. The release includes the queries, relevance labels in TREC format, every system's run, the judge's saved labels, the corpus manifest and the scripts that regenerate every reported number (REPRODUCE.md).",
+  "creators": [
+    {"name": "Singh, Akchhya"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["information retrieval", "knowledge graphs", "cultural heritage", "Wikidata", "multilingual retrieval", "Hindi", "Kannada", "benchmark", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/azzs11/heritagerec", "relation": "isSupplementTo", "resource_type": "software"}
+  ]
+}

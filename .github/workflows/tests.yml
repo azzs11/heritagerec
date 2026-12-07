@@ -54,6 +54,18 @@ jobs:
         if: always()
         run: uv run --group dev coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
+  reproduce:
+    name: Reproduce (Docker, fast path)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Builds the pinned image and re-evaluates the test split from the committed runs and qrels; fails if any number
+      # differs from the committed results (REPRODUCE.md).
+      - name: Build the image
+        run: docker build -t heritagerec .
+      - name: Fast reproduction
+        run: docker run --rm heritagerec
+
   web:
     name: Web
     runs-on: ubuntu-latest

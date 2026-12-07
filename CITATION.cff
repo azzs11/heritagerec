@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use HeritageRec's benchmark, code or results, please cite it as below."
 title: "HeritageRec: does graph structure beat text for Indian heritage retrieval?"
 type: software
+version: 2.0.0
 authors:
   - family-names: Singh
     given-names: Akchhya

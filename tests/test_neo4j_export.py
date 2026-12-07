@@ -51,6 +51,10 @@ def test_rows_keep_every_field_and_labels_follow_the_kind():
     assert rows[0][-1] == "Entity;Site" and rows[1][-1] == "Document"
     core = list(nx.core_rows([["Q1", "P131", "Q2", "core", "wikidata", "123"]]))
     assert core == [["Q1", "Q2", "LOCATED_IN_THE_ADMINISTRATIVE_ENTITY", "P131", "core", "wikidata", "123"]]
+    prov = {("Q1", "P131", "Q2"): {"origin": "wikidata", "statements": ["Q1$a", "Q1$b"], "retrieved": "2026-11-21",
+                                   "file": "entities_000.json.gz", "repair": {"action": "drop", "reason": "wrong"}}}  # fmt: skip
+    with_prov = list(nx.core_rows([["Q1", "P131", "Q2", "core", "wikidata", "123"]], prov))[0]
+    assert with_prov[7:] == ["Q1$a;Q1$b", "2026-11-21", "entities_000.json.gz", "", "drop", "wrong"]
 
 
 def test_written_files_are_byte_identical_on_a_rerun(tmp_path):

@@ -14,6 +14,8 @@ dependencies = [
     "indic-transliteration>=2.3",  # romanised Hindi and Kannada names
     "h3==4.5.0",                   # hexagon rings for the atlas; pinned so cell ids never change
     "networkx>=3.1",
+    "pykeen>=1.11.1",              # knowledge-graph embeddings for link prediction (decision 0047)
+    "rdflib>=7.0",                 # reads the PROV-O provenance back to validate it (decision 0049)
     # Retrieval
     "pyserini>=2.4.0",             # BM25 and RM3 (Lucene; needs Java 21)
     "sentence-transformers>=2.2",

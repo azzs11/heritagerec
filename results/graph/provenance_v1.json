@@ -1,0 +1,24 @@
+{
+  "triples": 252286,
+  "edges": 42990,
+  "edges_without_exactly_one_generation": 0,
+  "examples": [],
+  "invalidated": 4,
+  "sidecar_edges": 42990,
+  "wikidata_edges_without_statement": 0,
+  "by_origin": {
+    "wikidata": 7715,
+    "derived": 14212,
+    "corpus": 21063
+  },
+  "repaired_edges": {
+    "drop": 4
+  },
+  "sheet_rows_without_core_edge": [
+    "r008",
+    "r040",
+    "r042"
+  ],
+  "valid": true,
+  "generated": "2026-12-06T13:10:23+00:00"
+}
