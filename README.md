@@ -94,7 +94,7 @@ Hindi or Kannada label, no article. So every result is also reported by how well
 | | |
 | --- | --- |
 | **The archive** | Wikipedia in English, Hindi and Kannada, plus The Met, the Cleveland Museum of Art, the Art Institute of Chicago, the Wellcome Collection and public-domain books from the Internet Archive ([data card](docs/data_card.md)) |
-| **The graph** | Wikidata statements only, with integrity checks and a budgeted hand repair ([stats](results/graph/core_v1.md), [repair quality](results/graph/repair_quality_v1.md)); also loadable into Neo4j |
+| **The graph** | Wikidata statements only, with integrity checks and a budgeted hand repair ([stats](results/graph/core_v1.md), [repair quality](results/graph/repair_quality_v1.md)); also loadable into Neo4j. A post hoc check asks whether cheap features of a flagged violation tell real errors from false alarms, and how many errors a different review order would have found within the same budget ([repair difficulty](results/graph/repair_difficulty_v1.md), exploratory, one reviewer, 50 rows). Every edge records the Wikidata statement, revision and saved response it came from, and any repair, in W3C PROV-O ([decision 0049](docs/decisions/0049-edge-provenance.md)); each entity also gets a five-line provenance summary ([the 20 most-linked](results/graph/provenance_summaries_v1.md)) |
 | **Systems** | BM25 and RM3 per language, entity-expanded BM25, translate-then-search, four dense models (MiniLM ×2, e5, BGE-M3), personalised PageRank, reciprocal rank fusion, a cross-encoder and LambdaMART |
 | **The benchmark** | Questions in three languages and four kinds, split into development and test, with graded relevance labels in TREC format |
 | **The interface** | Search with the text and graph lenses side by side, a graph explorer, an atlas, a Lab where the system shows where it breaks, and a Ledger that traces every number to its file |
@@ -163,6 +163,15 @@ the error analysis blames when graph retrieval loses. Every relationship keeps i
 core Wikidata layer the results use ([counts](results/graph/neo4j_v1.md)). Stop it with
 `bash scripts/neo4j_local.sh stop`.
 
+## Artifact
+
+- **Availability:** code, benchmark, runs, judgements and results in this repository; the full corpus snapshot and
+  raw responses go to Zenodo at release (DOI: to be added when the release is published).
+- **Licence:** Apache 2.0 for the code; each document keeps its source's licence ([data card](docs/data_card.md)).
+- **Reproduce:** `bash scripts/reproduce.sh --fast` (or `docker build -t heritagerec . && docker run --rm heritagerec`)
+  re-evaluates the test split from the committed runs and labels and fails if any number differs from the one
+  committed. What each stage needs, and where every headline number comes from: [`REPRODUCE.md`](REPRODUCE.md).
+
 ## Find your way around
 
 | Path | What it holds |
@@ -183,7 +192,7 @@ Want to evaluate your own system on the benchmark? [`src/benchmark/loader.py`](s
 
 The code is under the [Apache License 2.0](LICENSE). Documents keep their sources' licences (CC BY-SA 4.0, CC BY
 4.0, CC0 or public domain), recorded on every record and summarised in the [data card](docs/data_card.md). At the
-v1.0 release the full snapshot and raw responses go to Zenodo with a DOI and the benchmark to Hugging Face; the
+v2.0.0 release the full snapshot and raw responses go to Zenodo with a DOI and the benchmark to Hugging Face; the
 manifest in this repository (record counts and SHA-256 checksums) lets anyone check a downloaded copy.
 
 <!-- Add the paper and the Zenodo DOI here at release. -->
