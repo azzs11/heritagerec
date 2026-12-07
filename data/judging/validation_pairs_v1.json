@@ -1,0 +1,5076 @@
+{
+  "6fbf202e1994": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:233491",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "c742c19c186c": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:452345",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "576d3a28f6ab": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:39684225",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "74bba0a1fb19": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:950378",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "6d159728255b": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:51252065",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "95a47ea1e567": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:2633439",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "374d7f3e6416": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:702658",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "0ea506247e08": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:227918",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "77fe7c75efcd": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:18331745",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "ffd5b4e9e59e": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:6553724",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "031697f3f4a7": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:702658",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "9dd4130d7a69": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:7389404",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "8516da6aa94b": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:276879",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "668f0fcb75ca": {
+    "qid": "q077",
+    "doc_id": "wellcome:e9m4aksj",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "rrf_facets_rp_hub0_test_v1"
+    ]
+  },
+  "5bd8e051060d": {
+    "qid": "q077",
+    "doc_id": "wellcome:memphmte",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "e2eec6f40209": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:200353",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "9e2a70ef4c90": {
+    "qid": "q091",
+    "doc_id": "internet_archive:imperialgazettee06huntuoft",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "c211aaf7193d": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:164188",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "d418b99f6c7f": {
+    "qid": "q091",
+    "doc_id": "internet_archive:imperialgazettee14huntuoft",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "69ff3d236809": {
+    "qid": "q091",
+    "doc_id": "wellcome:dvanjmdf",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "c3778f4a85a9": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:56500",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "c1d96546ed29": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:480521",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "b7dfa438a1a9": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:480495",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "915f8282a368": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:452345",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "544ea4266c97": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:233491",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "251f1267b980": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:480521",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "51fdc8bfe093": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:233491",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "3d96c5062e90": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:56500",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "a11fe8cc1261": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:480495",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "c002da244de9": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:452345",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "e9194899b61c": {
+    "qid": "q119",
+    "doc_id": "internet_archive:antiquitiesindi00barngoog",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "3a1a50040fa3": {
+    "qid": "q119",
+    "doc_id": "internet_archive:ashorthistoryin00shasgoog",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "69fed4f88c79": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:4620655",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "1266df45fc32": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:200353",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "3393b712b0a3": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:30874039",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "408120aff13d": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:74636958",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "c55651d4721a": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:46261281",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "468e765daefd": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:65577704",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "79afb61a18b3": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:1093011",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "23ef4b798f09": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:27380156",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "26950b71497f": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:702658",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "74f0c4d566cb": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:7389404",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "28d740a86ed4": {
+    "qid": "q139",
+    "doc_id": "internet_archive:antiquitiesindi00barngoog",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "cd53d8513efa": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:32536672",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "4c27df11de90": {
+    "qid": "q139",
+    "doc_id": "met:73258",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "60825d3d29d6": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33118369",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l6_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "22d8c692aa5d": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33142220",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "310980e417de": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32926411",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "be4c63c549a7": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32918991",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "5f4c6525d33d": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32875316",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "c1432bb0e15d": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:53757848",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "f709e835a861": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:36769815",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "63b40129f643": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:76328843",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "9b76ef44cf2d": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:78614776",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "082cb2698883": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:6995273",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "ea8a6603971b": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:82062674",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "7bbcd37121f9": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:883199",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "2fedf9c43f75": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:1603249",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "0e901c2362e4": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:1588034",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "f7e73b3ec787": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:67460",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "f96e39d4a055": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:67821697",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "f5c11c360537": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:17155450",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "beeec0898f0b": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:44813462",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "188289cc1a67": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:33984151",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "4f203f137c85": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:102540",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "05cc15fa85ca": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:82945",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_rm3_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "1d2d9bd0fdac": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:134633",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "cb88083c8719": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:29696",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "8e7e5c794a33": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:134593",
+    "systems": [
+      "bge_m3_all_facets_test_v1"
+    ]
+  },
+  "6b4bebce5998": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:144686",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "3d5911aba20c": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:36261106",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "b52ef3a66535": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:64541",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "e8ea488dc5f1": {
+    "qid": "t037",
+    "doc_id": "wikipedia:hi:1617051",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "1630039d8964": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:180254",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "bge_m3_all_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "a240ddf71084": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:117064",
+    "systems": [
+      "bge_m3_all_facets_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "064d79d3ee1e": {
+    "qid": "q014",
+    "doc_id": "met:38419",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "a5afcf6db5e9": {
+    "qid": "q014",
+    "doc_id": "met:37674",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "1907ef2706f6": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:480521",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "92f4a1808fe8": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:276879",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "bcf1d25f57dc": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:9906693",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l6_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "e092bcafcc8b": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:2347459",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "436d2e202335": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:2093418",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "7e74dc670ba1": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:26105044",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "d11bc610d6b5": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:223014",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "01f8a2c6a3c4": {
+    "qid": "q108",
+    "doc_id": "met:37674",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "4cab8b8a5f03": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:12822207",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "4ba46313b160": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:11624",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "19f34b1451b4": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:223014",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "ee29661d64ed": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:4601855",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "e00b2c989e98": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette02offigoog",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "a1de3220bb8d": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "f3a6bac8580c": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette01unkngoog",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "1eb990e80fa1": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:276879",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "92f9e77a4c29": {
+    "qid": "q139",
+    "doc_id": "met:73214",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "1e30371dec85": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32923569",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "2c13fabbce3f": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:33070929",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "89bda89c33ad": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:63817421",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1"
+    ]
+  },
+  "a9cf2a81decc": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:950378",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "62e19a032c0f": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:128913",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "2a157bc21732": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:31153",
+    "systems": [
+      "bge_m3_all_test_v1"
+    ]
+  },
+  "98e5914e1b3e": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:69663092",
+    "systems": [
+      "bge_m3_all_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "6451f097ddde": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:20586385",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "f46f4f08a5d1": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:3208508",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "032b8bd917d7": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:8737153",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "a919108824ee": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:373445",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "00d5c3cb1f0c": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:24122188",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "a5329d4c94c5": {
+    "qid": "q077",
+    "doc_id": "wikipedia:hi:632440",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "59a73d93fb3e": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:45200193",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "1680c66447ff": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:38866333",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "92b9b245378c": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:577590",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "c6df6d67659a": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:10115779",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "e5f9b5b8819c": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:11624",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "9ab82632959d": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:3286960",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "77dbb50385b8": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:8737153",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "9dcfa7ca72c4": {
+    "qid": "q112",
+    "doc_id": "wikipedia:kn:123743",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "a3b0ff9f1b73": {
+    "qid": "q112",
+    "doc_id": "wikipedia:hi:60677",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "5c98ea97c595": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:8737153",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "bafd8c9b415a": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:3208508",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "c9c4a8ed5626": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:371721",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "2bc39084511d": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:577590",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "bfb4a755b0c0": {
+    "qid": "q119",
+    "doc_id": "internet_archive:peepintoearlyhis00bhanrich",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "306c5c942f47": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:3503653",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "6638eb350800": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:11624",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "059f7887d6f3": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:35159384",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "4dff01428f4e": {
+    "qid": "q122",
+    "doc_id": "wikipedia:kn:123743",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "39256b302dc9": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:60677",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bm25_ent_a050_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "992cd574ccd5": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:50332362",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "47b853a41eb1": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:47311389",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "90f6a7d47aef": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:21728908",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "aff52e86c4f0": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32932429",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "e286598a7b5f": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33148368",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "6853b24998ed": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:702658",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "c3e428f9e590": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:56457368",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "23d8a807e9d0": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:276879",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "ec1bea05e428": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:78662585",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1"
+    ]
+  },
+  "828d8722e514": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:5650558",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "29c4076699d2": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:38372831",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "023ec2a167e2": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:2557417",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "71ff8b32b500": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:77269906",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "700f4d0b9b77": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:12067241",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "69565ac6231e": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:25252900",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "85158d122b92": {
+    "qid": "t036",
+    "doc_id": "wikipedia:en:35717565",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "ea935f956f2b": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:18599",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "f54a287e28a7": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:147172",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "b17e683f91e3": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:44280864",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "c8930b82a493": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:22397219",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "a3279823e9d9": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:70321878",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "3d142d8906f9": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:34422210",
+    "systems": [
+      "bge_reranker_rp_ctx_test_v1",
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "ef999750c5dd": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:4601855",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "91835dccb545": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:11695023",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "cb888381b7b1": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:56500",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "e04fd05b9b74": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:38866333",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "612663b39a15": {
+    "qid": "q091",
+    "doc_id": "cleveland:137379",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "fcd1a2570595": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:4601855",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "ee35c21958a5": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:51252065",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "0e52587d96df": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:707361",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "e5_large_test_v1",
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "6f09a24f34bf": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:20586385",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "70706b56d476": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:24217897",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "db4a75737e48": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:3286960",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "bb9fc65a7c89": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:35159632",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "35cfc0205bba": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:6950434",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "3907cea664dc": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:226050",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "d821225d237f": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32860998",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "7fb6cb25bc24": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:22797664",
+    "systems": [
+      "bge_reranker_rp_test_v1",
+      "bge_reranker_text_test_v1",
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "4b4191f3b396": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:1527621",
+    "systems": [
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "04e1e5642a25": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:24217897",
+    "systems": [
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "68872a3dba4e": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:37811172",
+    "systems": [
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "c6e0b70f8a6b": {
+    "qid": "q139",
+    "doc_id": "artic:62065",
+    "systems": [
+      "bge_reranker_text_test_v1"
+    ]
+  },
+  "644c42bfc5fe": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32921475",
+    "systems": [
+      "bge_reranker_text_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "7e4a6cf97bb9": {
+    "qid": "q014",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "275139791cec": {
+    "qid": "q014",
+    "doc_id": "wikipedia:kn:27364",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "accc1a108737": {
+    "qid": "q073",
+    "doc_id": "wikipedia:hi:1179526",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "7aec322386d1": {
+    "qid": "q073",
+    "doc_id": "wikipedia:kn:90325",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "63adb144ee3d": {
+    "qid": "q073",
+    "doc_id": "wikipedia:hi:12531",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "74a80df53216": {
+    "qid": "q077",
+    "doc_id": "wikipedia:hi:38025",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "33585a1eb48e": {
+    "qid": "q077",
+    "doc_id": "wikipedia:kn:51479",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "f689edeece81": {
+    "qid": "q091",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "a2db4c625610": {
+    "qid": "q091",
+    "doc_id": "wikipedia:kn:27364",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "8e5150301eab": {
+    "qid": "q091",
+    "doc_id": "wikipedia:kn:48597",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "8190dd9a06d3": {
+    "qid": "q108",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "a52ab9769e7f": {
+    "qid": "q108",
+    "doc_id": "wikipedia:kn:27364",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "5b7edbba7ac3": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:19843583",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "36db96ddc125": {
+    "qid": "q112",
+    "doc_id": "wikipedia:hi:26392",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "9ef48bd61d35": {
+    "qid": "q112",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "c33bf8a7babc": {
+    "qid": "q119",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "9138f832f034": {
+    "qid": "q119",
+    "doc_id": "wikipedia:kn:27364",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "bc15ca7d74f3": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:23991926",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "f4d660646120": {
+    "qid": "q119",
+    "doc_id": "wikipedia:kn:48597",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "905a64faf2f1": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:26392",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "67e50a7fd0fb": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:629598",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "2c6122c9721b": {
+    "qid": "q139",
+    "doc_id": "wikipedia:hi:5331",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "18030bdfb4cf": {
+    "qid": "q139",
+    "doc_id": "wikipedia:kn:27364",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "35b8a5647406": {
+    "qid": "q139",
+    "doc_id": "wikipedia:kn:48597",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "470a878de19f": {
+    "qid": "t014",
+    "doc_id": "wikipedia:kn:91309",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "9e72040b84bc": {
+    "qid": "t014",
+    "doc_id": "wikipedia:kn:180494",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "4147dddcd503": {
+    "qid": "t014",
+    "doc_id": "wikipedia:kn:92254",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "c10c3029d208": {
+    "qid": "t014",
+    "doc_id": "wikipedia:kn:29693",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "9a4c59aa9176": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:37522",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "40b0406f192a": {
+    "qid": "t027",
+    "doc_id": "internet_archive:antiquitiesindi00barngoog",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "136150043921": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:11732399",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "6e92ec79fdc4": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:1617053",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "8d3b11bb509f": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:721066",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "a2f57e10fba1": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:1462975",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "8ffae934bb0d": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:583606",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "e5_large_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "6e720f1fd845": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:48784",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "e5c7a77f0368": {
+    "qid": "t036",
+    "doc_id": "wikipedia:en:20615008",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "b7ebb468b609": {
+    "qid": "t036",
+    "doc_id": "wikipedia:hi:1348519",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "364a0deead68": {
+    "qid": "t036",
+    "doc_id": "wikipedia:en:30424375",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "1468e95e15f1": {
+    "qid": "t036",
+    "doc_id": "internet_archive:imperialgazette02offigoog",
+    "systems": [
+      "bm25_ent_a050_test_v1"
+    ]
+  },
+  "33cf045593ed": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:128938",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "1ce4c83503bf": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:81622",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "b994e03f2e8e": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:145047",
+    "systems": [
+      "bm25_ent_a050_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "9cd31f0eba89": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:3286960",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "8c3665a3da75": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:166537",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "3d853b274442": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:2548926",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "778aaf30eeec": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:3920420",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "1b65de235cc0": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:31055908",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "b49703a0a66f": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:3629811",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "c8050a76f6b4": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:28774691",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "771a255a2169": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:799384",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "2158826d341f": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:3208508",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "0fbff5c4ced1": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:9244573",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "72c154e289fb": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:950378",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "5b109f94f8f8": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:3245219",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "4eb493786ef2": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:975385",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "1962993c4ca0": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:3118873",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "69cee190a1d1": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:43526619",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "b4e4711be562": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:18893367",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "e6f8ce3db65a": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:2828932",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "bb3fb1879d06": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:18866418",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "01ee953ce9a6": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:39128292",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1"
+    ]
+  },
+  "4e1311d266d5": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:6946727",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "802675477bf4": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:799384",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1"
+    ]
+  },
+  "15f390e79631": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33142359",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "81c266dffeb0": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33153303",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "2cd06f2bd92c": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33153454",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "ddb02aeb8a34": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:11234314",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "65e59930e898": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:91328",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "1525506b735d": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:144759",
+    "systems": [
+      "bm25_rm3_test_v1",
+      "bm25_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "bece434f5427": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:28050",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "d89ec4309170": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:18298",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "9b8ba5364a6a": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:127214",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "9d5623fec088": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:4273",
+    "systems": [
+      "bm25_rm3_test_v1"
+    ]
+  },
+  "355079623d3d": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:7858814",
+    "systems": [
+      "bm25_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "770e8ccd52a1": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:452345",
+    "systems": [
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "627778bdd516": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:30840216",
+    "systems": [
+      "bm25_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "cd56fe957f11": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:34207004",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "51673322260f": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:78566966",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "c22dec5053c0": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:18614995",
+    "systems": [
+      "bm25_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "467da71e5853": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:6995273",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "9c38b6a9092a": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:48478679",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "1d2f0aea7d65": {
+    "qid": "t014",
+    "doc_id": "internet_archive:imperialgazettee23greauoft",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "aa536224f59a": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33142354",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "30c6d7b2e2f6": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:702658",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "68e65de81e1b": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:38100989",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "ba99a98a5f40": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:76165178",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "018f45bd5670": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:174384",
+    "systems": [
+      "bm25_test_v1",
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "67ff3ad94c42": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:9705",
+    "systems": [
+      "bm25_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "6b5e59300dc9": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:16791",
+    "systems": [
+      "bm25_test_v1"
+    ]
+  },
+  "d4581f720c03": {
+    "qid": "q014",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "f8932243aa14": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:707361",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "026aa4e478ad": {
+    "qid": "q014",
+    "doc_id": "internet_archive:imperialgazettee06huntuoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "21c01d0f301f": {
+    "qid": "q073",
+    "doc_id": "internet_archive:imperialgazettee22greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "9b38583b30d2": {
+    "qid": "q073",
+    "doc_id": "internet_archive:imperialgazette24huntgoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "ee9f061b6be8": {
+    "qid": "q073",
+    "doc_id": "internet_archive:imperialgazettee16greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "99b894dfee86": {
+    "qid": "q077",
+    "doc_id": "internet_archive:imperialgazettee13huntuoft",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "7e454d4ddebf": {
+    "qid": "q077",
+    "doc_id": "internet_archive:imperialgazette23huntgoog",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "30641152824a": {
+    "qid": "q091",
+    "doc_id": "internet_archive:imperialgazette26huntgoog",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "941b43eb50fd": {
+    "qid": "q108",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "46cb5804c345": {
+    "qid": "q108",
+    "doc_id": "internet_archive:acatalogueraiso03taylgoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "366bd27162c1": {
+    "qid": "q108",
+    "doc_id": "internet_archive:imperialgazettee25greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "56c627b4d756": {
+    "qid": "q112",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "b39b57c15cd7": {
+    "qid": "q119",
+    "doc_id": "internet_archive:emperorakbaraco00buchgoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "ac0cd051cda0": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazettee25greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "2624cf5c4f06": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:69036429",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "237b2719f310": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:3045953",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "200f2283cc02": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:44046043",
+    "systems": [
+      "e5_large_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "fad2d2f475d7": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazettee25greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "3996018bcde8": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazettee01hunt",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "aeb659fead65": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "260973af665c": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazettee22greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "cdc048be5a62": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32929533",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "058fe09b7210": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32922389",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "07119244503a": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32925210",
+    "systems": [
+      "e5_large_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "5b956b40a3aa": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33142054",
+    "systems": [
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "f6faf5a025c2": {
+    "qid": "t027",
+    "doc_id": "internet_archive:imperialgazettee09grea",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "e1b1bdc6f581": {
+    "qid": "t027",
+    "doc_id": "internet_archive:ahandbookforvis04keengoog",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "835954a571e2": {
+    "qid": "t033",
+    "doc_id": "wikipedia:kn:37221",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "a4ebdc98f0e0": {
+    "qid": "t033",
+    "doc_id": "internet_archive:BMcp_mimansa-darshana-4-6-chapters-edited-by-satna-gopala-bhatta-1910-benars-vidya-vilas-press",
+    "systems": [
+      "e5_large_test_v1",
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "65f4fec94004": {
+    "qid": "t033",
+    "doc_id": "internet_archive:imperialgazettee11greauoft",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "370fe82de189": {
+    "qid": "t034",
+    "doc_id": "wikipedia:kn:128870",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "c801b06b9fbe": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:143291",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "e1e0c08bce25": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:4273",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "d1589b215242": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:134642",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "65599890fcd0": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:1910",
+    "systems": [
+      "e5_large_test_v1"
+    ]
+  },
+  "8ddb76e0c6e1": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:480495",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "13fa99c33d63": {
+    "qid": "q091",
+    "doc_id": "cleveland:145695",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "90b457cfa4b1": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:1140368",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "20b7573d4c2d": {
+    "qid": "q139",
+    "doc_id": "artic:194711",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "c59c64a0a834": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32925015",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "a907c9f4a15c": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:33153718",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "ec783e2a06be": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:8002993",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "302850345fca": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:42832235",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1"
+    ]
+  },
+  "b54ca1380238": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:180480",
+    "systems": [
+      "ltr_rp_ce_nograph_test_v1",
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "e44e409fb070": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:2642",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "3a6bf65e50e2": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:11695023",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1"
+    ]
+  },
+  "001340960094": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:44046043",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "58a901e3ca71": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:11624",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "73635af3180f": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:33142451",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "6faf4f5bbb08": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33142179",
+    "systems": [
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "b7e6e662177e": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32932396",
+    "systems": [
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "f75127d0517f": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:55554395",
+    "systems": [
+      "ltr_rp_ce_test_v1",
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "9c4e9070af02": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:145746",
+    "systems": [
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "82533cc10e6a": {
+    "qid": "t037",
+    "doc_id": "wikipedia:en:60539579",
+    "systems": [
+      "ltr_rp_ce_test_v1"
+    ]
+  },
+  "422caf3e1a33": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:18013634",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "17ee924636d3": {
+    "qid": "q014",
+    "doc_id": "wikipedia:hi:553438",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "9dfa33c68939": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:41078097",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "4afdd56aec81": {
+    "qid": "q014",
+    "doc_id": "wikipedia:hi:10207",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "e4e43b37cb6e": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:7444707",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "c014d9e98050": {
+    "qid": "q077",
+    "doc_id": "internet_archive:antiquitiesindi00barngoog",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "f3cdb4115d04": {
+    "qid": "q077",
+    "doc_id": "wikipedia:hi:7706",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "2d0a7282ec68": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:63683928",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "6a625eea97e6": {
+    "qid": "q091",
+    "doc_id": "wikipedia:hi:864",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "3bba88390f59": {
+    "qid": "q091",
+    "doc_id": "internet_archive:indiaofqueenothe00hunt",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "77c4e91f671c": {
+    "qid": "q091",
+    "doc_id": "met:500914",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "6f4495042852": {
+    "qid": "q108",
+    "doc_id": "wikipedia:hi:553438",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "5fe3df298a91": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:41078097",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "30bee70c9e6c": {
+    "qid": "q112",
+    "doc_id": "wikipedia:hi:553438",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "2621cd8e6b53": {
+    "qid": "q112",
+    "doc_id": "wikipedia:hi:2384",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "9a191f7ba2e9": {
+    "qid": "q112",
+    "doc_id": "wikipedia:en:707361",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "2b3f2d5b7c98": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette23huntgoog",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "8adbaa00f4ed": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette03meyegoog",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "8badcf479e81": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazettee10hunt",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "3a79de771b90": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:33502838",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "244a22c70479": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:553438",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "d72c163ae5cd": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:1466781",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "b124283d9b74": {
+    "qid": "q122",
+    "doc_id": "wikipedia:hi:482615",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "6082822d9f7f": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:32459350",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "b6faf0236e85": {
+    "qid": "q139",
+    "doc_id": "met:38559",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "b3b040ee9cf3": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:36196624",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "5105e65a835b": {
+    "qid": "q139",
+    "doc_id": "met:39600",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "4284abd94cab": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:18893367",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "3dab6dbd4c54": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:478684",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "7c344eb5da30": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:48470631",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "7c6e076f5f26": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:49250838",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "e98a591c724d": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:11896243",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "afa98983e367": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:71083671",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "3814f9d309cc": {
+    "qid": "t033",
+    "doc_id": "wikipedia:kn:2271",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "20640478c869": {
+    "qid": "t033",
+    "doc_id": "internet_archive:wLUn_vikramarka-charitra-by-rv-krishnamachariar-kumbakonam-1922-sri-gopala-vilasa-press",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "95445ff303d9": {
+    "qid": "t033",
+    "doc_id": "internet_archive:takdeer-ka-tamasha",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "66c13de14225": {
+    "qid": "t033",
+    "doc_id": "wikipedia:en:71554103",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "4b8fc15ab88f": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:15676346",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "4e6304e5d698": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:52010884",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "e969ccaa233b": {
+    "qid": "t034",
+    "doc_id": "wikipedia:kn:180254",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "f37ea138eb52": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:34082704",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "5edd426a11c2": {
+    "qid": "t034",
+    "doc_id": "wikipedia:en:34599941",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "baac60765566": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:34486",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "169f85fd989c": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:145400",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "61575aeb229e": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:25727",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "6b62d8d9ed50": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:134741",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "be1e53e6c3a6": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:37221",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "a304bcca33bc": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:2271",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "25df8a603a2a": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:37221",
+    "systems": [
+      "minilm_l12_multi_test_v1",
+      "minilm_l6_test_v1"
+    ]
+  },
+  "3eb5ffdd258d": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:18298",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "a6fd3ece9dd6": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:179872",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "dbdcf49182c1": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:133022",
+    "systems": [
+      "minilm_l12_multi_test_v1"
+    ]
+  },
+  "c3447220b178": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:1638423",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "c67cccfeaf51": {
+    "qid": "q073",
+    "doc_id": "internet_archive:imperialgazettee13huntuoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "8d9d75c8347a": {
+    "qid": "q073",
+    "doc_id": "internet_archive:imperialgazettee15greauoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "88363e260a51": {
+    "qid": "q077",
+    "doc_id": "internet_archive:imperialgazette01meyegoog",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "2bbfa5d4efa2": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:3245219",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "33e216fece29": {
+    "qid": "q091",
+    "doc_id": "cleveland:146197",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "405879edd01b": {
+    "qid": "q091",
+    "doc_id": "internet_archive:imperialgazette17huntgoog",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "3842759d0494": {
+    "qid": "q108",
+    "doc_id": "met:38419",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "5f1e050cfa77": {
+    "qid": "q119",
+    "doc_id": "internet_archive:footfallsofindia00niveuoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "981cbbce54b1": {
+    "qid": "q119",
+    "doc_id": "internet_archive:imperialgazette00unkngoog",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "9288c8b67ff6": {
+    "qid": "q119",
+    "doc_id": "internet_archive:studiesinmughali00sarkuoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "6435ae73ccf1": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:707361",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "5525927e54d0": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:36510672",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "42da444b625b": {
+    "qid": "q139",
+    "doc_id": "internet_archive:archaeologicals02indigoog",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "dfb5a73fcf74": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazettee12greauoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "3efd74f9daeb": {
+    "qid": "q139",
+    "doc_id": "internet_archive:imperialgazettee06huntuoft",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "fd4074deb33b": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:18931679",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "5d3f4f2e5c2a": {
+    "qid": "t027",
+    "doc_id": "internet_archive:imperialgazettee10hunt",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "253f68422a72": {
+    "qid": "t027",
+    "doc_id": "internet_archive:imperialgazettee02hunt",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "d8b06d708b78": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:31973286",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "ed6f9e652ac1": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:750267",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "ff57edcda34a": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:431662",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "d43a98cd2593": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:566870",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "ed24d0927b6c": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:35260",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "dbe790b25f74": {
+    "qid": "t033",
+    "doc_id": "wikipedia:hi:13885",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "6f14fcac74e4": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:262498",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "a63b6ad467cf": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:13885",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "afc3f855ace1": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:13867",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "372392855dc6": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:13876",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "c1d95a6e4b34": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:51435",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "3f2d62450b37": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:62522",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "9a5656248e2f": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:131411",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "e56b5a56a177": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:63763",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "a0034b09cd4c": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:21178",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "23a845a16ace": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:62522",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "ff19333f71ff": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:131411",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "111ecd75fcf9": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:63763",
+    "systems": [
+      "minilm_l6_test_v1"
+    ]
+  },
+  "9c6c2437c6af": {
+    "qid": "q014",
+    "doc_id": "met:39374",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "01cd39854b31": {
+    "qid": "q014",
+    "doc_id": "met:39376",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "eed03121ede4": {
+    "qid": "q014",
+    "doc_id": "met:39377",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "93d6511f651d": {
+    "qid": "q014",
+    "doc_id": "met:39384",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "f6d4955f8d83": {
+    "qid": "q014",
+    "doc_id": "met:39404",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "2cf098ebee05": {
+    "qid": "q014",
+    "doc_id": "met:56620",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "2386be6469b5": {
+    "qid": "q014",
+    "doc_id": "met:50653",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "aea5b29a3f95": {
+    "qid": "q014",
+    "doc_id": "met:50650",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "93e6f5eeadc2": {
+    "qid": "q014",
+    "doc_id": "met:50649",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "212c420028fc": {
+    "qid": "q014",
+    "doc_id": "met:50648",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "329a7c0cad47": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:15007435",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "b8ee1437b216": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:38165201",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "70bedf8a1c3b": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:11656039",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "7bf0a4c54529": {
+    "qid": "q073",
+    "doc_id": "wikipedia:hi:96243",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "448a6ab2f21e": {
+    "qid": "q077",
+    "doc_id": "cleveland:163670",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "b0d839fc75fd": {
+    "qid": "q077",
+    "doc_id": "wellcome:nasermct",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "4bd6c9f7abb6": {
+    "qid": "q077",
+    "doc_id": "wellcome:uazp9wue",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "daec54e2be42": {
+    "qid": "q091",
+    "doc_id": "met:39374",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "05316758bc2a": {
+    "qid": "q091",
+    "doc_id": "met:39376",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "ce3281316162": {
+    "qid": "q091",
+    "doc_id": "met:39377",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "dc7d149d3f4a": {
+    "qid": "q091",
+    "doc_id": "met:39384",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "202b68e56ae3": {
+    "qid": "q091",
+    "doc_id": "met:39404",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "af185f981fb9": {
+    "qid": "q091",
+    "doc_id": "met:56620",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "cdf041e81fa8": {
+    "qid": "q091",
+    "doc_id": "met:50653",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "45c4756113cd": {
+    "qid": "q091",
+    "doc_id": "met:50650",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "f73d9fddb4c2": {
+    "qid": "q091",
+    "doc_id": "met:50649",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "9372d17d2988": {
+    "qid": "q091",
+    "doc_id": "met:50648",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "1bac7dc6965e": {
+    "qid": "q108",
+    "doc_id": "met:39374",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "c6e63b79b515": {
+    "qid": "q108",
+    "doc_id": "met:39376",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "60c6a9a8ef63": {
+    "qid": "q108",
+    "doc_id": "met:39377",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "c7359dbff7b3": {
+    "qid": "q108",
+    "doc_id": "met:39384",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "da0b4aed1f46": {
+    "qid": "q108",
+    "doc_id": "met:39404",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "dedc477741c3": {
+    "qid": "q108",
+    "doc_id": "met:56620",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "5549a5689b13": {
+    "qid": "q108",
+    "doc_id": "met:50653",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "4d9f093ed4da": {
+    "qid": "q108",
+    "doc_id": "met:50650",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "0acb00b772ee": {
+    "qid": "q108",
+    "doc_id": "met:50649",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "d15dee407958": {
+    "qid": "q108",
+    "doc_id": "met:50648",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "f40bd1116717": {
+    "qid": "q112",
+    "doc_id": "wikipedia:kn:172867",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "75d210a3143b": {
+    "qid": "q119",
+    "doc_id": "met:39374",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "84025689afc6": {
+    "qid": "q119",
+    "doc_id": "met:39376",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "7ac1e21b60d3": {
+    "qid": "q119",
+    "doc_id": "met:39377",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "516ecb459382": {
+    "qid": "q119",
+    "doc_id": "met:39384",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "1e568fb721e6": {
+    "qid": "q119",
+    "doc_id": "met:39404",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "defb9d1e4481": {
+    "qid": "q119",
+    "doc_id": "met:56620",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "a0ee6241762b": {
+    "qid": "q119",
+    "doc_id": "met:50653",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "30c8db572aea": {
+    "qid": "q119",
+    "doc_id": "met:50650",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "48bc868c15bf": {
+    "qid": "q119",
+    "doc_id": "met:50649",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "76048bafdaae": {
+    "qid": "q119",
+    "doc_id": "met:50648",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "c476973ca1eb": {
+    "qid": "q122",
+    "doc_id": "wikipedia:kn:172867",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "cc96bedf4607": {
+    "qid": "q139",
+    "doc_id": "met:39374",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "e2a78acaa38d": {
+    "qid": "q139",
+    "doc_id": "met:39376",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "d3412261f8b0": {
+    "qid": "q139",
+    "doc_id": "met:39377",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "46bd3c39121c": {
+    "qid": "q139",
+    "doc_id": "met:39384",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "8159fc437c72": {
+    "qid": "q139",
+    "doc_id": "met:39404",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "cc8284db7355": {
+    "qid": "q139",
+    "doc_id": "met:56620",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "f907e2f62c43": {
+    "qid": "q139",
+    "doc_id": "met:50653",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "7ea414393b3e": {
+    "qid": "q139",
+    "doc_id": "met:50650",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "49fe9543198e": {
+    "qid": "q139",
+    "doc_id": "met:50649",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "de11ddfbd581": {
+    "qid": "q139",
+    "doc_id": "met:50648",
+    "systems": [
+      "ppr_hub0_test_v1"
+    ]
+  },
+  "b41708af47bb": {
+    "qid": "t014",
+    "doc_id": "wikipedia:hi:1687",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "17748413640c": {
+    "qid": "t014",
+    "doc_id": "wikipedia:kn:2271",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "437076663499": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:29456360",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "3459416ab9fb": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:6995282",
+    "systems": [
+      "ppr_hub0_test_v1",
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1",
+      "ppr_test_v1"
+    ]
+  },
+  "1dce6812a030": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:14674716",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "45c558769d0e": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:3764245",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "97d9c44ea7b5": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:70248751",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "b785de952a36": {
+    "qid": "q014",
+    "doc_id": "cleveland:154795",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "bd994857c2c4": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:18793785",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "1e8f8611e62c": {
+    "qid": "q073",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "d23e6ace5a52": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:25390677",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "07a0eee1acea": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:34634926",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "0d85b0d695f0": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:35159895",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "2246ea123838": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:47451813",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "0ff417386ca4": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:47460294",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "8938ee1d3ad2": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:57847630",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "36ab7889dbb6": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:57523761",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "aa93bb05b446": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:51016583",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "5dc79a27e6e0": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:48606092",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "461839cd909e": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:47460366",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "dd014dbb255f": {
+    "qid": "q108",
+    "doc_id": "met:883956",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "ab3c00299cd5": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:43796403",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "14a2489b40ca": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:46939473",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "616f453777e0": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:50284423",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "7920bd84f589": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:55474409",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "3429f9541d3b": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:78638605",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "af6cf022325b": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:50787356",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "524353be1f2e": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:72486096",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "b0c654607426": {
+    "qid": "q119",
+    "doc_id": "wikipedia:hi:1418236",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "9c521c8bf314": {
+    "qid": "q119",
+    "doc_id": "met:882870",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "d7337a784b8c": {
+    "qid": "q119",
+    "doc_id": "met:883315",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "0f145245e453": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:25390677",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "254b0c9ec0ef": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:34634926",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "c5d06660df8c": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:35159895",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "fd141153850e": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:47451813",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "6ac3333f127c": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:47460294",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "7f95d0c50751": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:57847630",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "24d943737867": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:57523761",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "6b0846b96854": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:51016583",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "8fe5b6791a60": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:48606092",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "523650b804a2": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:47460366",
+    "systems": [
+      "ppr_rp_hub0_test_v1",
+      "ppr_rp_raw_hub0_test_v1"
+    ]
+  },
+  "25473df92079": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:63618951",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "386377b96a5b": {
+    "qid": "q014",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "f9b8ffb4487c": {
+    "qid": "q014",
+    "doc_id": "artic:180894",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "6d7f3a0d933d": {
+    "qid": "q014",
+    "doc_id": "artic:180895",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "6e2feb9932c6": {
+    "qid": "q014",
+    "doc_id": "artic:4967",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "db024d2341b3": {
+    "qid": "q014",
+    "doc_id": "artic:84168",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "7d7fd72e15d1": {
+    "qid": "q091",
+    "doc_id": "wikipedia:en:63618951",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "300af9e6aa04": {
+    "qid": "q091",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "c9c4e93768a5": {
+    "qid": "q091",
+    "doc_id": "artic:180894",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "ecc9e1a63abe": {
+    "qid": "q091",
+    "doc_id": "artic:180895",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "1db48a2d7511": {
+    "qid": "q091",
+    "doc_id": "artic:4967",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "5a304650cd3d": {
+    "qid": "q091",
+    "doc_id": "artic:84168",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "b6b7e0d67c89": {
+    "qid": "q108",
+    "doc_id": "wikipedia:en:63618951",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "75d53bf58c65": {
+    "qid": "q108",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "edbdef47f000": {
+    "qid": "q108",
+    "doc_id": "artic:180894",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "01b7bd229e98": {
+    "qid": "q108",
+    "doc_id": "artic:180895",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "897c4aa39991": {
+    "qid": "q108",
+    "doc_id": "artic:4967",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "49c2ea83b6e6": {
+    "qid": "q108",
+    "doc_id": "artic:84168",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "d4766c2c086e": {
+    "qid": "q119",
+    "doc_id": "wikipedia:en:63618951",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "829bb4b038eb": {
+    "qid": "q119",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "3f7646e84ae9": {
+    "qid": "q119",
+    "doc_id": "artic:180894",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "053b6d830bc1": {
+    "qid": "q119",
+    "doc_id": "artic:180895",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "fae5d383cde5": {
+    "qid": "q119",
+    "doc_id": "artic:4967",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "1cbe41736dc0": {
+    "qid": "q119",
+    "doc_id": "artic:84168",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "164b497e822e": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:67995735",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "1191ff1fb158": {
+    "qid": "q122",
+    "doc_id": "wikipedia:en:64466946",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "3fb4e5474dc4": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:63618951",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "dcda4254e983": {
+    "qid": "q139",
+    "doc_id": "met:39126",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "f05bd208b17d": {
+    "qid": "q139",
+    "doc_id": "artic:180894",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "9879b1715ae3": {
+    "qid": "q139",
+    "doc_id": "artic:180895",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "d754788e5c05": {
+    "qid": "q139",
+    "doc_id": "artic:4967",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "fee4a4aa239f": {
+    "qid": "q139",
+    "doc_id": "artic:84168",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "363d02e7e5ca": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:29571774",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "24e91f2d3591": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32874412",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "642f69f19c1d": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:49066803",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "36b6e9ef3952": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:43363124",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "10a8d2f0d67d": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:33182613",
+    "systems": [
+      "ppr_test_v1"
+    ]
+  },
+  "ba736820e7dd": {
+    "qid": "q139",
+    "doc_id": "wikipedia:en:33153866",
+    "systems": [
+      "rrf_ent_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "fc94bc1a39ae": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:31320730",
+    "systems": [
+      "rrf_ent_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "e6c7356ceee5": {
+    "qid": "t027",
+    "doc_id": "wikipedia:en:32922004",
+    "systems": [
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "7a9cbe49e887": {
+    "qid": "t034",
+    "doc_id": "wikipedia:hi:1445455",
+    "systems": [
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "f34fffeec9cc": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:128870",
+    "systems": [
+      "rrf_ent_test_v1",
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "9cabb4eb6fbb": {
+    "qid": "q014",
+    "doc_id": "wikipedia:en:1154786",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "18b43a0bcf6a": {
+    "qid": "q073",
+    "doc_id": "wikipedia:en:13785679",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "dde0bccb90e8": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:44674319",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "9907468a892c": {
+    "qid": "q077",
+    "doc_id": "wikipedia:en:44464909",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1"
+    ]
+  },
+  "822abb0095ae": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:958",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1"
+    ]
+  },
+  "6685eda75e9d": {
+    "qid": "t036",
+    "doc_id": "wikipedia:kn:145842",
+    "systems": [
+      "rrf_facets_rp_hub0_test_v1",
+      "rrf_facets_test_v1",
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "f3d53ec94308": {
+    "qid": "t037",
+    "doc_id": "wikipedia:kn:83217",
+    "systems": [
+      "rrf_rp_hub0_test_v1",
+      "rrf_rp_raw_hub0_test_v1",
+      "rrf_test_v1",
+      "rrf_text_test_v1"
+    ]
+  },
+  "975e87b77ff6": {
+    "qid": "t014",
+    "doc_id": "wikipedia:en:32906825",
+    "systems": [
+      "rrf_test_v1"
+    ]
+  }
+}
