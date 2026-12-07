@@ -86,9 +86,24 @@ def read_tsv(path) -> list[list[str]]:
     return [line.split("\t") for line in lines[1:] if line]
 
 
-def core_rows(edges: list[list[str]]):
+PROVENANCE_COLUMNS = ["statements:string[]", "retrieved", "source_file", "record", "repair_action", "repair_reason"]
+
+
+def provenance_fields(p: dict) -> list[str]:
+    """Where an edge came from (decision 0049): statement ids, retrieval, saved file, corpus record, repair."""
+    src = p if p.get("origin") == "wikidata" else p.get("derived_from", {})
+    record = p["source"] if p.get("origin") == "corpus" else src.get("record", "")
+    repair = p.get("repair", {})
+    return [";".join(src.get("statements", [])), src.get("retrieved", ""), src.get("file", ""), record or "",
+            repair.get("action", ""), clean(repair.get("reason", ""))]  # fmt: skip
+
+
+def core_rows(edges: list[list[str]], provenance: dict | None = None):
     for source, relation, target, layer, origin, revision in edges:
-        yield [source, target, rel_type(relation), relation, layer, origin, revision]
+        row = [source, target, rel_type(relation), relation, layer, origin, revision]
+        if provenance is not None:
+            row += provenance_fields(provenance.get((source, relation, target), {}))
+        yield row
 
 
 def proximity_rows(edges: list[list[str]]):
@@ -136,6 +151,11 @@ neo4j-admin database import full neo4j --overwrite-destination \\
 """
 
 
+def read_provenance_map() -> dict:
+    rows = map(json.loads, gzip.open(CORE / "provenance.jsonl.gz", "rt", encoding="utf-8"))
+    return {(p["source"], p["relation"], p["target"]): p for p in rows}
+
+
 def main() -> None:
     nodes = [json.loads(line) for line in gzip.open(CORE / "nodes.jsonl.gz", "rt", encoding="utf-8")]
     nodes.sort(key=lambda n: n["id"])
@@ -154,7 +174,9 @@ def main() -> None:
             ["id:ID", "kind", "type", "label_en", "label_hi", "label_kn", "classes:string[]", "revision", ":LABEL"],
             node_rows(nodes),
         ),
-        "core": write_csv(OUT / "relationships_core.csv.gz", common, core_rows(core)),
+        "core": write_csv(
+            OUT / "relationships_core.csv.gz", common + PROVENANCE_COLUMNS, core_rows(core, read_provenance_map())
+        ),
         "proximity": write_csv(
             OUT / "relationships_proximity.csv.gz", common + ["ring:int", "km:float"], proximity_rows(proximity)
         ),
