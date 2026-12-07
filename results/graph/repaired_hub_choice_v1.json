@@ -1,0 +1,21 @@
+{
+  "rule": "a (hub power, repaired layer) pair goes to test only if it beats no layer at its power and ppr_rp_hub0 on dev nDCG@10; among those passing, the highest dev nDCG@10 (stated after the dev run: the rule had no tie-break, this is the one the other layers use)",
+  "dev_ndcg10": {
+    "0.5": {
+      "without_layer": 0.34902654617509904,
+      "with_layer": 0.3526124128812777,
+      "passes": true
+    },
+    "1": {
+      "without_layer": 0.3438075518735228,
+      "with_layer": 0.35549101271196526,
+      "passes": true
+    },
+    "2": {
+      "without_layer": 0.3553692601385633,
+      "with_layer": 0.3625103348139768,
+      "passes": true
+    }
+  },
+  "hub_power": 2
+}
