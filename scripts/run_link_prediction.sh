@@ -159,10 +159,10 @@ if [ "$PART" = repair_dev ]; then
   run src.graph.path_repair reach --layers repaired_p131 predicted_rules_c05 predicted_n2000
   rules_runs dev repaired_p131
   judge dev
-  rules_evaluate dev repaired_p131 repair
+  rules_evaluate dev repaired_p131 pathrepair
   uv run python - "$REPAIR_CHOICE" <<'PY'
 import json, sys
-s = json.load(open("results/benchmark/dev_repair_v1/summary.json"))["systems"]
+s = json.load(open("results/benchmark/dev_pathrepair_v1/summary.json"))["systems"]
 score = lambda k: s[k]["measures"]["nDCG@10"]["mean"]
 base, with_layer = score("ppr_rp_hub0_dev_v1"), score("ppr_rp_hub0_repaired_p131_dev_v1")
 choice = {"rule": "the layer goes to test only if PageRank with it has higher dev nDCG@10",
@@ -178,7 +178,42 @@ if [ "$PART" = repair_test ]; then
   [ -n "$l" ] || { echo "dev chose no layer: nothing to run on test"; exit 0; }
   rules_runs test "$l"
   judge test
-  rules_evaluate test "$l" repair
+  rules_evaluate test "$l" pathrepair
+fi
+
+# repair_hub_dev: the repaired layer under hub down-weighting (degree ** -h), since the repairs hang sites on
+# high-degree district and state nodes. Each power is compared with no layer at the same power. Rule for test, fixed
+# before the run: a (power, layer) pair goes to test only if it beats both no layer at its power and ppr_rp_hub0 on dev.
+if [ "$PART" = repair_hub_dev ]; then
+  for h in 0.5 1 2; do
+    t=${h/./}
+    [ "$h" = 1 ] && base=ppr_rp_dev_v1 || { base=ppr_rp_hub${t}_dev_v1
+      run src.graph_retrieval.ppr --queries data/queries/dev_v1_rp_seeds.tsv --name "$base" --hub-power "$h"; }
+    run src.graph_retrieval.ppr --queries data/queries/dev_v1_rp_seeds.tsv --layers repaired_p131 \
+      --name "ppr_rp_hub${t}_repaired_p131_dev_v1" --hub-power "$h"
+  done
+  judge dev
+  for h in 0.5 1 2; do
+    t=${h/./}
+    [ "$h" = 1 ] && base=ppr_rp_dev_v1 || base=ppr_rp_hub${t}_dev_v1
+    run src.benchmark.evaluate --name "dev_repair_hub${t}_v1" --split dev --qrels data/qrels/dev_kge_v1.qrels \
+      --queries data/queries/dev_v1.tsv --runs "$R/$base.trec" "$R/ppr_rp_hub${t}_repaired_p131_dev_v1.trec" \
+      "$R/ppr_rp_hub0_dev_v1.trec" --baseline "$base"
+  done
+fi
+
+# repair_hub_test: the dev choice of repair_hub_dev (results/graph/repaired_hub_choice_v1.json), run on test once.
+if [ "$PART" = repair_hub_test ]; then
+  h=$(uv run python -c "import json; print(json.load(open('results/graph/repaired_hub_choice_v1.json'))['hub_power'])")
+  t=${h/./}
+  [ "$h" = 1 ] && base=ppr_rp_test_v1 || { base=ppr_rp_hub${t}_test_v1
+    run src.graph_retrieval.ppr --queries data/queries/test_v1_rp_seeds.tsv --name "$base" --hub-power "$h"; }
+  run src.graph_retrieval.ppr --queries data/queries/test_v1_rp_seeds.tsv --layers repaired_p131 \
+    --name "ppr_rp_hub${t}_repaired_p131_test_v1" --hub-power "$h"
+  judge test
+  run src.benchmark.evaluate --name "test_repair_hub${t}_v1" --split test --qrels data/qrels/test_kge_v1.qrels \
+    --queries data/queries/test_v1.tsv --runs "$R/$base.trec" "$R/ppr_rp_hub${t}_repaired_p131_test_v1.trec" \
+    "$R/ppr_rp_hub0_test_v1.trec" "$R/bm25_test_v1.trec" --baseline "$base"
 fi
 
 # kge2_*: B1 (the embedding model as a retrieval run) with the best Phase A v2 model, run only when its validation
