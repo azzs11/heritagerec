@@ -1,6 +1,6 @@
 # Neo4j export v1
 
-Built 2026-11-22 at commit `aff6529` by `src/graph/neo4j_export.py`; do not edit by hand.
+Built 2026-12-06 at commit `59f0250` by `src/graph/neo4j_export.py`; do not edit by hand.
 The files are rebuilt on demand (gitignored) and published with the snapshots; the checksums below identify them.
 
 24006 nodes, 42990 core relationships, 17898 proximity relationships.
@@ -39,6 +39,6 @@ The files are rebuilt on demand (gitignored) and published with the snapshots; t
 | `examples.cypher` | `15e7688905229e978fecaa55b4f57c50860af8d96140b851a816f84ab9d16648` |
 | `import.sh` | `41a747efbf82b96350242f31a8218ff038a557ebc0a65a4ae9cd6ff6d9007064` |
 | `nodes.csv.gz` | `febb3ba022e7a8b0ffb5f5cf86f1098d8d19b8b565477ac09faba627ec74f4de` |
-| `relationships_core.csv.gz` | `eb1eb41bc20b359f06c43f95ca433946ca8cf4857d8646940ef0f777f5e8dbc6` |
+| `relationships_core.csv.gz` | `808036ed6d18c8fd871a603a10a6712501e83e4925333b8bd6d43bc379c4b14b` |
 | `relationships_proximity.csv.gz` | `c7343376df0c245f1e9b8bd8918457f26e3b99c377660185c59ff37f9d712ab5` |
 | `schema.cypher` | `798574d1e238cc91ca2a29bfb58d9b097fa2bc5b3a4cc61d3cefc5a52f22018f` |
