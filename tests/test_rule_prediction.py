@@ -33,3 +33,25 @@ def test_completion_tasks_cover_only_entities_of_the_relations_head_type(monkeyp
     types = {"S1": "site", "S2": "site", "S3": "site", "D1": "place", "P1": "person", "doc:1": "document"}
     tasks = rp.completion_tasks(edges, types)
     assert tasks == [("S3", "P131", "S3")]  # the site lacking P131; not the person, place or document
+
+
+def test_read_explanations_keeps_the_rule_of_each_tail_including_ties(tmp_path):
+    path = tmp_path / "expl"
+    path.write_text(
+        "S1 P131 S1\nHeads:\nX 0.1 [1](1) -> { Q9 } with explanation: 5\t1\t0.2\tP131(Q9,Y) <= about(A,Y)\n"
+        "Tails:\nX 0.6 [1](1) -> { D1 } with explanation: 245\t152\t0.62\tP131(X,Y) <= P276(X,A), P131(A,Y)\n"
+        "O 0.01 [2](2) -> { D2 D3 } with explanation: 10\t1\t0.1\tP131(X,Y) <= P276(X,Y)\n",
+        encoding="utf-8",
+    )
+    why = rp.read_explanations(path)
+    assert set(why[("S1", "P131")]) == {"D1", "D2", "D3"}  # heads are ignored
+    assert why[("S1", "P131")]["D1"] == {"rule": "P131(X,Y) <= P276(X,A), P131(A,Y)", "correct": 152, "predicted": 245}
+
+
+def test_rule_in_words_names_the_prediction_and_leaves_other_variables_open():
+    name = {"S1": "Site", "D1": "District"}
+    words = rp.rule_in_words("P131(X,Y) <= P276(X,A), P131(A,Y)", "S1", "D1", name)
+    assert words == (
+        '"Site" location some A, some A located in the administrative entity "District" '
+        '=> "Site" located in the administrative entity "District"'
+    )
