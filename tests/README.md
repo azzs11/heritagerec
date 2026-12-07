@@ -12,3 +12,10 @@ Run all tests with `uv run --group dev pytest tests/`. They need no network.
 | `test_smoke.py` | The project's packaging: `pyproject.toml` parses, dev tools are declared, no `requirements.txt` |
 
 `conftest.py` keeps two old scripts out of collection until they are repaired (reasons inside).
+
+On macOS, run the LightGBM tests in their own process: LightGBM (Homebrew libomp) and PyTorch (its own libomp) each
+load an OpenMP runtime, and a process that trains with both segfaults. Linux, and so CI, shares one runtime.
+
+```bash
+uv run pytest tests/ --deselect tests/test_ltr.py && uv run pytest tests/test_ltr.py
+```
