@@ -1,0 +1,48 @@
+{
+  "generated": "2026-12-07T06:11:54+00:00",
+  "commit": "59f025002b555c9221224cf5d89aaf36b711811f",
+  "decision": "0047",
+  "exploratory": true,
+  "entities_without_p131_edge": 5971,
+  "lost_to_the_connector_rule": 800,
+  "lost_by_type": {
+    "site": 523,
+    "place": 231,
+    "other": 41,
+    "polity": 4,
+    "culture": 1
+  },
+  "targets_fetched": 807,
+  "repaired": 744,
+  "repaired_steps_up": {
+    "2": 483,
+    "3": 207,
+    "4": 54
+  },
+  "repaired_target_types": {
+    "place": 727,
+    "other": 17
+  },
+  "note": "Chains fetched from live Wikidata on the generated date; the entities' own claims are the snapshot's (data/raw/graph_core_v1).",
+  "reach": {
+    "dev": {
+      "split": "dev",
+      "relevant": 411,
+      "within_two_core": 166,
+      "layers": {
+        "repaired_p131": {
+          "newly_within_two": 33,
+          "queries_touched": 8
+        },
+        "predicted_rules_c05": {
+          "newly_within_two": 3,
+          "queries_touched": 3
+        },
+        "predicted_n2000": {
+          "newly_within_two": 19,
+          "queries_touched": 6
+        }
+      }
+    }
+  }
+}

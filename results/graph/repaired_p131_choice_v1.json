@@ -1,0 +1,6 @@
+{
+  "rule": "the layer goes to test only if PageRank with it has higher dev nDCG@10",
+  "dev_ndcg10_without_layer": 0.349435917638891,
+  "dev_ndcg10_with_layer": 0.34551471380814064,
+  "chosen": ""
+}
