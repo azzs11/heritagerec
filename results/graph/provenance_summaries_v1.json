@@ -1,0 +1,536 @@
+{
+  "generated": "2026-12-06T13:10:52+00:00",
+  "decision": "0049",
+  "evaluation": {
+    "entities": 20,
+    "complete": 20,
+    "within_limit": 20,
+    "edges": 8107,
+    "lines": 100,
+    "edges_per_line": 81.1,
+    "rows": [
+      {
+        "entity": "Q668",
+        "edges": 1347,
+        "accounted": 1347,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 269.4
+      },
+      {
+        "entity": "Q33296",
+        "edges": 1291,
+        "accounted": 1291,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 258.2
+      },
+      {
+        "entity": "Q60466177",
+        "edges": 658,
+        "accounted": 658,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 131.6
+      },
+      {
+        "entity": "Q1061",
+        "edges": 603,
+        "accounted": 603,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 120.6
+      },
+      {
+        "entity": "Q1165",
+        "edges": 507,
+        "accounted": 507,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 101.4
+      },
+      {
+        "entity": "Q1445",
+        "edges": 486,
+        "accounted": 486,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 97.2
+      },
+      {
+        "entity": "Q1437",
+        "edges": 457,
+        "accounted": 457,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 91.4
+      },
+      {
+        "entity": "Q8441",
+        "edges": 430,
+        "accounted": 430,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 86.0
+      },
+      {
+        "entity": "Q60514050",
+        "edges": 379,
+        "accounted": 379,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 75.8
+      },
+      {
+        "entity": "Q162442",
+        "edges": 370,
+        "accounted": 370,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 74.0
+      },
+      {
+        "entity": "Q467",
+        "edges": 271,
+        "accounted": 271,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 54.2
+      },
+      {
+        "entity": "Q506",
+        "edges": 194,
+        "accounted": 194,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 38.8
+      },
+      {
+        "entity": "Q1186",
+        "edges": 171,
+        "accounted": 171,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 34.2
+      },
+      {
+        "entity": "Q726",
+        "edges": 155,
+        "accounted": 155,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 31.0
+      },
+      {
+        "entity": "Q2088496",
+        "edges": 152,
+        "accounted": 152,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 30.4
+      },
+      {
+        "entity": "Q60513456",
+        "edges": 141,
+        "accounted": 141,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 28.2
+      },
+      {
+        "entity": "Q668412",
+        "edges": 139,
+        "accounted": 139,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 27.8
+      },
+      {
+        "entity": "Q748",
+        "edges": 127,
+        "accounted": 127,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 25.4
+      },
+      {
+        "entity": "Q9089",
+        "edges": 115,
+        "accounted": 115,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 23.0
+      },
+      {
+        "entity": "Q1498",
+        "edges": 114,
+        "accounted": 114,
+        "lines": 5,
+        "complete": true,
+        "within_limit": true,
+        "edges_per_line": 22.8
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "entity": "Q668",
+      "lines": [
+        "Sources: Wikidata item Q668 (revision 2573021937, saved in entities_134_ed3f9fe0bd.json.gz, retrieved 2026-11-21); 1196 corpus records are about it (met 839, artic 238, cleveland 67, internet_archive 52).",
+        "Facts: 62 statement edges out, from 62 statements (P1365 61, P36 1); 88 statement edges in, from 87 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-21 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 1196,
+        "statements_out": 62,
+        "statements_in": 88,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q33296",
+      "lines": [
+        "Sources: Wikidata item Q33296 (revision 2567086676, saved in entities_073_0b170c19a6.json.gz, retrieved 2026-11-21); 1269 corpus records are about it (cleveland 1176, met 85, artic 4, wikipedia 3, wellcome 1).",
+        "Facts: 7 statement edges out, from 7 statements (P36 5, P1366 2); 11 statement edges in, from 11 entities; 4 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-09 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 1269,
+        "statements_out": 7,
+        "statements_in": 11,
+        "period": 4,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q60466177",
+      "lines": [
+        "Sources: Wikidata item Q60466177 (revision 2401827860, saved in entities_097_f946ac7265.json.gz, retrieved 2026-11-21); 1 corpus records are about it (cleveland 1).",
+        "Facts: 0 statement edges out, from 0 statements (none); 656 statement edges in, from 656 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2025-09-07 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 1,
+        "statements_out": 0,
+        "statements_in": 656,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1061",
+      "lines": [
+        "Sources: Wikidata item Q1061 (revision 2564978887, saved in entities_001_a59d46a8da.json.gz, retrieved 2026-11-21); 567 corpus records are about it (met 327, cleveland 221, artic 19).",
+        "Facts: 3 statement edges out, from 3 statements (P131 1, P1365 1, P36 1); 32 statement edges in, from 32 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-05 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 567,
+        "statements_out": 3,
+        "statements_in": 32,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1165",
+      "lines": [
+        "Sources: Wikidata item Q1165 (revision 2565342952, saved in entities_007_349c77f850.json.gz, retrieved 2026-11-21); 462 corpus records are about it (cleveland 400, met 62).",
+        "Facts: 25 statement edges out, from 25 statements (P527 23, P131 1, P36 1); 19 statement edges in, from 19 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-06 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 462,
+        "statements_out": 25,
+        "statements_in": 19,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1445",
+      "lines": [
+        "Sources: Wikidata item Q1445 (revision 2569136204, saved in entities_035_72634eda17.json.gz, retrieved 2026-11-21); 99 corpus records are about it (met 85, cleveland 13, artic 1).",
+        "Facts: 4 statement edges out, from 4 statements (P131 1, P1365 1, P36 1, P361 1); 382 statement edges in, from 382 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-14 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 99,
+        "statements_out": 4,
+        "statements_in": 382,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1437",
+      "lines": [
+        "Sources: Wikidata item Q1437 (revision 2564978252, saved in entities_035_72634eda17.json.gz, retrieved 2026-11-21); 431 corpus records are about it (met 206, cleveland 177, artic 48).",
+        "Facts: 3 statement edges out, from 3 statements (P131 1, P1365 1, P36 1); 22 statement edges in, from 22 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-05 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 431,
+        "statements_out": 3,
+        "statements_in": 22,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q8441",
+      "lines": [
+        "Sources: Wikidata item Q8441 (revision 2571743720, saved in entities_171_3dc997ac81.json.gz, retrieved 2026-11-21); 430 corpus records are about it (met 430).",
+        "Facts: 0 statement edges out, from 0 statements (none); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-19 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 430,
+        "statements_out": 0,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q60514050",
+      "lines": [
+        "Sources: Wikidata item Q60514050 (revision 2304417928, saved in entities_121_d559f4bf20.json.gz, retrieved 2026-11-21); 1 corpus records are about it (cleveland 1).",
+        "Facts: 1 statement edges out, from 1 statements (P136 1); 376 statement edges in, from 376 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2025-01-31 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 1,
+        "statements_out": 1,
+        "statements_in": 376,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q162442",
+      "lines": [
+        "Sources: Wikidata item Q162442 (revision 2565117381, saved in entities_040_8d5810a011.json.gz, retrieved 2026-11-21); 365 corpus records are about it (cleveland 365).",
+        "Facts: 1 statement edges out, from 1 statements (P131 1); 4 statement edges in, from 4 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-05 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 365,
+        "statements_out": 1,
+        "statements_in": 4,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q467",
+      "lines": [
+        "Sources: Wikidata item Q467 (revision 2571707789, saved in entities_081_eeb8d14e48.json.gz, retrieved 2026-11-21); 271 corpus records are about it (met 271).",
+        "Facts: 0 statement edges out, from 0 statements (none); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-18 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 271,
+        "statements_out": 0,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q506",
+      "lines": [
+        "Sources: Wikidata item Q506 (revision 2571726817, saved in entities_087_66f96773f9.json.gz, retrieved 2026-11-21); 193 corpus records are about it (met 193).",
+        "Facts: 1 statement edges out, from 1 statements (P361 1); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-18 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 193,
+        "statements_out": 1,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1186",
+      "lines": [
+        "Sources: Wikidata item Q1186 (revision 2566994771, saved in entities_018_75b5cae114.json.gz, retrieved 2026-11-21); 14 corpus records are about it (met 11, cleveland 3).",
+        "Facts: 5 statement edges out, from 5 statements (P1365 2, P131 1, P36 1, P361 1); 151 statement edges in, from 151 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-09 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 14,
+        "statements_out": 5,
+        "statements_in": 151,
+        "period": 1,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q726",
+      "lines": [
+        "Sources: Wikidata item Q726 (revision 2568567228, saved in entities_143_a0910ed326.json.gz, retrieved 2026-11-21); 153 corpus records are about it (met 153).",
+        "Facts: 2 statement edges out, from 2 statements (P527 2); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-13 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 153,
+        "statements_out": 2,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q2088496",
+      "lines": [
+        "Sources: Wikidata item Q2088496 (revision 2572270705, saved in entities_054_32e420ccf3.json.gz, retrieved 2026-11-21); 151 corpus records are about it (cleveland 105, met 44, artic 2).",
+        "Facts: 1 statement edges out, from 1 statements (P36 1); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-19 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 151,
+        "statements_out": 1,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q60513456",
+      "lines": [
+        "Sources: Wikidata item Q60513456 (revision 2304417343, saved in entities_120_c8d988d2c0.json.gz, retrieved 2026-11-21); 1 corpus records are about it (cleveland 1).",
+        "Facts: 1 statement edges out, from 1 statements (P136 1); 139 statement edges in, from 139 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2025-01-31 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 1,
+        "statements_out": 1,
+        "statements_in": 139,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q668412",
+      "lines": [
+        "Sources: Wikidata item Q668412 (revision 2548029063, saved in entities_135_550ad1019b.json.gz, retrieved 2026-11-21); 130 corpus records are about it (met 114, cleveland 13, wikipedia 3).",
+        "Facts: 2 statement edges out, from 2 statements (P1365 1, P36 1); 2 statement edges in, from 2 entities; 5 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-09-20 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 130,
+        "statements_out": 2,
+        "statements_in": 2,
+        "period": 5,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q748",
+      "lines": [
+        "Sources: Wikidata item Q748 (revision 2567935393, saved in entities_146_ada22efd03.json.gz, retrieved 2026-11-21); 123 corpus records are about it (met 123).",
+        "Facts: 2 statement edges out, from 2 statements (P112 1, P276 1); 2 statement edges in, from 2 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-11 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 123,
+        "statements_out": 2,
+        "statements_in": 2,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q9089",
+      "lines": [
+        "Sources: Wikidata item Q9089 (revision 2567779013, saved in entities_173_068c20acf7.json.gz, retrieved 2026-11-21); 114 corpus records are about it (met 114).",
+        "Facts: 1 statement edges out, from 1 statements (P276 1); 0 statement edges in, from 0 entities; 0 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-11 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 114,
+        "statements_out": 1,
+        "statements_in": 0,
+        "period": 0,
+        "other": 0
+      }
+    },
+    {
+      "entity": "Q1498",
+      "lines": [
+        "Sources: Wikidata item Q1498 (revision 2568229191, saved in entities_036_f9cc25b491.json.gz, retrieved 2026-11-21); 61 corpus records are about it (met 35, cleveland 22, artic 4).",
+        "Facts: 3 statement edges out, from 3 statements (P131 1, P1365 1, P36 1); 49 statement edges in, from 49 entities; 1 period edges derived from its own date statements.",
+        "Flags: no integrity constraint flagged it.",
+        "Repairs: none.",
+        "Last change: modified on Wikidata 2026-11-12 (at retrieval); graph built 2026-11-21 at commit b4fbad7."
+      ],
+      "counts": {
+        "about": 61,
+        "statements_out": 3,
+        "statements_in": 49,
+        "period": 1,
+        "other": 0
+      }
+    }
+  ]
+}
