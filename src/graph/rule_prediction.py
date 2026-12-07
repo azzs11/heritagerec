@@ -11,6 +11,7 @@ JAVA_HOME, or the defaults below. Learning is randomised, so five runs stand in 
 
     uv run python -m src.graph.rule_prediction run
     uv run python -m src.graph.rule_prediction layer
+    uv run python -m src.graph.rule_prediction sheet
 
 `layer` (Phase B, B2 with rules): AnyBURL learns on every edge of the repaired core graph, document links included, and
 fills facts that are missing, never adds a second value: for each typed relation, the entities of the relation's kind
@@ -19,6 +20,10 @@ layer instead gave entities that already had a tail another one, and 16% of its 
 Edges whose rule confidence is at least c go to data/graph/predicted_rules_c<100c>_v1/. How often the best tail is
 right at each confidence is measured on Phase A's validation edges and saved with the layers; dev chooses c.
 
+`sheet` (Phase C): the SHEET_SIZE most confident edges of the loosest layer whose entity is in the sparse coverage tier,
+each with the rule that predicted it (AnyBURL's explanation output), the rule's support on the graph and the rule in
+words, for the author to keep or drop against Wikidata and other sources.
+
 Candidates AnyBURL does not list (it returns the top TOP_K) share the lowest score, so the true answer among them gets
 the average rank of that tail, as the realistic rank does for any tie.
 """
@@ -26,6 +31,7 @@ the average rank of that tail, as the realistic rank does for any tie.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import json
 import os
@@ -321,13 +327,141 @@ def layer(thresholds: list[float]) -> None:
     print(json.dumps({k: v["edges"] for k, v in report["layers"].items()}))
 
 
+SHEET = ROOT / "data/graph/predicted_sheet_v2.csv"
+SHEET_SIZE = 50
+
+
+def read_explanations(path: Path) -> dict[tuple[str, str], dict[str, dict]]:
+    """AnyBURL's explanation file: for each task, the tails it ranks, each with the best rule that predicts it.
+    A candidate line: <X|O> <conf> [rank](n) -> { tail ... } with explanation: <fired>\t<right>\t<conf>\t<rule>;
+    O lines group tails that tie. A task line is the task triple alone."""
+    out: dict = {}
+    task, side = None, None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line in ("Heads:", "Tails:"):
+            side = line[:-1].lower()
+        elif " -> { " in line:
+            if task and side == "tails" and "with explanation: " in line:
+                tails = line.split(" -> { ", 1)[1].split(" }", 1)[0].split()
+                fired, right, _, rule = line.split("with explanation: ", 1)[1].split("\t", 3)
+                for t in tails:
+                    out.setdefault(task, {}).setdefault(
+                        t, {"rule": rule, "correct": int(right), "predicted": int(fired)}
+                    )
+        elif len(line.split()) == 3:
+            h, r, _ = line.split()
+            task, side = (h, r), None
+    return out
+
+
+def rule_in_words(rule: str, head: str, tail: str, name: dict[str, str]) -> str:
+    """A path rule read out for one prediction: 'P131(X,Y) <= P276(X,A), P131(A,Y)' becomes
+    '"site" location some A, some A located in ... "district" => "site" located in ... "district"'."""
+    from src.graph.core_graph import RELATIONS
+
+    def term(v: str) -> str:
+        v = {"X": head, "Y": tail}.get(v, v)
+        return f"some {v}" if len(v) == 1 else f'"{name.get(v, v)}"'  # AnyBURL variables are single letters
+
+    def atom(a: str) -> str:
+        rel, args = a.strip().rstrip(")").split("(", 1)
+        x, y = args.split(",")
+        return f"{term(x)} {RELATIONS.get(rel, 'is about' if rel == 'about' else rel)} {term(y)}"
+
+    conclusion, _, body = rule.partition(" <= ")
+    premises = [atom(a) for a in body.split("), ")] if body else []
+    return (", ".join(premises) or "always") + " => " + atom(conclusion)
+
+
+def sheet() -> None:
+    from src.graph.link_prediction import entity_tiers
+    from src.graph_retrieval.kge import labels
+
+    if SHEET.exists():
+        raise SystemExit(f"{SHEET} exists; it may hold the author's decisions")
+    loosest = f"predicted_rules_c{round(min(THRESHOLDS) * 100):02d}"
+    with gzip.open(ROOT / f"data/graph/{loosest}_v1/edges.tsv.gz", "rt", encoding="utf-8") as f:
+        edges = list(csv.DictReader(f, delimiter="\t"))
+    tiers = entity_tiers({e["source"] for e in edges})
+    rows = [e for e in edges if tiers.get(e["source"]) == "sparse"][:SHEET_SIZE]  # already by confidence
+    folder = WORK / "full"
+    snapshot = json.loads((OUT / "grid_anyburl.json").read_text())["anyburl"]["chosen"]["snapshot_seconds"]
+    (folder / "sheet_tasks.txt").write_text("".join(f"{e['source']}\t{e['relation']}\t{e['source']}\n" for e in rows))
+    conf = properties(
+        folder / "sheet.properties",
+        {
+            "PATH_TRAINING": folder / "train.txt",
+            "PATH_VALID": folder / "valid.txt",
+            "PATH_TEST": folder / "sheet_tasks.txt",
+            "PATH_RULES": folder / f"rules-{snapshot}",
+            "PATH_OUTPUT": folder / "sheet_pred",
+            "PATH_EXPLANATION": folder / "sheet_explanations",
+            "TOP_K_OUTPUT": 20,
+            "WORKER_THREADS": THREADS,
+        },
+    )
+    subprocess.run([java(), "-Xmx6G", "-cp", str(JAR), "de.unima.ki.anyburl.Apply", str(conf)], check=True)
+    why = read_explanations(folder / "sheet_explanations")
+    name = labels()
+    with open(SHEET, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(
+            [
+                "row",
+                "head",
+                "head_label",
+                "relation",
+                "tail",
+                "tail_label",
+                "confidence",
+                "rule",
+                "rule_right_of_fired",
+                "rule_in_words",
+                "head_url",
+                "tail_url",
+                "decision",
+                "source",
+                "note",
+            ]
+        )
+        for i, e in enumerate(rows, 1):
+            h, r, t = e["source"], e["relation"], e["target"]
+            x = why.get((h, r), {}).get(t, {})
+            words = rule_in_words(x["rule"], h, t, name) if x else ""
+            w.writerow(
+                [
+                    f"r{i:03d}",
+                    h,
+                    name.get(h, ""),
+                    r,
+                    t,
+                    name.get(t, ""),
+                    e["probability"],
+                    x.get("rule", ""),
+                    f"{x['correct']}/{x['predicted']}" if x else "",
+                    words,
+                    f"https://www.wikidata.org/wiki/{h}",
+                    f"https://www.wikidata.org/wiki/{t}",
+                    "",
+                    "",
+                    "",
+                ]
+            )
+    print(f"wrote {SHEET} ({len(rows)} rows, {sum(1 for e in rows if (e['source'], e['relation']) in why)} explained)")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=("run", "layer"))
+    p.add_argument("step", choices=("run", "layer", "sheet"))
     p.add_argument("--min-confidence", nargs="*", type=float, default=list(THRESHOLDS))
     a = p.parse_args()
     if a.step == "run":
         run()
+    elif a.step == "sheet":
+        sheet()
     else:
         layer(a.min_confidence)
 
