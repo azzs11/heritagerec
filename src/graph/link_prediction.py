@@ -562,7 +562,7 @@ def render(p: dict) -> str:
     for m in methods:
         c = res[m]["all"]
         ch = p["chosen"].get(m)
-        setting = f"dim {ch['embedding_dim']}, lr {ch['lr']}" if ch else "no training"
+        setting = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in ch.items()) if ch else "no training"
         lines.append(f"| {m} | {setting} | {fmt(c)} | {fmt(c, 'hits@1')} | {fmt(c, 'hits@3')} | {fmt(c, 'hits@10')} |")
     lines += ["", "## MRR by coverage tier of the anchor entity", ""]
     lines += [
