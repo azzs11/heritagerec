@@ -1,0 +1,63 @@
+{
+  "built": "2026-12-09T14:04:06+00:00",
+  "image": "heritagerec:runtime",
+  "image_id": "sha256:2a5bc23a351487744ddc10d283815687f9026a1cfc3e3b87272d9e0626f642aa",
+  "commit": "3b3fe5b8b968ae7953e71c87e09f1b36fc782931",
+  "size": {
+    "docker_image_ls": "3.73GB",
+    "docker_image_ls_row": {
+      "Containers": "0",
+      "CreatedAt": "2026-12-09 14:02:21 +0000 UTC",
+      "CreatedSince": "About a minute ago",
+      "Digest": "<none>",
+      "ID": "2a5bc23a3514",
+      "Repository": "heritagerec",
+      "SharedSize": "N/A",
+      "Size": "3.73GB",
+      "Tag": "runtime",
+      "UniqueSize": "N/A"
+    },
+    "docker_image_inspect_bytes": 898094849,
+    "storage_driver": "overlayfs"
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "docker": "29.4.2"
+  },
+  "data_mounted": false,
+  "cold_start": {
+    "runs": [
+      {
+        "to_health_s": 4.398,
+        "to_first_search_s": 4.4,
+        "first_search_status": 503
+      },
+      {
+        "to_health_s": 1.61,
+        "to_first_search_s": 1.613,
+        "first_search_status": 503
+      },
+      {
+        "to_health_s": 1.614,
+        "to_first_search_s": 1.617,
+        "first_search_status": 503
+      },
+      {
+        "to_health_s": 1.616,
+        "to_first_search_s": 1.619,
+        "first_search_status": 503
+      },
+      {
+        "to_health_s": 1.626,
+        "to_first_search_s": 1.628,
+        "first_search_status": 503
+      }
+    ],
+    "median_to_health_s": 1.616,
+    "median_to_first_search_s": 1.619,
+    "first_search_status": [
+      503
+    ]
+  }
+}

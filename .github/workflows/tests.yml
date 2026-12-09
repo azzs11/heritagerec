@@ -66,6 +66,37 @@ jobs:
       - name: Fast reproduction
         run: docker run --rm heritagerec
 
+  image:
+    name: Image (runtime)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The service image: API and site, no private data (.dockerignore). Its size and cold start are measured
+      # by a script and kept as an artifact; README quotes the committed copy of that file.
+      - name: Build the runtime image
+        run: docker build --target runtime --build-arg GIT_SHA=${{ github.sha }} -t heritagerec:runtime .
+      - name: Measure size and cold start
+        run: python3 scripts/image_report.py heritagerec:runtime --runs 5
+      - name: Check the image serves the API and the site
+        run: |
+          docker run -d --name svc -p 8080:8080 heritagerec:runtime
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/api/health > /dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/ | grep -q '<html' || { echo "the site is not served"; exit 1; }
+          curl -sf http://127.0.0.1:8080/api/health > /dev/null
+          docker rm -f svc
+      # Without the private indexes the server never starts Java, so start Lucene here, as the image's own user:
+      # it proves the JRE runs pyserini's analysers before any data is needed.
+      - name: Check Lucene runs on the image's JRE
+        run: |
+          docker run --rm heritagerec:runtime python -c "from pyserini.search.lucene import LuceneSearcher; from pyserini.analysis import Analyzer, get_lucene_analyzer; print(Analyzer(get_lucene_analyzer(language='en')).analyze('Hoysala temples'), Analyzer(get_lucene_analyzer(language='hi')).analyze('मुगल किला'))" | tee lucene.txt
+          grep -q "'templ'" lucene.txt
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-report
+          path: results/deploy/
+
   web:
     name: Web
     runs-on: ubuntu-latest

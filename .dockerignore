@@ -8,3 +8,13 @@ web/out
 legacy
 data/raw
 .env
+# Private data (licences; released later on Zenodo): never in an image built from this context. The private
+# release image gets it from a separate build context instead.
+data/corpus_v1/records.jsonl.gz
+data/corpus_v1/staging
+data/passages/*.jsonl.gz
+data/passages/pyserini_input
+data/indexes
+*.jsonl.gz.part
+/records.jsonl
+/passages_v1.jsonl
