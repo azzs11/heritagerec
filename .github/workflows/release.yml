@@ -1,0 +1,92 @@
+name: Release
+
+# Quality gate on the dev queries (scripts/quality_gate.py); the deploy jobs come after it and run only if it passes.
+#
+# The gate needs the passages, which are private: they are read from a private S3 bucket through GitHub's OIDC
+# token, with no AWS key stored anywhere. Set these repository variables once the bucket and role exist (infra/):
+#   AWS_REGION, DATA_BUCKET, GATE_ROLE_ARN
+# Until then the gate is skipped with a notice. GitHub gives no OIDC token to pull requests from forks, so the gate
+# runs on pushes to main and on manual runs.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Quality gate (dev nDCG@10, Recall@100)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Skip until the data bucket is configured
+        if: vars.DATA_BUCKET == '' || vars.GATE_ROLE_ARN == ''
+        run: echo "::notice::DATA_BUCKET or GATE_ROLE_ARN is not set; the quality gate needs the private passages (infra/)."
+
+      - uses: actions/checkout@v4
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        with:
+          role-to-assume: ${{ vars.GATE_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Fetch the passages and check them against the manifest
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        run: |
+          aws s3 cp "s3://${{ vars.DATA_BUCKET }}/data/passages/passages_v1.jsonl.gz" data/passages/passages_v1.jsonl.gz --only-show-errors
+          want=$(python3 -c "import json; print(json.load(open('data/passages/manifest_v1.json'))['passages']['sha256'])")
+          echo "$want  data/passages/passages_v1.jsonl.gz" | sha256sum -c -
+          echo "PASSAGES_SHA=$want" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: astral-sh/setup-uv@v3
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+      - uses: actions/setup-python@v5
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        with:
+          python-version: "3.12"
+      - name: Install
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        run: uv sync --frozen
+
+      # The index is rebuilt when the passages or the indexing code change, and reused otherwise.
+      - name: Restore the BM25 index
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        id: index
+        uses: actions/cache@v4
+        with:
+          path: data/indexes/bm25_v1
+          key: bm25-v1-${{ env.PASSAGES_SHA }}-${{ hashFiles('src/retrieval/bm25.py') }}
+      - name: Build the BM25 index
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != '' && steps.index.outputs.cache-hit != 'true'
+        run: uv run python -m src.retrieval.bm25 index
+
+      - name: Run the gate
+        if: vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        run: |
+          set +e
+          uv run python scripts/quality_gate.py check --out results/gate
+          status=$?
+          [ -f results/gate/gate_report.md ] && cat results/gate/gate_report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Keep the gate report
+        if: always() && vars.DATA_BUCKET != '' && vars.GATE_ROLE_ARN != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: |
+            results/gate/gate_report.json
+            results/gate/gate_report.md
