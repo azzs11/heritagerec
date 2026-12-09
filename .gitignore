@@ -498,3 +498,6 @@ data/judging/test_pool_v1.jsonl
 data/judging/*_kge_pool_v1.jsonl
 data/graph/link_prediction_v1/anyburl_work/
 .judge_lock/
+
+# Quality gate output (scripts/quality_gate.py check): run files and the report, kept as a CI artifact
+results/gate/

@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "results/benchmark/dev_v1/summary.json",
+    "sha256": "102b0cc5523aaa0edb5ff9fb9e28be40f07e16b735729255a94cffa9eb0d90ab",
+    "built": "2026-12-02",
+    "commit": "da9fd28ddf7cd41ecb5d751a868b29a4d0de685d"
+  },
+  "queries": {
+    "file": "data/queries/dev_v1.tsv",
+    "sha256": "3600f472ba463c986aff6b4262cabf3600c0c9f50fe522c71ea6ef7e641f708f"
+  },
+  "qrels": {
+    "file": "data/qrels/dev_v1.qrels",
+    "sha256": "11cfe66d3902faeaac620f78c6ed662889b290e34ee28efda86b0f89e997c7e4"
+  },
+  "queries_scored": 37,
+  "measures": [
+    "nDCG@10",
+    "R(rel=2)@100"
+  ],
+  "tolerance": 0.0001,
+  "systems": {
+    "bm25_dev_v1": {
+      "run_file": "results/retrieval/runs/bm25_dev_v1.trec",
+      "run_sha256": "9cdb368b46e29dc7e4457daecb4fb363c8e2c66882309790665b05a59ee52444",
+      "nDCG@10": 0.4946209206023995,
+      "R(rel=2)@100": 0.5346490538138136
+    },
+    "bm25_rm3_dev_v1": {
+      "run_file": "results/retrieval/runs/bm25_rm3_dev_v1.trec",
+      "run_sha256": "999222874af25cb9471fc04a6a3ebb52a8c24bd73a82ba9ca94e0959fb4e43bf",
+      "nDCG@10": 0.4995426234129637,
+      "R(rel=2)@100": 0.5092908534556132
+    }
+  }
+}
