@@ -85,9 +85,13 @@ def main() -> None:
             "-v", f"{d}/data/indexes:/app/data/indexes:ro",
         ]  # fmt: skip
 
-    size_bytes = int(docker("image", "inspect", "--format", "{{.Size}}", args.image))
+    # Two different measures, both kept as Docker reports them. With the containerd image store (Docker 29 on the
+    # CI runners) `docker image ls` shows the unpacked size on disk, while `docker image inspect` .Size is the size
+    # of the image's content (its layers as stored and pushed).
+    inspect_bytes = int(docker("image", "inspect", "--format", "{{.Size}}", args.image))
     repo, _, tag = args.image.partition(":")
-    listed = docker("image", "ls", "--format", "{{.Size}}", f"{repo}:{tag or 'latest'}").splitlines()[0]
+    ls_row = json.loads(docker("image", "ls", "--format", "{{json .}}", f"{repo}:{tag or 'latest'}").splitlines()[0])
+    listed = ls_row["Size"]
     runs = [one_start(args.image, mounts) for _ in range(args.runs)]
 
     report = {
@@ -95,7 +99,12 @@ def main() -> None:
         "image": args.image,
         "image_id": docker("image", "inspect", "--format", "{{.Id}}", args.image),
         "commit": image_env(args.image).get("GIT_SHA", "unknown"),
-        "size": {"docker_image_ls": listed, "bytes": size_bytes},
+        "size": {
+            "docker_image_ls": listed,
+            "docker_image_ls_row": ls_row,
+            "docker_image_inspect_bytes": inspect_bytes,
+            "storage_driver": docker("info", "--format", "{{.Driver}}"),
+        },
         "host": {"machine": platform.machine(), "system": platform.system(), "docker": docker("version", "-f", "{{.Server.Version}}")},
         "data_mounted": bool(args.data),
         "cold_start": {
@@ -109,7 +118,7 @@ def main() -> None:
     args.out.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     c = report["cold_start"]
-    data = "corpus and BM25 indexes mounted" if args.data else "no private data (search answers 503)"
+    data = "corpus and BM25 indexes mounted" if args.data else "no private data mounted"
     md = [
         f"Generated {report['built'][:10]} by `scripts/image_report.py` for `{args.image}` "
         f"(commit `{report['commit'][:12]}`, {report['host']['machine']}, Docker {report['host']['docker']}); "
@@ -117,11 +126,15 @@ def main() -> None:
         "",
         "| Measure | Value |",
         "| --- | --- |",
-        f"| Image size (`docker image ls`) | {listed} |",
-        f"| Image size (bytes) | {size_bytes:,} |",
+        f"| Image size, `docker image ls` (on disk, unpacked) | {listed} |",
+        f"| Content size, `docker image inspect` (layers as stored and pushed) | {inspect_bytes / 1e9:.2f} GB "
+        f"({inspect_bytes:,} bytes) |",
         f"| Cold start to first 200 on /api/health (median of {len(runs)}) | {c['median_to_health_s']:.2f} s |",
         f"| Cold start to first search answer (median of {len(runs)}) | {c['median_to_first_search_s']:.2f} s |",
         f"| First search status | {', '.join(map(str, c['first_search_status']))} ({data}) |",
+        "",
+        f"Storage driver: {report['size']['storage_driver']}. The first start of {len(runs)} includes reading the "
+        "image from disk; the median is reported and every run is in the JSON file.",
         "",
     ]
     args.out.with_suffix(".md").write_text("\n".join(md), encoding="utf-8")
