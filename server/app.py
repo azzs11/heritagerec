@@ -13,13 +13,14 @@ import re
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from server import graph_rank as graph_rank_module
 from server import graph_views, keyword
+from server import version as version_module
 from server.components import LANGS, Corpus, Graph, Keyword, Missing, Paths, load
 from src.retrieval.passages import passages
 
@@ -41,6 +42,16 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True, site: Path | No
     # Compressed answers: the places list behind every page is about 0.9 MB of JSON, which compresses several-fold.
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.state.parts = parts
+    # What is running, read once: the header goes on every response, the full form on /health and /search.
+    version = version_module.build(paths)
+    version_header = version_module.header(version)
+    app.state.version = version
+
+    @app.middleware("http")
+    async def stamp_version(request: Request, call_next):
+        response = await call_next(request)
+        response.headers[version_module.HEADER] = version_header
+        return response
 
     def need(name: str):
         part = parts[name]
@@ -119,7 +130,11 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True, site: Path | No
                 "evaluated": (paths.results / "benchmark/findings_test_v1.json").exists(),
             }
         out["planned"] = {k: {"status": STATUS[state], "see": see} for k, (state, see) in parts["planned"].items()}
+        out["version"] = version
         return out
+
+    # The plain name beside the /api/ one: the deployment checks /health (and /search below).
+    app.add_api_route("/health", health, methods=["GET"])
 
     @app.get("/api/corpus/stats")
     def corpus_stats() -> dict:
@@ -407,7 +422,10 @@ def create_app(paths: Paths = Paths(), use_keyword: bool = True, site: Path | No
                 r["portrait"] = g.portrait(r["doc_id"])
         out["query"], out["detected"] = text, detected
         out["linked"] = linked(text)
+        out["version"] = version
         return out
+
+    app.add_api_route("/search", search, methods=["GET"])
 
     @app.get("/api/explain")
     def explain(q: str, doc: str, lang: str | None = None, system: str = "bm25") -> dict:
